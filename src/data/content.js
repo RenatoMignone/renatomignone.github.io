@@ -361,24 +361,81 @@ export const achievements = [
     date: '2025',
     type: 'award',
     link: 'https://github.com/RenatoMignone/IEEE-HKN-Budget-Hack-2025',
+    logoFallback: 'HKN',
+    logo: {
+      src: getImage('Achievements/IEEE-HKN-Hackathon/IEEE-HKN_Logo.jpeg'),
+      alt: 'IEEE-HKN logo',
+      href: 'https://hkn.ieee.org/',
+    },
+    mediaLinks: [
+      {
+        src: getImage('Achievements/IEEE-HKN-Hackathon/IEEE-Hackathon_Img.jpeg'),
+        alt: 'IEEE-HKN Hackathon visual',
+        href: 'https://hkn.ieee.org/alumni-news/2026/02/engineering-a-shared-future-the-2025-ieee-hkn-global-hackathon',
+      },
+      {
+        src: getImage('Achievements/IEEE-HKN-Hackathon/Hackathon_Certificate.jpeg'),
+        alt: 'IEEE-HKN Hackathon certificate',
+        href: 'https://hkn.ieee.org/alumni-news/2026/02/engineering-a-shared-future-the-2025-ieee-hkn-global-hackathon',
+      },
+    ],
   },
   {
     title: '88th Place (Top 100) - Reply Hack The Code 2025',
     subtitle: 'Score: 56,196,106 pts - algorithmic + CTF',
     date: 'March 2025',
     type: 'competition',
+    logoFallback: 'Reply',
+    logo: {
+      src: getImage('Achievements/Reply_CTF/Reply_Logo.jpeg'),
+      alt: 'Reply Challenge logo',
+      href: 'https://challenges.reply.com/tamtamy/challenges/category/coding',
+    },
+    mediaLinks: [
+      {
+        src: getImage('Achievements/Reply_CTF/Reply_Hack_The_Code_Certificate.jpeg'),
+        alt: 'Reply Hack The Code certificate',
+        href: 'https://challenges.reply.com/tamtamy/challenges/category/coding',
+      },
+    ],
   },
   {
     title: 'GNU/Linux Advanced Certificate',
     subtitle: 'WEEE Open / NetStudent / open@polito',
     date: 'May 2025',
     type: 'cert',
+    logoFallback: 'PoliTo',
+    logo: {
+      src: getImage('Achievements/GNU_Linux/Polito_Logo.jpeg'),
+      alt: 'Politecnico di Torino logo',
+      href: 'https://www.polito.it/',
+    },
+    mediaLinks: [
+      {
+        src: getImage('Achievements/GNU_Linux/GNU_Certificate.jpeg'),
+        alt: 'GNU/Linux advanced certificate',
+        href: 'https://www.weeeopen.polito.it/',
+      },
+    ],
   },
   {
     title: 'Cambridge B2 First (FCE)',
     subtitle: 'Score 172 - Speaking C1',
     date: 'June 2024',
     type: 'cert',
+    logoFallback: 'Cambridge',
+    logo: {
+      src: getImage('Achievements/B2_Certificate/Cambridge_Logo.jpeg'),
+      alt: 'Cambridge English logo',
+      href: 'https://www.cambridgeenglish.org/exams-and-tests/first/',
+    },
+    mediaLinks: [
+      {
+        src: getImage('Achievements/B2_Certificate/Cambridge_Logo.jpeg'),
+        alt: 'Cambridge B2 First credential',
+        href: 'https://www.cambridgeenglish.org/exams-and-tests/first/',
+      },
+    ],
   },
 ];
 

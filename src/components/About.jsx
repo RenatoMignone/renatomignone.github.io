@@ -1,6 +1,15 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+const skillChipStyles = {
+  'Security Engineering': 'border-[#b9dcff] bg-[#eaf4ff] text-[#1f5ea8]',
+  'Threat Detection & Response': 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00]',
+  Cryptography: 'border-[#d8ccff] bg-[#f4f1ff] text-[#5e47a8]',
+  'AI for Cybersecurity': 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55]',
+  Programming: 'border-[#cfd6df] bg-[#eef2f6] text-[#3e556b]',
+  'Systems & Platforms': 'border-[#c7e6c1] bg-[#edf9ea] text-[#2e7a3f]',
+};
+
 export default function About({ bio, aboutOverview, aboutBanner, skillGroups }) {
   const focusedOn = aboutOverview?.focusedOn || [];
   const fallbackJourneyText = Array.isArray(aboutOverview?.journey)
@@ -74,25 +83,29 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups }) 
         <h2 className="text-sm uppercase tracking-widest text-textSecondary">Technical Skills</h2>
 
         <div className="mt-3 space-y-3">
-          {skillGroups.map((group) => (
-            <article
-              key={group.title}
-              className="rounded-lg border border-borderMain bg-bgSurface p-5"
-            >
-              <h3 className="text-sm font-medium text-textPrimary">{group.title}</h3>
+          {skillGroups.map((group) => {
+            const chipStyle = skillChipStyles[group.title] || 'border-borderMain bg-bgElevated text-textSecondary';
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded border border-borderMain bg-bgElevated px-2 py-0.5 font-mono text-xs text-textSecondary"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
+            return (
+              <article
+                key={group.title}
+                className="rounded-lg border border-borderMain bg-bgSurface p-5"
+              >
+                <h3 className="text-sm font-medium text-textPrimary">{group.title}</h3>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className={`rounded border px-2 py-0.5 font-mono text-xs ${chipStyle}`}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

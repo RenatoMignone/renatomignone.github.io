@@ -1,3 +1,5 @@
+import { LinkedMediaStrip, LogoBadge } from './LinkedMedia';
+
 export default function Achievements({ achievements, extracurriculars }) {
   return (
     <div className="space-y-6">
@@ -11,9 +13,15 @@ export default function Achievements({ achievements, extracurriculars }) {
               className="rounded-lg border border-borderMain bg-bgSurface p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <p className="text-sm font-medium text-textPrimary">{item.title}</p>
-                  <p className="mt-1 text-sm text-textSecondary">{item.subtitle}</p>
+                <div className="flex min-w-0 items-start gap-3">
+                  {(item.logo || item.logoFallback) && (
+                    <LogoBadge logo={item.logo} fallbackLabel={item.logoFallback || 'Logo'} />
+                  )}
+
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-textPrimary">{item.title}</p>
+                    <p className="mt-1 text-sm text-textSecondary">{item.subtitle}</p>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -34,6 +42,8 @@ export default function Achievements({ achievements, extracurriculars }) {
                   View repository
                 </a>
               )}
+
+              <LinkedMediaStrip items={item.mediaLinks} />
             </article>
           ))}
         </div>
