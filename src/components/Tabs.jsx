@@ -1,0 +1,27 @@
+export default function Tabs({ tabs, activeTab, onChange }) {
+  return (
+    <nav aria-label="Main sections">
+      <div className="overflow-x-auto">
+        <div className="flex min-w-max gap-2 rounded-lg border border-borderMain bg-bgSurface p-1">
+          {tabs.map((tab) => {
+            const active = tab.key === activeTab;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => onChange(tab.key)}
+                className={`rounded-md px-3 py-2 text-xs uppercase tracking-wider transition ${
+                  active
+                    ? 'bg-accent text-white'
+                    : 'text-textSecondary hover:bg-bgElevated hover:text-textPrimary'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  );
+}

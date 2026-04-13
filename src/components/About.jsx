@@ -1,0 +1,100 @@
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+export default function About({ bio, aboutOverview, aboutBanner, skillGroups }) {
+  const focusedOn = aboutOverview?.focusedOn || [];
+  const fallbackJourneyText = Array.isArray(aboutOverview?.journey)
+    ? aboutOverview.journey.join('\n\n')
+    : '';
+  const fullBio = (bio || fallbackJourneyText || '').trim();
+  const bioWithDividers = fullBio ? fullBio.split(/\n{2,}/).join('\n\n---\n\n') : '';
+
+  return (
+    <div className="space-y-6">
+      <section>
+        <h2 className="text-sm uppercase tracking-widest text-textSecondary">About</h2>
+
+        <div className="mt-3 space-y-3">
+          <article className="rounded-lg border border-borderMain bg-bgSurface p-4">
+            {aboutBanner?.src && (
+              <div className="mb-3 overflow-hidden rounded-md border border-borderMain bg-bgElevated">
+                <img
+                  src={aboutBanner.src}
+                  alt={aboutBanner.alt || 'About banner'}
+                  className="h-[132px] w-full object-cover md:h-[168px]"
+                  loading="lazy"
+                />
+              </div>
+            )}
+
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                p: ({ children }) => (
+                  <p className="mt-3 text-sm leading-relaxed text-textSecondary first:mt-0">{children}</p>
+                ),
+                strong: ({ children }) => (
+                  <strong className="font-semibold text-textPrimary">{children}</strong>
+                ),
+                ul: ({ children }) => (
+                  <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm text-textSecondary marker:text-textTertiary">
+                    {children}
+                  </ul>
+                ),
+                li: ({ children }) => <li>{children}</li>,
+                hr: () => <hr className="my-4 border-t border-borderSubtle" />,
+              }}
+            >
+              {bioWithDividers}
+            </ReactMarkdown>
+          </article>
+
+          {focusedOn.length > 0 && (
+            <article className="rounded-lg border-l-2 border-l-accent border-borderMain bg-bgSurface p-4">
+              <p className="text-xs uppercase tracking-widest text-accent">Currently Focused On</p>
+
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {focusedOn.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-borderMain bg-bgElevated px-2.5 py-0.5 text-sm text-textPrimary"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          )}
+        </div>
+      </section>
+
+      <div className="border-t border-borderSubtle" />
+
+      <section>
+        <h2 className="text-sm uppercase tracking-widest text-textSecondary">Technical Skills</h2>
+
+        <div className="mt-3 space-y-3">
+          {skillGroups.map((group) => (
+            <article
+              key={group.title}
+              className="rounded-lg border border-borderMain bg-bgSurface p-5"
+            >
+              <h3 className="text-sm font-medium text-textPrimary">{group.title}</h3>
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded border border-borderMain bg-bgElevated px-2 py-0.5 font-mono text-xs text-textSecondary"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

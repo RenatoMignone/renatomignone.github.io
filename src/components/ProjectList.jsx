@@ -1,0 +1,191 @@
+import { useMemo, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'research', label: 'Research' },
+  { key: 'coursework', label: 'Coursework' },
+  { key: 'ctf', label: 'CTF' },
+];
+
+const categoryStyles = {
+  research: 'border-[#b9dcff] bg-[#eaf4ff] text-[#1f5ea8]',
+  coursework: 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55]',
+  ctf: 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00]',
+};
+
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.5 0-.25-.01-1.07-.01-1.95-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.37-2.22-.26-4.55-1.15-4.55-5.1 0-1.13.39-2.06 1.03-2.79-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.07A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.35 2.75-1.07 2.75-1.07.54 1.43.2 2.48.1 2.74.64.73 1.03 1.66 1.03 2.79 0 3.96-2.34 4.83-4.57 5.09.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .28.18.61.69.5A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
+    </svg>
+  );
+}
+
+function ProjectPreviewImage({ project }) {
+  const [failed, setFailed] = useState(false);
+  const hasImage = Boolean(project.previewImage) && !failed;
+
+  const previewBody = hasImage ? (
+    <img
+      src={project.previewImage}
+      alt={`${project.name} repository preview`}
+      className="h-full w-full object-cover"
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
+  ) : (
+    <div className="flex h-full w-full flex-col justify-end bg-gradient-to-br from-[#dbe9ff] via-[#d8f2e8] to-[#ffe9cb] p-2.5">
+      <p className="font-mono text-[10px] uppercase tracking-widest text-[#3d4b61]">{project.category}</p>
+      <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#1f2b3f]">{project.name}</p>
+    </div>
+  );
+
+  const previewBox = (
+    <div className="h-[78px] w-[132px] overflow-hidden rounded-md border border-borderMain bg-bgElevated md:h-[86px] md:w-[148px]">
+      {previewBody}
+    </div>
+  );
+
+  if (project.github) {
+    return (
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.name} repository preview`}
+        onClick={(event) => event.stopPropagation()}
+        className="inline-block transition hover:opacity-90"
+      >
+        {previewBox}
+      </a>
+    );
+  }
+
+  return previewBox;
+}
+
+export default function ProjectList({ projects, onSelect }) {
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const visibleProjects = useMemo(() => {
+    if (activeFilter === 'all') {
+      return projects;
+    }
+
+    return projects.filter((project) => project.category === activeFilter);
+  }, [activeFilter, projects]);
+
+  return (
+    <div className="space-y-6">
+      <section>
+        <h2 className="text-sm uppercase tracking-widest text-textSecondary">Projects</h2>
+
+        <div className="mt-3 border-b border-borderSubtle">
+          <div className="flex min-w-max gap-4 overflow-x-auto">
+            {filters.map((filter) => {
+              const selected = filter.key === activeFilter;
+
+              return (
+                <button
+                  key={filter.key}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.key)}
+                  className={`border-b pb-2 text-xs uppercase tracking-wider transition ${
+                    selected
+                      ? 'border-accent text-textPrimary'
+                      : 'border-transparent text-textSecondary hover:text-textPrimary'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        {visibleProjects.map((project) => (
+          <article
+            key={project.key}
+            role="button"
+            tabIndex={0}
+            onClick={() => onSelect(project)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                onSelect(project);
+              }
+            }}
+            className="group cursor-pointer rounded-xl border border-borderMain bg-bgSurface p-4 transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-bgElevated md:p-5"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <span
+                className={`rounded border px-2 py-0.5 text-xs uppercase tracking-wide ${
+                  categoryStyles[project.category] || 'border-borderMain bg-bgElevated text-textSecondary'
+                }`}
+              >
+                {project.category}
+              </span>
+
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${project.name} on GitHub`}
+                  onClick={(event) => event.stopPropagation()}
+                  className="inline-flex items-center gap-1.5 rounded border border-borderMain px-2 py-1 text-xs text-textSecondary transition hover:border-accent hover:text-textPrimary"
+                >
+                  <GitHubIcon />
+                  Repository
+                </a>
+              )}
+            </div>
+
+            <h3 className="mt-3 text-base font-semibold text-textPrimary">{project.name}</h3>
+            <div className="mt-2">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  p: ({ children }) => (
+                    <p className="text-[1.02rem] leading-7 tracking-normal text-textSecondary first:mt-0">{children}</p>
+                  ),
+                  strong: ({ children }) => (
+                    <strong className="font-semibold text-textPrimary">{children}</strong>
+                  ),
+                }}
+              >
+                {project.preview || project.summary}
+              </ReactMarkdown>
+            </div>
+
+            <p className="mt-2 text-[11px] uppercase tracking-wider text-textTertiary">
+              Open to view full write-up and README details
+            </p>
+
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <span
+                  key={`${project.key}-${tag}`}
+                  className="rounded border border-borderMain bg-bgElevated px-2 py-0.5 font-mono text-xs text-textSecondary"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-3 border-t border-borderSubtle pt-3">
+              <p className="text-[10px] uppercase tracking-wider text-textTertiary">Repository preview</p>
+              <div className="mt-2">
+                <ProjectPreviewImage project={project} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,167 @@
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.5 0-.25-.01-1.07-.01-1.95-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.37-2.22-.26-4.55-1.15-4.55-5.1 0-1.13.39-2.06 1.03-2.79-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.07A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.35 2.75-1.07 2.75-1.07.54 1.43.2 2.48.1 2.74.64.73 1.03 1.66 1.03 2.79 0 3.96-2.34 4.83-4.57 5.09.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .28.18.61.69.5A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
+    </svg>
+  );
+}
+
+export default function ProjectDetail({ project, onBack }) {
+  return (
+    <article className="space-y-5">
+      <button
+        type="button"
+        onClick={onBack}
+        className="flex items-center gap-1 text-xs text-textSecondary transition hover:text-textPrimary"
+      >
+        <span aria-hidden="true">&larr;</span>
+        Back
+      </button>
+
+      <header className="rounded-lg border border-borderMain bg-bgSurface p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold text-textPrimary">{project.name}</h2>
+            <div className="mt-2">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  p: ({ children }) => (
+                    <p className="text-sm leading-relaxed text-textSecondary first:mt-0">{children}</p>
+                  ),
+                  strong: ({ children }) => (
+                    <strong className="font-semibold text-textPrimary">{children}</strong>
+                  ),
+                }}
+              >
+                {project.summary}
+              </ReactMarkdown>
+            </div>
+          </div>
+
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded border border-borderMain px-2.5 py-1.5 text-xs text-textSecondary transition hover:border-accent hover:text-textPrimary"
+            >
+              <GitHubIcon />
+              Repository
+            </a>
+          )}
+        </div>
+
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <span
+              key={`${project.key}-${tag}`}
+              className="rounded border border-borderMain bg-bgElevated px-2 py-0.5 font-mono text-xs text-textSecondary"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </header>
+
+      <div className="rounded-lg border border-borderMain bg-bgSurface p-5">
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          rehypePlugins={[rehypeRaw]}
+          components={{
+            h1: ({ children }) => (
+              <h1 className="mt-4 text-xl font-semibold text-textPrimary first:mt-0">{children}</h1>
+            ),
+            h2: ({ children }) => (
+              <h2 className="mt-5 text-lg font-semibold text-textPrimary">{children}</h2>
+            ),
+            h3: ({ children }) => (
+              <h3 className="mt-4 text-sm font-semibold uppercase tracking-wide text-textPrimary">
+                {children}
+              </h3>
+            ),
+            p: ({ children }) => (
+              <p className="mt-3 text-sm leading-relaxed text-textSecondary">{children}</p>
+            ),
+            a: ({ href, children }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                {children}
+              </a>
+            ),
+            img: ({ src, alt }) => (
+              <img
+                src={src}
+                alt={alt || 'Project visual'}
+                className="mx-auto mt-3 max-h-[280px] w-auto max-w-full rounded-md border border-borderMain bg-bgElevated object-contain"
+                loading="lazy"
+              />
+            ),
+            ul: ({ children }) => (
+              <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm text-textSecondary marker:text-textTertiary">
+                {children}
+              </ul>
+            ),
+            ol: ({ children }) => (
+              <ol className="mt-3 list-decimal space-y-1.5 pl-4 text-sm text-textSecondary marker:text-textTertiary">
+                {children}
+              </ol>
+            ),
+            code: ({ inline, className, children, ...props }) => {
+              const content = String(children).replace(/\n$/, '');
+
+              if (inline) {
+                return (
+                  <code
+                    className="rounded bg-bgElevated px-1.5 py-0.5 font-mono text-xs text-textPrimary"
+                    {...props}
+                  >
+                    {content}
+                  </code>
+                );
+              }
+
+              return (
+                <code
+                  className={`${className || ''} block overflow-x-auto rounded-lg bg-bgElevated p-3 font-mono text-xs text-textPrimary`}
+                  {...props}
+                >
+                  {content}
+                </code>
+              );
+            },
+            pre: ({ children }) => <pre className="mt-3">{children}</pre>,
+            table: ({ children }) => (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm text-textSecondary">
+                  {children}
+                </table>
+              </div>
+            ),
+            th: ({ children }) => (
+              <th className="border border-borderMain bg-bgElevated px-2 py-1.5 font-medium text-textPrimary">
+                {children}
+              </th>
+            ),
+            td: ({ children }) => <td className="border border-borderMain px-2 py-1.5">{children}</td>,
+            blockquote: ({ children }) => (
+              <blockquote className="mt-4 border-l border-borderMain pl-3 text-sm italic text-textSecondary">
+                {children}
+              </blockquote>
+            ),
+          }}
+        >
+          {project.markdown}
+        </ReactMarkdown>
+      </div>
+    </article>
+  );
+}
