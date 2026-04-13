@@ -66,6 +66,10 @@ function ProjectPreviewImage({ project }) {
   return previewBox;
 }
 
+function getProjectHref(projectKey) {
+  return `/projects/${encodeURIComponent(projectKey)}/`;
+}
+
 export default function ProjectList({ projects, onSelect }) {
   const [activeFilter, setActiveFilter] = useState('all');
 
@@ -163,7 +167,17 @@ export default function ProjectList({ projects, onSelect }) {
             </div>
 
             <p className="mt-2 text-[11px] uppercase tracking-wider text-textTertiary">
-              Open to view full write-up and README details
+              <a
+                href={getProjectHref(project.key)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onSelect(project);
+                }}
+                className="transition hover:text-textSecondary"
+              >
+                Open to view full write-up and README details
+              </a>
             </p>
 
             <div className="mt-3 flex flex-wrap gap-1.5">

@@ -13,14 +13,17 @@ function GitHubIcon() {
 export default function ProjectDetail({ project, onBack }) {
   return (
     <article className="space-y-5">
-      <button
-        type="button"
-        onClick={onBack}
+      <a
+        href="/projects/"
+        onClick={(event) => {
+          event.preventDefault();
+          onBack();
+        }}
         className="flex items-center gap-1 text-xs text-textSecondary transition hover:text-textPrimary"
       >
         <span aria-hidden="true">&larr;</span>
         Back
-      </button>
+      </a>
 
       <header className="rounded-lg border border-borderMain bg-bgSurface p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">

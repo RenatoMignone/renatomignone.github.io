@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Sidebar from './components/Sidebar';
 import Tabs from './components/Tabs';
 import About from './components/About';
@@ -45,36 +46,87 @@ const tabKeyByPath = Object.fromEntries(
   Object.entries(tabPathByKey).map(([key, path]) => [path, key])
 );
 
-const seoByTab = {
+const projectByKey = Object.fromEntries(projects.map((project) => [project.key, project]));
+const validProjectKeys = new Set(Object.keys(projectByKey));
+
+const headByTab = {
   about: {
-    title: 'Renato Mignone | Security Researcher - About',
+    title: 'Renato Mignone | Cybersecurity Researcher & Engineer',
     description:
-      'About Renato Mignone, security researcher focused on applied cryptography, systems security, and AI-driven threat detection.',
+      'Portfolio of Renato Mignone — security researcher focused on applied cryptography, post-quantum protocols, systems security, and AI-driven threat detection.',
+    canonical: 'https://renatomignone.github.io/',
+    ogTitle: 'Renato Mignone — Cybersecurity Researcher & Engineer',
+    ogDescription:
+      'Portfolio of Renato Mignone: applied cybersecurity research and engineering across systems security, AI security, and resilient architecture design.',
+    ogUrl: 'https://renatomignone.github.io/',
+    twitterTitle: 'Renato Mignone — Cybersecurity Researcher & Engineer',
+    twitterDescription:
+      'Portfolio of Renato Mignone: applied cybersecurity research and engineering across systems security, AI security, and resilient architecture design.',
   },
   experience: {
-    title: 'Renato Mignone | Experience',
+    title: 'Experience | Renato Mignone',
     description:
-      'Professional experience across post-quantum cryptography research, IEEE-HKN leadership, and cybersecurity engineering projects.',
+      'Security Researcher Intern at Huawei focusing on post-quantum cryptographic protocols, zero-knowledge proofs, and privacy-preserving technologies. IEEE-HKN Lifetime Member.',
+    canonical: 'https://renatomignone.github.io/experience/',
+    ogTitle: 'Experience | Renato Mignone',
+    ogDescription:
+      'Security Researcher Intern at Huawei focusing on post-quantum cryptographic protocols, zero-knowledge proofs, and privacy-preserving technologies.',
+    ogUrl: 'https://renatomignone.github.io/experience/',
+    twitterTitle: 'Experience | Renato Mignone',
+    twitterDescription:
+      'Security Researcher Intern at Huawei focusing on post-quantum cryptographic protocols, zero-knowledge proofs, and privacy-preserving technologies.',
   },
   projects: {
-    title: 'Renato Mignone | Projects',
+    title: 'Projects | Renato Mignone',
     description:
-      'Cybersecurity and AI research projects including eBPF vulnerability work, threat detection, digital forensics, and secure systems.',
+      'Cybersecurity research projects spanning AI-driven threat detection, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
+    canonical: 'https://renatomignone.github.io/projects/',
+    ogTitle: 'Projects | Renato Mignone',
+    ogDescription:
+      'Cybersecurity research projects spanning AI-driven threat detection, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
+    ogUrl: 'https://renatomignone.github.io/projects/',
+    twitterTitle: 'Projects | Renato Mignone',
+    twitterDescription:
+      'Cybersecurity research projects spanning AI-driven threat detection, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
   },
   education: {
-    title: 'Renato Mignone | Education',
+    title: 'Education | Renato Mignone',
     description:
-      'Academic background in Cybersecurity Engineering with coursework and thesis work in kernel security, AI security, and cryptography.',
+      'MEng Cybersecurity Engineering at Politecnico di Torino. Computer Science undergraduate with thesis research focused on user privacy and security.',
+    canonical: 'https://renatomignone.github.io/education/',
+    ogTitle: 'Education | Renato Mignone',
+    ogDescription:
+      'MEng Cybersecurity Engineering at Politecnico di Torino. Computer Science undergraduate with thesis research focused on user privacy and security.',
+    ogUrl: 'https://renatomignone.github.io/education/',
+    twitterTitle: 'Education | Renato Mignone',
+    twitterDescription:
+      'MEng Cybersecurity Engineering at Politecnico di Torino. Computer Science undergraduate with thesis research focused on user privacy and security.',
   },
   achievements: {
-    title: 'Renato Mignone | Achievements',
+    title: 'Achievements | Renato Mignone',
     description:
-      'Awards, competitions, and certifications including IEEE-HKN Hackathon achievements and cybersecurity challenge results.',
+      'IEEE-HKN Lifetime Member, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
+    canonical: 'https://renatomignone.github.io/achievements/',
+    ogTitle: 'Achievements | Renato Mignone',
+    ogDescription:
+      'IEEE-HKN Lifetime Member, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
+    ogUrl: 'https://renatomignone.github.io/achievements/',
+    twitterTitle: 'Achievements | Renato Mignone',
+    twitterDescription:
+      'IEEE-HKN Lifetime Member, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
   },
   blog: {
-    title: 'Renato Mignone | Blog',
+    title: 'Blog | Renato Mignone',
     description:
-      'Blog and future technical write-ups from Renato Mignone on cybersecurity research, systems hardening, and AI security.',
+      'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
+    canonical: 'https://renatomignone.github.io/blog/',
+    ogTitle: 'Blog | Renato Mignone',
+    ogDescription:
+      'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
+    ogUrl: 'https://renatomignone.github.io/blog/',
+    twitterTitle: 'Blog | Renato Mignone',
+    twitterDescription:
+      'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
   },
 };
 
@@ -87,43 +139,87 @@ function normalizePathname(pathname) {
   return `${clean}/`;
 }
 
-function getTabFromLocation(pathname, search) {
+function getProjectKeyFromPath(pathname) {
+  const normalizedPath = normalizePathname(pathname);
+  const segments = normalizedPath.split('/').filter(Boolean);
+
+  if (segments[0] !== 'projects' || segments.length < 2) {
+    return null;
+  }
+
+  const projectKey = decodeURIComponent(segments[1]);
+
+  if (!validProjectKeys.has(projectKey)) {
+    return null;
+  }
+
+  return projectKey;
+}
+
+function getNavigationStateFromLocation(pathname, search) {
   const params = new URLSearchParams(search || '');
   const queryTab = params.get('tab');
 
   if (queryTab && validTabKeys.has(queryTab)) {
-    return queryTab;
+    return { activeTab: queryTab, projectKey: null };
   }
 
   const normalizedPath = normalizePathname(pathname);
+
+  if (normalizedPath.startsWith('/projects/')) {
+    return {
+      activeTab: 'projects',
+      projectKey: getProjectKeyFromPath(normalizedPath),
+    };
+  }
+
   const pathTab = tabKeyByPath[normalizedPath];
 
   if (pathTab && validTabKeys.has(pathTab)) {
-    return pathTab;
+    return { activeTab: pathTab, projectKey: null };
   }
 
-  return 'about';
+  return { activeTab: 'about', projectKey: null };
 }
 
-function updateMeta(selector, content) {
-  const element = document.querySelector(selector);
-  if (element) {
-    element.setAttribute('content', content);
-  }
+function stripMarkdown(value) {
+  return (value || '')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .replace(/[*_`>#~-]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState(() =>
-    typeof window === 'undefined'
-      ? 'about'
-      : getTabFromLocation(window.location.pathname, window.location.search)
-  );
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window === 'undefined') {
+      return 'about';
+    }
+
+    return getNavigationStateFromLocation(window.location.pathname, window.location.search).activeTab;
+  });
+  const [selectedProject, setSelectedProject] = useState(() => {
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+    const { projectKey } = getNavigationStateFromLocation(
+      window.location.pathname,
+      window.location.search
+    );
+
+    return projectKey ? projectByKey[projectKey] || null : null;
+  });
 
   useEffect(() => {
     function handlePopState() {
-      setActiveTab(getTabFromLocation(window.location.pathname, window.location.search));
-      setSelectedProject(null);
+      const { activeTab: nextTab, projectKey } = getNavigationStateFromLocation(
+        window.location.pathname,
+        window.location.search
+      );
+
+      setActiveTab(nextTab);
+      setSelectedProject(projectKey ? projectByKey[projectKey] || null : null);
     }
 
     window.addEventListener('popstate', handlePopState);
@@ -131,29 +227,23 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const targetPath = tabPathByKey[activeTab] || '/';
+    const rootElement = document.getElementById('root');
+    if (rootElement) {
+      rootElement.setAttribute('data-prerender-ready', 'true');
+    }
+  }, []);
+
+  useEffect(() => {
+    const targetPath =
+      activeTab === 'projects' && selectedProject
+        ? `/projects/${encodeURIComponent(selectedProject.key)}/`
+        : tabPathByKey[activeTab] || '/';
     const normalizedPath = normalizePathname(window.location.pathname);
 
     if (normalizedPath !== targetPath || window.location.search) {
       window.history.replaceState({}, '', targetPath);
     }
-
-    const seo = seoByTab[activeTab] || seoByTab.about;
-    const pageUrl = `https://renatomignone.github.io${targetPath}`;
-
-    document.title = seo.title;
-    updateMeta('meta[name="description"]', seo.description);
-    updateMeta('meta[property="og:title"]', seo.title);
-    updateMeta('meta[property="og:description"]', seo.description);
-    updateMeta('meta[property="og:url"]', pageUrl);
-    updateMeta('meta[name="twitter:title"]', seo.title);
-    updateMeta('meta[name="twitter:description"]', seo.description);
-
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute('href', pageUrl);
-    }
-  }, [activeTab]);
+  }, [activeTab, selectedProject]);
 
   function handleTabChange(nextTab) {
     if (!validTabKeys.has(nextTab)) {
@@ -164,8 +254,50 @@ export default function App() {
     setSelectedProject(null);
   }
 
+  function handleProjectSelect(project) {
+    setActiveTab('projects');
+    setSelectedProject(project);
+  }
+
+  function handleProjectBack() {
+    setSelectedProject(null);
+  }
+
+  const projectDetailCanonical = selectedProject
+    ? `https://renatomignone.github.io/projects/${encodeURIComponent(selectedProject.key)}/`
+    : '';
+
+  const projectDetailDescription = stripMarkdown(
+    selectedProject?.summary || selectedProject?.preview || headByTab.projects.description
+  );
+
+  const pageHead =
+    activeTab === 'projects' && selectedProject
+      ? {
+          title: `${selectedProject.name} | Renato Mignone`,
+          description: projectDetailDescription,
+          canonical: projectDetailCanonical,
+          ogTitle: `${selectedProject.name} | Renato Mignone`,
+          ogDescription: projectDetailDescription,
+          ogUrl: projectDetailCanonical,
+          twitterTitle: `${selectedProject.name} | Renato Mignone`,
+          twitterDescription: projectDetailDescription,
+        }
+      : headByTab[activeTab] || headByTab.about;
+
   return (
     <div className="relative min-h-screen bg-bgBase">
+      <Helmet>
+        <title>{pageHead.title}</title>
+        <meta name="description" content={pageHead.description} />
+        <link rel="canonical" href={pageHead.canonical} />
+        <meta property="og:title" content={pageHead.ogTitle} />
+        <meta property="og:description" content={pageHead.ogDescription} />
+        <meta property="og:url" content={pageHead.ogUrl} />
+        <meta name="twitter:title" content={pageHead.twitterTitle} />
+        <meta name="twitter:description" content={pageHead.twitterDescription} />
+      </Helmet>
+
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-16 -top-20 h-72 w-72 rounded-full bg-[#bad7ff] opacity-70 blur-3xl" />
         <div className="absolute right-[-60px] top-[140px] h-80 w-80 rounded-full bg-[#c5f0df] opacity-60 blur-3xl" />
@@ -191,12 +323,12 @@ export default function App() {
               {activeTab === 'blog' && <Blog />}
               {activeTab === 'experience' && <Experience items={experience} />}
               {activeTab === 'projects' && !selectedProject && (
-                <ProjectList projects={projects} onSelect={setSelectedProject} />
+                <ProjectList projects={projects} onSelect={handleProjectSelect} />
               )}
               {activeTab === 'projects' && selectedProject && (
                 <ProjectDetail
                   project={selectedProject}
-                  onBack={() => setSelectedProject(null)}
+                  onBack={handleProjectBack}
                 />
               )}
               {activeTab === 'education' && <Education items={education} />}

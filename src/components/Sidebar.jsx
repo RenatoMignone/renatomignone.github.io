@@ -52,7 +52,7 @@ export default function Sidebar({ profile }) {
               )}
             </div>
             <div>
-              <p className="text-2xl font-semibold text-textPrimary">{profile.name}</p>
+              <h1 className="text-2xl font-semibold text-textPrimary">{profile.name}</h1>
               {Array.isArray(profile.headlineItems) && profile.headlineItems.length > 0 ? (
                 <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-textSecondary">
                   {profile.headlineItems.map((item, index) => (
