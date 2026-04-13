@@ -6,10 +6,14 @@ export default function Tabs({ tabs, activeTab, onChange }) {
           {tabs.map((tab) => {
             const active = tab.key === activeTab;
             return (
-              <button
+              <a
                 key={tab.key}
-                type="button"
-                onClick={() => onChange(tab.key)}
+                href={tab.href || `?tab=${tab.key}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onChange(tab.key);
+                }}
+                aria-current={active ? 'page' : undefined}
                 className={`rounded-md px-3 py-2 text-xs uppercase tracking-wider transition ${
                   active
                     ? 'bg-accent text-white'
@@ -17,7 +21,7 @@ export default function Tabs({ tabs, activeTab, onChange }) {
                 }`}
               >
                 {tab.label}
-              </button>
+              </a>
             );
           })}
         </div>

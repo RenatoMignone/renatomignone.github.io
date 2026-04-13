@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Sidebar from './components/Sidebar';
 import Tabs from './components/Tabs';
 import About from './components/About';
@@ -22,19 +22,116 @@ import {
 import { projects } from './data/projects';
 
 const tabs = [
-  { key: 'about', label: 'About' },
-  { key: 'experience', label: 'Experience' },
-  { key: 'projects', label: 'Projects' },
-  { key: 'education', label: 'Education' },
-  { key: 'achievements', label: 'Achievements' },
-  { key: 'blog', label: 'Blog' },
+  { key: 'about', label: 'About', href: '?tab=about' },
+  { key: 'experience', label: 'Experience', href: '?tab=experience' },
+  { key: 'projects', label: 'Projects', href: '?tab=projects' },
+  { key: 'education', label: 'Education', href: '?tab=education' },
+  { key: 'achievements', label: 'Achievements', href: '?tab=achievements' },
+  { key: 'blog', label: 'Blog', href: '?tab=blog' },
 ];
 
+const validTabKeys = new Set(tabs.map((tab) => tab.key));
+
+const seoByTab = {
+  about: {
+    title: 'Renato Mignone | Security Researcher - About',
+    description:
+      'About Renato Mignone, security researcher focused on applied cryptography, systems security, and AI-driven threat detection.',
+  },
+  experience: {
+    title: 'Renato Mignone | Experience',
+    description:
+      'Professional experience across post-quantum cryptography research, IEEE-HKN leadership, and cybersecurity engineering projects.',
+  },
+  projects: {
+    title: 'Renato Mignone | Projects',
+    description:
+      'Cybersecurity and AI research projects including eBPF vulnerability work, threat detection, digital forensics, and secure systems.',
+  },
+  education: {
+    title: 'Renato Mignone | Education',
+    description:
+      'Academic background in Cybersecurity Engineering with coursework and thesis work in kernel security, AI security, and cryptography.',
+  },
+  achievements: {
+    title: 'Renato Mignone | Achievements',
+    description:
+      'Awards, competitions, and certifications including IEEE-HKN Hackathon achievements and cybersecurity challenge results.',
+  },
+  blog: {
+    title: 'Renato Mignone | Blog',
+    description:
+      'Blog and future technical write-ups from Renato Mignone on cybersecurity research, systems hardening, and AI security.',
+  },
+};
+
+function getTabFromSearch(search) {
+  const params = new URLSearchParams(search || '');
+  const tab = params.get('tab');
+
+  if (tab && validTabKeys.has(tab)) {
+    return tab;
+  }
+
+  return 'about';
+}
+
+function updateMeta(selector, content) {
+  const element = document.querySelector(selector);
+  if (element) {
+    element.setAttribute('content', content);
+  }
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('about');
+  const [activeTab, setActiveTab] = useState(() =>
+    typeof window === 'undefined' ? 'about' : getTabFromSearch(window.location.search)
+  );
   const [selectedProject, setSelectedProject] = useState(null);
 
+  useEffect(() => {
+    function handlePopState() {
+      setActiveTab(getTabFromSearch(window.location.search));
+      setSelectedProject(null);
+    }
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tab') !== activeTab) {
+      params.set('tab', activeTab);
+      const query = params.toString();
+      window.history.replaceState({}, '', `${window.location.pathname}?${query}`);
+    }
+
+    const seo = seoByTab[activeTab] || seoByTab.about;
+    const pageUrl =
+      activeTab === 'about'
+        ? 'https://renatomignone.github.io/'
+        : `https://renatomignone.github.io/?tab=${activeTab}`;
+
+    document.title = seo.title;
+    updateMeta('meta[name="description"]', seo.description);
+    updateMeta('meta[property="og:title"]', seo.title);
+    updateMeta('meta[property="og:description"]', seo.description);
+    updateMeta('meta[property="og:url"]', pageUrl);
+    updateMeta('meta[name="twitter:title"]', seo.title);
+    updateMeta('meta[name="twitter:description"]', seo.description);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', pageUrl);
+    }
+  }, [activeTab]);
+
   function handleTabChange(nextTab) {
+    if (!validTabKeys.has(nextTab)) {
+      return;
+    }
+
     setActiveTab(nextTab);
     setSelectedProject(null);
   }
