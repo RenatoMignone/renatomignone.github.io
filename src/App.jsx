@@ -22,15 +22,28 @@ import {
 import { projects } from './data/projects';
 
 const tabs = [
-  { key: 'about', label: 'About', href: '?tab=about' },
-  { key: 'experience', label: 'Experience', href: '?tab=experience' },
-  { key: 'projects', label: 'Projects', href: '?tab=projects' },
-  { key: 'education', label: 'Education', href: '?tab=education' },
-  { key: 'achievements', label: 'Achievements', href: '?tab=achievements' },
-  { key: 'blog', label: 'Blog', href: '?tab=blog' },
+  { key: 'about', label: 'About', href: '/' },
+  { key: 'experience', label: 'Experience', href: '/experience/' },
+  { key: 'projects', label: 'Projects', href: '/projects/' },
+  { key: 'education', label: 'Education', href: '/education/' },
+  { key: 'achievements', label: 'Achievements', href: '/achievements/' },
+  { key: 'blog', label: 'Blog', href: '/blog/' },
 ];
 
 const validTabKeys = new Set(tabs.map((tab) => tab.key));
+
+const tabPathByKey = {
+  about: '/',
+  experience: '/experience/',
+  projects: '/projects/',
+  education: '/education/',
+  achievements: '/achievements/',
+  blog: '/blog/',
+};
+
+const tabKeyByPath = Object.fromEntries(
+  Object.entries(tabPathByKey).map(([key, path]) => [path, key])
+);
 
 const seoByTab = {
   about: {
@@ -65,12 +78,28 @@ const seoByTab = {
   },
 };
 
-function getTabFromSearch(search) {
-  const params = new URLSearchParams(search || '');
-  const tab = params.get('tab');
+function normalizePathname(pathname) {
+  if (!pathname || pathname === '/') {
+    return '/';
+  }
 
-  if (tab && validTabKeys.has(tab)) {
-    return tab;
+  const clean = pathname.replace(/\/+/g, '/').replace(/\/+$/, '');
+  return `${clean}/`;
+}
+
+function getTabFromLocation(pathname, search) {
+  const params = new URLSearchParams(search || '');
+  const queryTab = params.get('tab');
+
+  if (queryTab && validTabKeys.has(queryTab)) {
+    return queryTab;
+  }
+
+  const normalizedPath = normalizePathname(pathname);
+  const pathTab = tabKeyByPath[normalizedPath];
+
+  if (pathTab && validTabKeys.has(pathTab)) {
+    return pathTab;
   }
 
   return 'about';
@@ -85,13 +114,15 @@ function updateMeta(selector, content) {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(() =>
-    typeof window === 'undefined' ? 'about' : getTabFromSearch(window.location.search)
+    typeof window === 'undefined'
+      ? 'about'
+      : getTabFromLocation(window.location.pathname, window.location.search)
   );
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     function handlePopState() {
-      setActiveTab(getTabFromSearch(window.location.search));
+      setActiveTab(getTabFromLocation(window.location.pathname, window.location.search));
       setSelectedProject(null);
     }
 
@@ -100,18 +131,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('tab') !== activeTab) {
-      params.set('tab', activeTab);
-      const query = params.toString();
-      window.history.replaceState({}, '', `${window.location.pathname}?${query}`);
+    const targetPath = tabPathByKey[activeTab] || '/';
+    const normalizedPath = normalizePathname(window.location.pathname);
+
+    if (normalizedPath !== targetPath || window.location.search) {
+      window.history.replaceState({}, '', targetPath);
     }
 
     const seo = seoByTab[activeTab] || seoByTab.about;
-    const pageUrl =
-      activeTab === 'about'
-        ? 'https://renatomignone.github.io/'
-        : `https://renatomignone.github.io/?tab=${activeTab}`;
+    const pageUrl = `https://renatomignone.github.io${targetPath}`;
 
     document.title = seo.title;
     updateMeta('meta[name="description"]', seo.description);

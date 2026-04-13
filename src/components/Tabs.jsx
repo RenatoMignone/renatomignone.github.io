@@ -8,7 +8,7 @@ export default function Tabs({ tabs, activeTab, onChange }) {
             return (
               <a
                 key={tab.key}
-                href={tab.href || `?tab=${tab.key}`}
+                href={tab.href || `/${tab.key}/`}
                 onClick={(event) => {
                   event.preventDefault();
                   onChange(tab.key);
