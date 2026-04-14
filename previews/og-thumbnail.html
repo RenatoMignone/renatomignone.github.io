@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OG Preview Thumbnail Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Wrapper to center the preview in your browser */
+    body {
+      margin: 0;
+      padding: 40px;
+      background-color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* THE EXACT DIMENSIONS FOR OPEN GRAPH IMAGES */
+    .og-container {
+      width: 1200px;
+      height: 630px;
+      background-color: #f4f7fb; /* Light base background matching the website */
+      position: relative;
+      overflow: hidden;
+      font-family: 'Manrope', sans-serif;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px;
+      box-sizing: border-box;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      border: 1px solid rgba(0,0,0,0.08); /* Subtle border for light mode */
+      border-radius: 12px;
+    }
+
+    /* Ambient glowing gradients mirroring App.jsx */
+    .glow-1 {
+      position: absolute;
+      top: -200px;
+      left: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(126, 224, 194, 0.4) 0%, rgba(244, 247, 251, 0) 70%);
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .glow-2 {
+      position: absolute;
+      bottom: -300px;
+      right: -100px;
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(158, 197, 255, 0.35) 0%, rgba(244, 247, 251, 0) 70%);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Replicating your avatar gradient style */
+    .avatar {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(135deg, #9ec5ff, #7ee0c2, #ffd58f);
+      border-radius: 50%;
+      margin-bottom: 45px;
+      box-shadow: 0 0 0 6px rgba(0,0,0,0.04);
+      padding: 4px;
+      box-sizing: border-box;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .title {
+      font-size: 76px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px 0;
+      background: linear-gradient(180deg, #111827 0%, #4b5563 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 34px;
+      font-weight: 500;
+      color: #475569;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .tags {
+      display: flex;
+      gap: 16px;
+      margin-top: 60px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .tag {
+      padding: 10px 20px;
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      font-size: 18px;
+      color: #334155;
+    }
+
+    /* Display domain and Github logo at the bottom */
+    .url {
+      position: absolute;
+      bottom: 60px;
+      left: 100px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 24px;
+      color: #64748b;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .url svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="og-container" id="capture-target">
+    <!-- Ambient Background Lighting -->
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    
+    <div class="content">
+      <div class="avatar">
+        <img src="https://avatars.githubusercontent.com/u/126204555?v=4" alt="Renato Mignone">
+      </div>
+      <h1 class="title">Renato Mignone</h1>
+      <h2 class="subtitle">Cybersecurity Researcher & Engineer</h2>
+      
+      <div class="tags">
+        <div class="tag">Post-Quantum Cryptography</div>
+        <div class="tag">Agentic AI Security</div>
+      </div>
+    </div>
+
+    <div class="url">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.5 0-.25-.01-1.07-.01-1.95-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.37-2.22-.26-4.55-1.15-4.55-5.1 0-1.13.39-2.06 1.03-2.79-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.07A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.35 2.75-1.07 2.75-1.07.54 1.43.2 2.48.1 2.74.64.73 1.03 1.66 1.03 2.79 0 3.96-2.34 4.83-4.57 5.09.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .28.18.61.69.5A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" /></svg>
+      renatomignone.github.io
+    </div>
+  </div>
+
+</body>
+</html>

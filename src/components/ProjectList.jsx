@@ -149,7 +149,19 @@ export default function ProjectList({ projects, onSelect }) {
               )}
             </div>
 
-            <h3 className="mt-3 text-base font-semibold text-textPrimary">{project.name}</h3>
+            <h3 className="mt-3 text-base font-semibold text-textPrimary">
+              <a
+                href={getProjectHref(project.key)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onSelect(project);
+                }}
+                className="transition hover:text-accent focus:outline-none"
+              >
+                {project.name}
+              </a>
+            </h3>
             <div className="mt-2">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}

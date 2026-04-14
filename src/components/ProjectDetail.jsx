@@ -77,15 +77,15 @@ export default function ProjectDetail({ project, onBack }) {
           rehypePlugins={[rehypeRaw]}
           components={{
             h1: ({ children }) => (
-              <h1 className="mt-4 text-xl font-semibold text-textPrimary first:mt-0">{children}</h1>
+              <h2 className="mt-4 text-xl font-semibold text-textPrimary first:mt-0">{children}</h2>
             ),
             h2: ({ children }) => (
-              <h2 className="mt-5 text-lg font-semibold text-textPrimary">{children}</h2>
+              <h3 className="mt-5 text-lg font-semibold text-textPrimary">{children}</h3>
             ),
             h3: ({ children }) => (
-              <h3 className="mt-4 text-sm font-semibold uppercase tracking-wide text-textPrimary">
+              <h4 className="mt-4 text-sm font-semibold uppercase tracking-wide text-textPrimary">
                 {children}
-              </h3>
+</h4>
             ),
             p: ({ children }) => (
               <p className="mt-3 text-sm leading-relaxed text-textSecondary">{children}</p>
