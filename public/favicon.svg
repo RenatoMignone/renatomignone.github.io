@@ -1,23 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
   <defs>
-    <radialGradient id="glow1" cx="0%" cy="0%" r="70%">
-      <stop offset="0%" stop-color="#7ee0c2" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#f4f7fb" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="100%" cy="100%" r="70%">
-      <stop offset="0%" stop-color="#9ec5ff" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#f4f7fb" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#9ec5ff"/>
-      <stop offset="50%" stop-color="#7ee0c2"/>
-      <stop offset="100%" stop-color="#ffd58f"/>
+    <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d7e9ff"/>
+      <stop offset="55%" stop-color="#bcdcff"/>
+      <stop offset="100%" stop-color="#9fc7ff"/>
     </linearGradient>
+    <radialGradient id="circleShade" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="180" height="180" fill="#f4f7fb"/>
-  <circle cx="25" cy="25" r="75" fill="url(#glow1)"/>
-  <circle cx="155" cy="155" r="100" fill="url(#glow2)"/>
-  <circle cx="90" cy="90" r="63" fill="rgba(0,0,0,0.03)"/>
-  <circle cx="90" cy="90" r="60" fill="url(#avatarGrad)"/>
-  <text x="90" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#111827" text-anchor="middle">RM</text>
+
+  <circle cx="90" cy="90" r="68" fill="url(#circleGrad)"/>
+  <circle cx="90" cy="90" r="68" fill="url(#circleShade)"/>
+  <circle cx="90" cy="90" r="68" fill="none" stroke="rgba(17,24,39,0.08)" stroke-width="2"/>
+  <text
+    x="90"
+    y="108"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="56"
+    font-weight="800"
+    letter-spacing="-2"
+    fill="#111827"
+    text-anchor="middle"
+  >RM</text>
 </svg>
