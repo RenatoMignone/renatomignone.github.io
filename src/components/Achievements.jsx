@@ -21,6 +21,9 @@ export default function Achievements({ achievements, extracurriculars }) {
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-textPrimary">{item.title}</p>
                     <p className="mt-1 text-sm text-textSecondary">{item.subtitle}</p>
+                    {item.description && (
+                      <p className="mt-2 text-sm leading-relaxed text-textSecondary">{item.description}</p>
+                    )}
                   </div>
                 </div>
 
@@ -39,7 +42,7 @@ export default function Achievements({ achievements, extracurriculars }) {
                   rel="noopener noreferrer"
                   className="mt-3 inline-block text-sm text-accent hover:underline"
                 >
-                  View repository
+                  {item.linkLabel || 'View repository'}
                 </a>
               )}
 

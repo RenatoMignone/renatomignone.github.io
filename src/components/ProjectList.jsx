@@ -66,8 +66,8 @@ function ProjectPreviewImage({ project }) {
   return previewBox;
 }
 
-function getProjectHref(projectKey) {
-  return `/projects/${encodeURIComponent(projectKey)}/`;
+function getProjectHref(project) {
+  return project.routePath || `/projects/${encodeURIComponent(project.key)}/`;
 }
 
 export default function ProjectList({ projects, onSelect }) {
@@ -151,7 +151,7 @@ export default function ProjectList({ projects, onSelect }) {
 
             <h3 className="mt-3 text-base font-semibold text-textPrimary">
               <a
-                href={getProjectHref(project.key)}
+                href={getProjectHref(project)}
                 onClick={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
@@ -180,7 +180,7 @@ export default function ProjectList({ projects, onSelect }) {
 
             <p className="mt-2 text-[11px] uppercase tracking-wider text-textTertiary">
               <a
-                href={getProjectHref(project.key)}
+                href={getProjectHref(project)}
                 onClick={(event) => {
                   event.preventDefault();
                   event.stopPropagation();

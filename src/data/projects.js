@@ -173,6 +173,18 @@ function getGitHubPreviewImage(github) {
 
 export const projects = [
   {
+    key: 'AI_Agent_Hackathon',
+    routePath: '/AI_Agent_Hackathon/',
+    name: 'AI Agents - Reply Code Challenge 2026',
+    category: 'ctf',
+    tags: ['LangChain', 'Langfuse', 'ReAct', 'multi-agent', 'fraud detection', 'token budget', 'prompt tuning'],
+    summary:
+      'I built a **ReAct-based multi-agent system** for the Reply Code Challenge 2026, finishing 57th globally out of 2000 teams.',
+    preview:
+      'I developed a **fraud-detection agent stack** with LangChain and Langfuse, then tuned recursion depth, token use, and sampling settings to balance accuracy, cost, and latency under a tight contest budget.',
+    github: 'https://github.com/RenatoMignone/AI_Agents_Hackathon',
+  },
+  {
     key: 'AI-Driven-Threat-Detection-Research',
     name: 'AI-Driven Threat Detection',
     category: 'research',

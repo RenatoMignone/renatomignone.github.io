@@ -356,6 +356,29 @@ export const education = [
 
 export const achievements = [
   {
+    title: 'Reply AI Agents Challenge 2026',
+    subtitle: 'team spaghetti-overflow - 57th place globally',
+    date: 'April 2026',
+    type: 'competition',
+    link: 'https://challenges.reply.com/challenges/ai-agent/home/',
+    linkLabel: 'Open challenge',
+    logoFallback: 'Reply',
+    logo: {
+      src: getImage('Achievements/Reply_CTF/Reply_Logo.jpeg'),
+      alt: 'Reply Challenge logo',
+      href: 'https://challenges.reply.com/challenges/ai-agent/home/',
+    },
+    mediaLinks: [
+      {
+        src: getImage('Achievements/Reply_AI_Agents/AI_Agents_Reply.png'),
+        alt: 'Reply AI Agents challenge visual',
+        href: 'https://challenges.reply.com/challenges/ai-agent/home/',
+      },
+    ],
+    description:
+      'Built a ReAct-based multi-agent system with LangChain and Langfuse for real-time fraud detection, then tuned recursion limits, token budgets, and temperature to improve efficiency under contest constraints.',
+  },
+  {
     title: '1st Place - IEEE-HKN International Hackathon 2025',
     subtitle: 'team9-spaghetti-overflow',
     date: '2025',
@@ -379,6 +402,8 @@ export const achievements = [
         href: 'https://hkn.ieee.org/alumni-news/2026/02/engineering-a-shared-future-the-2025-ieee-hkn-global-hackathon',
       },
     ],
+    description:
+      'Built Budget HQ with React, Node.js, PostgreSQL, JWT HTTP-only cookies, TOTP 2FA, RBAC middleware, and Dockerized deployment for a secure chapter-finance workflow.',
   },
   {
     title: '88th Place (Top 100) - Reply Hack The Code 2025',
@@ -398,6 +423,8 @@ export const achievements = [
         href: 'https://challenges.reply.com/tamtamy/challenges/category/coding',
       },
     ],
+    description:
+      'Placed in the top 100 by combining algorithmic optimization, contest pacing, and CTF-style problem solving across the Reply scoring format.',
   },
   {
     title: 'GNU/Linux Advanced Certificate',
@@ -417,6 +444,8 @@ export const achievements = [
         href: 'https://www.weeeopen.polito.it/',
       },
     ],
+    description:
+      'Covered GNU/Linux administration, shell workflows, system tooling, and open-source collaboration through the WEEE Open / NetStudent / open@polito course track.',
   },
   {
     title: 'Cambridge B2 First (FCE)',

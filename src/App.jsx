@@ -48,6 +48,15 @@ const tabKeyByPath = Object.fromEntries(
 
 const projectByKey = Object.fromEntries(projects.map((project) => [project.key, project]));
 const validProjectKeys = new Set(Object.keys(projectByKey));
+const projectPathByKey = Object.fromEntries(
+  projects.map((project) => [project.key, project.routePath || `/projects/${encodeURIComponent(project.key)}/`])
+);
+const projectKeyByPath = Object.fromEntries(
+  projects.flatMap((project) => [
+    [normalizePathname(project.routePath || `/projects/${encodeURIComponent(project.key)}/`), project.key],
+    [normalizePathname(`/projects/${encodeURIComponent(project.key)}/`), project.key],
+  ])
+);
 
 const headByTab = {
   about: {
@@ -79,15 +88,15 @@ const headByTab = {
   projects: {
     title: 'Projects | Renato Mignone',
     description:
-      'Cybersecurity research projects spanning AI-driven threat detection, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
+      'Cybersecurity research projects spanning AI-driven threat detection, agentic AI challenge work, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
     canonical: 'https://renatomignone.github.io/projects/',
     ogTitle: 'Projects | Renato Mignone',
     ogDescription:
-      'Cybersecurity research projects spanning AI-driven threat detection, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
+      'Cybersecurity research projects spanning AI-driven threat detection, agentic AI challenge work, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
     ogUrl: 'https://renatomignone.github.io/projects/',
     twitterTitle: 'Projects | Renato Mignone',
     twitterDescription:
-      'Cybersecurity research projects spanning AI-driven threat detection, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
+      'Cybersecurity research projects spanning AI-driven threat detection, agentic AI challenge work, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
   },
   education: {
     title: 'Education | Renato Mignone',
@@ -105,15 +114,15 @@ const headByTab = {
   achievements: {
     title: 'Achievements | Renato Mignone',
     description:
-      'IEEE-HKN Lifetime Member, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
+      'IEEE-HKN Lifetime Member, Reply AI Agents Challenge 2026, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
     canonical: 'https://renatomignone.github.io/achievements/',
     ogTitle: 'Achievements | Renato Mignone',
     ogDescription:
-      'IEEE-HKN Lifetime Member, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
+      'IEEE-HKN Lifetime Member, Reply AI Agents Challenge 2026, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
     ogUrl: 'https://renatomignone.github.io/achievements/',
     twitterTitle: 'Achievements | Renato Mignone',
     twitterDescription:
-      'IEEE-HKN Lifetime Member, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
+      'IEEE-HKN Lifetime Member, Reply AI Agents Challenge 2026, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
   },
   blog: {
     title: 'Blog | Renato Mignone',
@@ -141,19 +150,8 @@ function normalizePathname(pathname) {
 
 function getProjectKeyFromPath(pathname) {
   const normalizedPath = normalizePathname(pathname);
-  const segments = normalizedPath.split('/').filter(Boolean);
 
-  if (segments[0] !== 'projects' || segments.length < 2) {
-    return null;
-  }
-
-  const projectKey = decodeURIComponent(segments[1]);
-
-  if (!validProjectKeys.has(projectKey)) {
-    return null;
-  }
-
-  return projectKey;
+  return projectKeyByPath[normalizedPath] || null;
 }
 
 function getNavigationStateFromLocation(pathname, search) {
@@ -165,12 +163,17 @@ function getNavigationStateFromLocation(pathname, search) {
   }
 
   const normalizedPath = normalizePathname(pathname);
+  const projectKey = getProjectKeyFromPath(normalizedPath);
 
-  if (normalizedPath.startsWith('/projects/')) {
+  if (projectKey) {
     return {
       activeTab: 'projects',
-      projectKey: getProjectKeyFromPath(normalizedPath),
+      projectKey,
     };
+  }
+
+  if (normalizedPath.startsWith('/projects/')) {
+    return { activeTab: 'projects', projectKey: null };
   }
 
   const pathTab = tabKeyByPath[normalizedPath];
@@ -236,7 +239,7 @@ export default function App() {
   useEffect(() => {
     const targetPath =
       activeTab === 'projects' && selectedProject
-        ? `/projects/${encodeURIComponent(selectedProject.key)}/`
+        ? projectPathByKey[selectedProject.key] || `/projects/${encodeURIComponent(selectedProject.key)}/`
         : tabPathByKey[activeTab] || '/';
     const normalizedPath = normalizePathname(window.location.pathname);
 
@@ -264,7 +267,7 @@ export default function App() {
   }
 
   const projectDetailCanonical = selectedProject
-    ? `https://renatomignone.github.io/projects/${encodeURIComponent(selectedProject.key)}/`
+    ? `https://renatomignone.github.io${projectPathByKey[selectedProject.key] || `/projects/${encodeURIComponent(selectedProject.key)}/`}`
     : '';
 
   const projectDetailDescription = stripMarkdown(
