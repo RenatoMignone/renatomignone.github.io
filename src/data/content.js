@@ -356,7 +356,7 @@ export const education = [
 
 export const achievements = [
   {
-    title: 'Reply AI Agents Challenge 2026',
+    title: 'Top 60 (57th/2000 teams) AI Agents Challenge',
     subtitle: 'team spaghetti-overflow - 57th place globally',
     date: 'April 2026',
     type: 'competition',
