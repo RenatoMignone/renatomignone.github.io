@@ -399,7 +399,7 @@ export const achievements = [
       {
         src: getImage('Achievements/IEEE-HKN-Hackathon/Hackathon_Certificate.jpeg'),
         alt: 'IEEE-HKN Hackathon certificate',
-        href: 'https://hkn.ieee.org/alumni-news/2026/02/engineering-a-shared-future-the-2025-ieee-hkn-global-hackathon',
+        href: '/Achievements/files/IEEE-HKN_Hackathon.pdf',
       },
     ],
     description:
@@ -420,7 +420,7 @@ export const achievements = [
       {
         src: getImage('Achievements/Reply_CTF/Reply_Hack_The_Code_Certificate.jpeg'),
         alt: 'Reply Hack The Code certificate',
-        href: 'https://challenges.reply.com/tamtamy/challenges/category/coding',
+        href: '/Achievements/files/ReplyHackTheCodeChallenge2025_Certificate.pdf',
       },
     ],
     description:
@@ -441,7 +441,7 @@ export const achievements = [
       {
         src: getImage('Achievements/GNU_Linux/GNU_Certificate.jpeg'),
         alt: 'GNU/Linux advanced certificate',
-        href: 'https://www.weeeopen.polito.it/',
+        href: '/Achievements/files/Linux_Advanced.pdf',
       },
     ],
     description:
