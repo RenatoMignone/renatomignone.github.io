@@ -2,7 +2,7 @@
 
 ![hackathon-banner](resources/Hackathon-banner.png)
 
-Welcome to the Team 9 repository for the IEEE‑HKN International Hackathon 2025 — Spaghetti Overflow.
+Welcome to the Team 9 repository for the IEEE‑HKN International Hackathon 2025 - Spaghetti Overflow.
 
 **This repo is the central place** where our team will develop work, gather resources, and prepare final submission artifacts.
 
@@ -31,18 +31,18 @@ This project targets the **IEEE-HKN Budget Hack 2025 – Smart Budget Scheduler 
 - `docs/` – Presentation and documentation artifacts for the final pitch.
 - `resources/` – Hackathon brief, detailed requirements (`TASKS.md`), and other reference material.
 
-## Team 9 — Spaghetti Overflow
+## Team 9 - Spaghetti Overflow
 
 All listed team members are members of the **Mu Nu Chapter** at **Politecnico di Torino** (Turin, Italy).
 
-| Name | GitHub | LinkedIn | Email |
-| ---- | ------ | -------- | ----- |
+| Name              | GitHub                                                                                                               | LinkedIn                                                                                                                                  | Email                                                                                                       |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Andrea Botticella | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/Botti01)       | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/andrea-botticella-353169293/) | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:andrea.botticella@hknpolito.org) |
-| Elia Innocenti | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/eliainnocenti) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/eliainnocenti/) | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:elia.innocenti@shknpolito.org) |
+| Elia Innocenti    | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/eliainnocenti) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/eliainnocenti/)               | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:elia.innocenti@shknpolito.org)   |
 | Renato Mignone    | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/RenatoMignone) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/renato-mignone/)              | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:renato.mignone@hknpolito.org)    |
-| Simone Romano | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/sroman0) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/simone-romano-383277307/) | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:simone.romano@hknpolito.org) |
-| Eric Ruiz Giménez | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/thismanera) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/eric-ruiz-gimenez/) | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:eric.ruizgimenez@hknpolito.org) |
-| Claudia Sanna     | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/sannaclaudia) | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/claudiasanna1/)              | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:claudia.sanna@hknpolito.org)    |
+| Simone Romano     | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/sroman0)       | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/simone-romano-383277307/)     | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:simone.romano@hknpolito.org)     |
+| Eric Ruiz Giménez | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/thismanera)    | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/eric-ruiz-gimenez/)           | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:eric.ruizgimenez@hknpolito.org)  |
+| Claudia Sanna     | [![GitHub](https://img.shields.io/badge/GitHub-Profile-informational?logo=github)](https://github.com/sannaclaudia)  | [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?logo=linkedin)](https://www.linkedin.com/in/claudiasanna1/)               | [![Email](https://img.shields.io/badge/Email-Send-blue?logo=gmail)](mailto:claudia.sanna@hknpolito.org)     |
 
 ## Project Overview
 

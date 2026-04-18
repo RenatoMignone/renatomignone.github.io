@@ -101,14 +101,14 @@ eBPF programs are written in a restricted C dialect, compiled to eBPF bytecode, 
 
 **Key Components:**
 
-| Component | Description |
-|-----------|-------------|
-| **eBPF Bytecode** | Platform-independent instruction set (11 registers, 64-bit) |
-| **Verifier** | Static analyzer ensuring program safety before execution |
-| **JIT Compiler** | Translates bytecode to native CPU instructions |
-| **Maps** | Key-value stores for sharing data between eBPF programs and user space |
-| **Helpers** | Kernel functions callable from eBPF (e.g., `bpf_map_lookup_elem`) |
-| **Hooks** | Attachment points in kernel (kprobes, tracepoints, XDP, TC, LSM) |
+| Component         | Description                                                            |
+| ----------------- | ---------------------------------------------------------------------- |
+| **eBPF Bytecode** | Platform-independent instruction set (11 registers, 64-bit)            |
+| **Verifier**      | Static analyzer ensuring program safety before execution               |
+| **JIT Compiler**  | Translates bytecode to native CPU instructions                         |
+| **Maps**          | Key-value stores for sharing data between eBPF programs and user space |
+| **Helpers**       | Kernel functions callable from eBPF (e.g., `bpf_map_lookup_elem`)      |
+| **Hooks**         | Attachment points in kernel (kprobes, tracepoints, XDP, TC, LSM)       |
 
 ---
 
@@ -120,10 +120,10 @@ The verifier is the **security cornerstone** of eBPF. It performs static analysi
   <img src="resources/images/verifier_logic.jpg" width="300">
 </p>
 
-1. **Memory Safety** — No out-of-bounds reads/writes
-2. **Termination** — Program will always complete (no infinite loops)
-3. **Valid Operations** — Only allowed helpers and operations
-4. **Type Safety** — Correct use of pointers and data types
+1. **Memory Safety** - No out-of-bounds reads/writes
+2. **Termination** - Program will always complete (no infinite loops)
+3. **Valid Operations** - Only allowed helpers and operations
+4. **Type Safety** - Correct use of pointers and data types
 
 **Verifier Analysis Stages:**
 1.  **CFG Construction**: Build Control Flow Graph and identify execution paths.
@@ -154,7 +154,7 @@ To ensure safety without executing the code, the verifier simulates every instru
     * *Exploit Path:* If the verifier thinks a value is `0-100` but at runtime it is `1000`, bounds checks are bypassed (OOB R/W).
 3.  **Offset**: Where does this pointer point relative to the base object?
 
-> **The "Pruning" Problem:** To save time, if the verifier sees a code path that looks similar to one it already checked, it skips it ("pruning"). Many logic bugs hide here—where the verifier prunes a path it *thought* was safe, but actually wasn't.
+> **The "Pruning" Problem:** To save time, if the verifier sees a code path that looks similar to one it already checked, it skips it ("pruning"). Many logic bugs hide here-where the verifier prunes a path it *thought* was safe, but actually wasn't.
 
 ---
 
@@ -162,14 +162,14 @@ To ensure safety without executing the code, the verifier simulates every instru
 
 eBPF supports multiple program types, each attaching to different kernel hooks:
 
-| Program Type | Hook Point | Use Case |
-|--------------|------------|----------|
-| `BPF_PROG_TYPE_XDP` | Network driver (pre-stack) | DDoS mitigation, load balancing |
-| `BPF_PROG_TYPE_SCHED_CLS` | Traffic Control (TC) | Packet filtering, NAT |
-| `BPF_PROG_TYPE_KPROBE` | Kernel functions | Tracing, debugging |
-| `BPF_PROG_TYPE_TRACEPOINT` | Static kernel events | Performance monitoring |
-| `BPF_PROG_TYPE_LSM` | Linux Security Modules | Security policies |
-| `BPF_PROG_TYPE_SOCKET_FILTER` | Socket layer | Packet inspection |
+| Program Type                  | Hook Point                 | Use Case                        |
+| ----------------------------- | -------------------------- | ------------------------------- |
+| `BPF_PROG_TYPE_XDP`           | Network driver (pre-stack) | DDoS mitigation, load balancing |
+| `BPF_PROG_TYPE_SCHED_CLS`     | Traffic Control (TC)       | Packet filtering, NAT           |
+| `BPF_PROG_TYPE_KPROBE`        | Kernel functions           | Tracing, debugging              |
+| `BPF_PROG_TYPE_TRACEPOINT`    | Static kernel events       | Performance monitoring          |
+| `BPF_PROG_TYPE_LSM`           | Linux Security Modules     | Security policies               |
+| `BPF_PROG_TYPE_SOCKET_FILTER` | Socket layer               | Packet inspection               |
 
 **XDP (eXpress Data Path)** is particularly interesting for security research because it runs at the **earliest point** in the network stack, has **direct memory access**, and is **performance-critical**.
 
@@ -188,13 +188,13 @@ eBPF's ability to run custom code in kernel space makes it a **high-value target
 
 **Historical eBPF Vulnerabilities:**
 
-| CVE | Year | Description |
-|-----|------|-------------|
-| CVE-2020-8835 | 2020 | Verifier bounds tracking error, arbitrary R/W |
-| CVE-2021-3490 | 2021 | ALU32 bounds tracking, privilege escalation |
-| CVE-2021-31440 | 2021 | Bounds propagation bug |
-| CVE-2022-23222 | 2022 | Pointer arithmetic confusion |
-| CVE-2023-2163 | 2023 | Verifier log buffer overflow |
+| CVE            | Year | Description                                   |
+| -------------- | ---- | --------------------------------------------- |
+| CVE-2020-8835  | 2020 | Verifier bounds tracking error, arbitrary R/W |
+| CVE-2021-3490  | 2021 | ALU32 bounds tracking, privilege escalation   |
+| CVE-2021-31440 | 2021 | Bounds propagation bug                        |
+| CVE-2022-23222 | 2022 | Pointer arithmetic confusion                  |
+| CVE-2023-2163  | 2023 | Verifier log buffer overflow                  |
 
 This project focuses on identifying and exploiting similar **verifier logic bugs** in LTS 6.8.
 
@@ -202,23 +202,23 @@ This project focuses on identifying and exploiting similar **verifier logic bugs
 
 ## Threat Model
 
-Before diving into exploitation, it's essential to define the threat model — who is the attacker, what capabilities do they have, and what are they trying to achieve?
+Before diving into exploitation, it's essential to define the threat model - who is the attacker, what capabilities do they have, and what are they trying to achieve?
 
 ### Attacker Profile
 
-| Attribute | Description |
-|-----------|-------------|
-| **Access Level** | Unprivileged user access to a Linux system (LTS 6.8) |
+| Attribute        | Description                                                                     |
+| ---------------- | ------------------------------------------------------------------------------- |
+| **Access Level** | Unprivileged user access to a Linux system (LTS 6.8)                            |
 | **Capabilities** | Can load eBPF programs (requires `CAP_BPF` or root, depending on kernel config) |
-| **Limitations** | Cannot directly modify kernel code, modules, or bypass secure boot |
+| **Limitations**  | Cannot directly modify kernel code, modules, or bypass secure boot              |
 
 ### Attack Goals
 
-| Goal | Impact | Severity |
-|------|--------|----------|
-| **Arbitrary Kernel Read** | Leak kernel addresses (defeat KASLR), credentials, cryptographic keys | High |
-| **Arbitrary Kernel Write** | Modify `cred` structure → privilege escalation to root | Critical |
-| **Code Execution** | Overwrite function pointers → execute arbitrary kernel code | Critical |
+| Goal                       | Impact                                                                | Severity |
+| -------------------------- | --------------------------------------------------------------------- | -------- |
+| **Arbitrary Kernel Read**  | Leak kernel addresses (defeat KASLR), credentials, cryptographic keys | High     |
+| **Arbitrary Kernel Write** | Modify `cred` structure → privilege escalation to root                | Critical |
+| **Code Execution**         | Overwrite function pointers → execute arbitrary kernel code           | Critical |
 
 ### Attack Surface
 
@@ -241,14 +241,14 @@ The attack surface is specifically the **eBPF verifier's static analysis logic**
 
 The choice of **Linux Kernel LTS 6.8** as the target is deliberate:
 
-| Reason | Explanation |
-|--------|-------------|
-| **Long Term Support** | LTS kernels are deployed in production for 2-6 years, meaning vulnerabilities have prolonged impact |
-| **Wide Deployment** | Used in enterprise servers, cloud infrastructure (AWS, GCP, Azure), and embedded systems |
-| **Security Research Value** | Vulnerabilities discovered here have real-world implications |
-| **Verifier Maturity** | Contains the latest verifier improvements — if we can bypass it, older kernels are likely vulnerable too |
-| **Reproducibility** | Stable, well-documented version ensures consistent testing environment |
-| **eBPF Feature Set** | Supports all modern eBPF features (BTF, CO-RE, ringbuf) that might introduce new attack vectors |
+| Reason                      | Explanation                                                                                              |
+| --------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Long Term Support**       | LTS kernels are deployed in production for 2-6 years, meaning vulnerabilities have prolonged impact      |
+| **Wide Deployment**         | Used in enterprise servers, cloud infrastructure (AWS, GCP, Azure), and embedded systems                 |
+| **Security Research Value** | Vulnerabilities discovered here have real-world implications                                             |
+| **Verifier Maturity**       | Contains the latest verifier improvements - if we can bypass it, older kernels are likely vulnerable too |
+| **Reproducibility**         | Stable, well-documented version ensures consistent testing environment                                   |
+| **eBPF Feature Set**        | Supports all modern eBPF features (BTF, CO-RE, ringbuf) that might introduce new attack vectors          |
 
 > **Note**: Findings on LTS 6.8 may also apply to other kernel versions with similar verifier code. Backporting analysis would be a valuable extension of this work.
 
@@ -329,17 +329,17 @@ The repository `ebpf-exploitability-test/` contains work from a previous team (F
 
 ### The ISO-IEC TS 17961-2013 Standard
 
-The previous team based their vulnerability assessment on **ISO-IEC TS 17961-2013**, titled *"Information technology — Programming languages, their environments and system software interfaces — C Secure Coding Rules"*.
+The previous team based their vulnerability assessment on **ISO-IEC TS 17961-2013**, titled *"Information technology - Programming languages, their environments and system software interfaces - C Secure Coding Rules"*.
 
 This technical specification defines **46 rules** that identify common programming patterns in C that lead to undefined behavior, security vulnerabilities, or reliability issues. Each rule is numbered (5.1 through 5.46) and categorized by vulnerability type:
 
-| Category | Rule Examples | Vulnerability Type |
-|----------|---------------|--------------------|
-| **Memory Safety** | 5.2, 5.20, 5.21, 5.35 | Buffer overflows, dangling pointers, uninitialized memory |
-| **Type Safety** | 5.1, 5.10, 5.16 | Pointer casts, integer conversions, aliasing violations |
-| **Control Flow** | 5.4, 5.17 | Missing switch defaults, assignment in conditionals |
-| **Data Handling** | 5.24, 5.40, 5.46 | Format strings, tainted input propagation |
-| **Pointer Operations** | 5.22, 5.36 | Invalid pointer arithmetic, pointer comparisons |
+| Category               | Rule Examples         | Vulnerability Type                                        |
+| ---------------------- | --------------------- | --------------------------------------------------------- |
+| **Memory Safety**      | 5.2, 5.20, 5.21, 5.35 | Buffer overflows, dangling pointers, uninitialized memory |
+| **Type Safety**        | 5.1, 5.10, 5.16       | Pointer casts, integer conversions, aliasing violations   |
+| **Control Flow**       | 5.4, 5.17             | Missing switch defaults, assignment in conditionals       |
+| **Data Handling**      | 5.24, 5.40, 5.46      | Format strings, tainted input propagation                 |
+| **Pointer Operations** | 5.22, 5.36            | Invalid pointer arithmetic, pointer comparisons           |
 
 #### Why This Standard?
 
@@ -347,7 +347,7 @@ The team systematically applied each of these 46 rules to the XDP SynProxy code,
 
 > *"If we intentionally violate this rule, will the eBPF verifier catch it?"*
 
-This approach provides **comprehensive coverage** — rather than hunting for specific bugs, they tested the verifier against a standardized catalog of known vulnerability patterns.
+This approach provides **comprehensive coverage** - rather than hunting for specific bugs, they tested the verifier against a standardized catalog of known vulnerability patterns.
 
 ---
 
@@ -355,17 +355,17 @@ This approach provides **comprehensive coverage** — rather than hunting for sp
 
 Of the 46 rules, **22 are not applicable** to eBPF due to fundamental architectural constraints:
 
-| Constraint | Affected Rules | Reason |
-|------------|----------------|--------|
-| **No Dynamic Memory** | 5.2, 5.18, 5.21, 5.23, 5.34 | No `malloc()` or `free()` in eBPF |
-| **No Signal Handling** | 5.3, 5.5, 5.7 | No signal handlers in kernel context |
-| **No File Operations** | 5.12, 5.27, 5.41, 5.43 | No FILE structs or stdio |
-| **No Standard Library** | 5.8, 5.19, 5.29, 5.32, 5.37, 5.42 | Limited libc access |
-| **Not Security-Relevant** | 5.25, 5.38, 5.44 | Discarded as not useful for exploitation |
+| Constraint                | Affected Rules                    | Reason                                   |
+| ------------------------- | --------------------------------- | ---------------------------------------- |
+| **No Dynamic Memory**     | 5.2, 5.18, 5.21, 5.23, 5.34       | No `malloc()` or `free()` in eBPF        |
+| **No Signal Handling**    | 5.3, 5.5, 5.7                     | No signal handlers in kernel context     |
+| **No File Operations**    | 5.12, 5.27, 5.41, 5.43            | No FILE structs or stdio                 |
+| **No Standard Library**   | 5.8, 5.19, 5.29, 5.32, 5.37, 5.42 | Limited libc access                      |
+| **Not Security-Relevant** | 5.25, 5.38, 5.44                  | Discarded as not useful for exploitation |
 
 **Applicable Rules**: ~24 rules could be tested in the eBPF environment.
 
-**Key Finding**: Of those 24 applicable rules, **21 violations passed the verifier** — a concerning result that motivated this follow-up exploitation work.
+**Key Finding**: Of those 24 applicable rules, **21 violations passed the verifier** - a concerning result that motivated this follow-up exploitation work.
 
 ---
 
@@ -403,7 +403,7 @@ A **SYN Proxy** acts as an intermediary that validates clients before forwarding
   <img src="resources/images/xdp_stack_comparison.jpg" width="600">
 </p>
 
-Traditional SYN proxies operate in user space or higher in the kernel stack, which introduces latency. **XDP (eXpress Data Path)** solves this by running the SYN proxy logic at the **earliest possible point** — directly in the network driver:
+Traditional SYN proxies operate in user space or higher in the kernel stack, which introduces latency. **XDP (eXpress Data Path)** solves this by running the SYN proxy logic at the **earliest possible point** - directly in the network driver:
 
 **XDP SynProxy advantages**:
 - **Line-rate processing**: Can handle millions of packets per second
@@ -427,8 +427,8 @@ The previous team chose this target because:
 - It's **real production code** from Linux kernel selftests
 - It involves **complex pointer arithmetic** for packet parsing
 - It uses **multiple eBPF features** (maps, helpers, tail calls)
-- It's **security-critical** — bugs here could disable DDoS protection or leak information
-- It's **performance-critical** — must process packets at wire speed
+- It's **security-critical** - bugs here could disable DDoS protection or leak information
+- It's **performance-critical** - must process packets at wire speed
 
 ---
 
@@ -438,7 +438,7 @@ The previous team chose this target because:
   <img src="resources/images/user_code_injection.jpg" width="600">
 </p>
 
-A crucial distinction to understand: `xdp_synproxy_kern.c` is **not** part of the Linux kernel itself. It's an **eBPF program** — user-provided code that gets loaded *into* the kernel at runtime:
+A crucial distinction to understand: `xdp_synproxy_kern.c` is **not** part of the Linux kernel itself. It's an **eBPF program** - user-provided code that gets loaded *into* the kernel at runtime:
 
 This is the **power and danger** of eBPF: anyone with appropriate privileges can load custom code that runs inside the kernel with full kernel privileges.
 
@@ -492,13 +492,13 @@ For a vulnerability to be exploitable, it must be **preserved** through this tra
 
 The previous team found **~21 cases** where the verifier **incorrectly accepted** vulnerable code:
 
-| Outcome | Count | Meaning |
-|---------|-------|---------|
-| Verifier blocked | ~14 | Security works ✓ |
-| Compiler blocked | ~8 | Never reached verifier |
-| **Verifier passed + Exploitable** | **~9** | **Security failure — PRIMARY TARGETS** |
-| **Verifier passed + Limited** | **~12** | **Uncertain — SECONDARY TARGETS** |
-| Verifier passed + Safe | ~17 | Logic bugs but no security impact |
+| Outcome                           | Count   | Meaning                                |
+| --------------------------------- | ------- | -------------------------------------- |
+| Verifier blocked                  | ~14     | Security works ✓                       |
+| Compiler blocked                  | ~8      | Never reached verifier                 |
+| **Verifier passed + Exploitable** | **~9**  | **Security failure - PRIMARY TARGETS** |
+| **Verifier passed + Limited**     | **~12** | **Uncertain - SECONDARY TARGETS**      |
+| Verifier passed + Safe            | ~17     | Logic bugs but no security impact      |
 
 The **9 "Exploitable"** and **12 "Limited"** cases represent situations where:
 1. Intentionally vulnerable code was written
@@ -514,14 +514,14 @@ The **9 "Exploitable"** and **12 "Limited"** cases represent situations where:
 
 Understanding the distinction between the previous team's work and mine is crucial:
 
-| Aspect | Previous Team (Theoretical) | My Work (Practical) |
-|--------|----------------------------|---------------------|
+| Aspect            | Previous Team (Theoretical)         | My Work (Practical)                        |
+| ----------------- | ----------------------------------- | ------------------------------------------ |
 | **Core Question** | "Does this code pass the verifier?" | "Can I actually exploit this to get root?" |
-| **Analysis Type** | Source code analysis | Bytecode + runtime analysis |
-| **Output** | Classification (YES/LIMITED/NO) | Working PoC exploits |
-| **Validation** | Static assessment | Dynamic exploitation |
-| **Conclusion** | "This COULD be dangerous" | "This IS dangerous, here's proof" |
-| **Deliverable** | Vulnerability catalog | Functional exploit code |
+| **Analysis Type** | Source code analysis                | Bytecode + runtime analysis                |
+| **Output**        | Classification (YES/LIMITED/NO)     | Working PoC exploits                       |
+| **Validation**    | Static assessment                   | Dynamic exploitation                       |
+| **Conclusion**    | "This COULD be dangerous"           | "This IS dangerous, here's proof"          |
+| **Deliverable**   | Vulnerability catalog               | Functional exploit code                    |
 
 **The Gap**: Knowing a vulnerability *exists* is different from proving it's *exploitable*. Many theoretical vulnerabilities fail in practice due to:
 - Compiler optimizations neutralizing the bug
@@ -569,13 +569,13 @@ The `vmctl.sh` script provides complete VM lifecycle management:
 ```
 
 **VM Specifications:**
-| Parameter | Value |
-|-----------|-------|
+| Parameter  | Value                            |
+| ---------- | -------------------------------- |
 | Base Image | Ubuntu 24.04 (Noble) Cloud Image |
-| Memory | 4096 MB |
-| vCPUs | 2 |
-| Disk | 20 GB |
-| Hypervisor | KVM/QEMU via libvirt |
+| Memory     | 4096 MB                          |
+| vCPUs      | 2                                |
+| Disk       | 20 GB                            |
+| Hypervisor | KVM/QEMU via libvirt             |
 
 **Cloud-Init Provisioning**: The VM is automatically configured on first boot using `cloud-init` with:
 - Pre-installed development tools (`clang`, `llvm`, `bpftool`, `make`)
@@ -585,7 +585,7 @@ The `vmctl.sh` script provides complete VM lifecycle management:
 
 #### Key Design Decisions
 
-- **Single VM topology**: The team initially attempted a 3-veth (virtual Ethernet) topology to simulate client/proxy/server separation. However, virtual interfaces caused **checksum offloading issues** with SYN cookies — the kernel's checksum calculation differed from hardware expectations. They simplified to a single real interface where the XDP program, server, and client all run within or connect to the same VM.
+- **Single VM topology**: The team initially attempted a 3-veth (virtual Ethernet) topology to simulate client/proxy/server separation. However, virtual interfaces caused **checksum offloading issues** with SYN cookies - the kernel's checksum calculation differed from hardware expectations. They simplified to a single real interface where the XDP program, server, and client all run within or connect to the same VM.
 
 - **tmux testing sessions**: The `start_session.sh` script creates a multi-pane tmux session with:
   - Pane 1: XDP SynProxy program output
@@ -598,17 +598,17 @@ The `vmctl.sh` script provides complete VM lifecycle management:
 
 > ⚠️ **Terminology Clarification**: In standard software development, a "patch" typically means a **fix** for a bug or vulnerability. **In this project, the meaning is inverted**: our patches **inject vulnerabilities** into clean code, not remove them. We use the Git patch format purely as a **delivery mechanism** to systematically introduce specific, isolated vulnerabilities into the `xdp_synproxy_kern.c` codebase for testing purposes.
 
-A **patch** (or diff) is a text file that describes the differences between two versions of a file. While patches are traditionally used to distribute bug fixes, in this research context they serve as **vulnerability injection vectors** — each patch transforms the clean, safe `xdp_synproxy_kern.c` into a version containing a specific ISO-17961 vulnerability.
+A **patch** (or diff) is a text file that describes the differences between two versions of a file. While patches are traditionally used to distribute bug fixes, in this research context they serve as **vulnerability injection vectors** - each patch transforms the clean, safe `xdp_synproxy_kern.c` into a version containing a specific ISO-17961 vulnerability.
 
 #### Why Use Patches for Vulnerability Injection?
 
-| Benefit | Description |
-|---------|-------------|
-| **Isolation** | Each vulnerability exists in its own patch — no cross-contamination |
-| **Reproducibility** | Anyone can recreate the exact vulnerable state |
-| **Reversibility** | Easy to apply and revert (`git apply -R`) |
-| **Documentation** | Patch metadata includes vulnerability description |
-| **Automation** | xvtlas can iterate through patches programmatically |
+| Benefit             | Description                                                         |
+| ------------------- | ------------------------------------------------------------------- |
+| **Isolation**       | Each vulnerability exists in its own patch - no cross-contamination |
+| **Reproducibility** | Anyone can recreate the exact vulnerable state                      |
+| **Reversibility**   | Easy to apply and revert (`git apply -R`)                           |
+| **Documentation**   | Patch metadata includes vulnerability description                   |
+| **Automation**      | xvtlas can iterate through patches programmatically                 |
 
 ---
 
@@ -755,13 +755,13 @@ They applied 46 C vulnerability rules to the target code to test the verifier's 
 
 ### What They Produced
 
-| Artifact | Description |
-|----------|-------------|
-| **60+ vulnerability patches** | Each implements a specific ISO-IEC TS 17961-2013 rule violation |
-| **Base target: `xdp_synproxy_kern.c`** | Real XDP SYN proxy from Linux kernel selftests |
-| **xvtlas tool** | Go automation suite for patch/compile/verify workflow |
-| **patches.csv** | Summary table with exploitability classification |
-| **Detailed documentation** | 1500+ lines explaining each vulnerability |
+| Artifact                               | Description                                                     |
+| -------------------------------------- | --------------------------------------------------------------- |
+| **60+ vulnerability patches**          | Each implements a specific ISO-IEC TS 17961-2013 rule violation |
+| **Base target: `xdp_synproxy_kern.c`** | Real XDP SYN proxy from Linux kernel selftests                  |
+| **xvtlas tool**                        | Go automation suite for patch/compile/verify workflow           |
+| **patches.csv**                        | Summary table with exploitability classification                |
+| **Detailed documentation**             | 1500+ lines explaining each vulnerability                       |
 
 ---
 
@@ -778,17 +778,17 @@ They applied 46 C vulnerability rules to the target code to test the verifier's 
 
 ### Vulnerabilities Marked as "Exploitable"
 
-| Patch | ISO Rule | Vulnerability Type | Their Assessment |
-|-------|----------|-------------------|------------------|
-| `5_06a_argcomp` | 5.6 | Function pointer mismatch | Register/stack corruption |
-| `5_06b_argcomp` | 5.6 | Wrong argument count | Stack memory overwrite |
-| `5_10a_exploit_intptrconv` | 5.10 | Pointer truncation bypass | **Info disclosure** |
-| `5_14_nullref` | 5.14 | Null pointer dereference | Invalid memory access |
-| `5_17_swtchdflt` | 5.17 | Missing switch default | Undefined firewall behavior |
-| `5_20a_libptr` | 5.20 | Buffer overflow (8 bytes) | Adjacent stack corruption |
-| `5_20c_libptr` | 5.20 | Type confusion overflow | 12-byte buffer overflow |
-| `5_35_uninit_mem` | 5.35 | Uninitialized memory read | Kernel stack data leak |
-| `5_35a_unint_mem` | 5.35 | Uninitialized memory read | Kernel stack data leak |
+| Patch                      | ISO Rule | Vulnerability Type        | Their Assessment            |
+| -------------------------- | -------- | ------------------------- | --------------------------- |
+| `5_06a_argcomp`            | 5.6      | Function pointer mismatch | Register/stack corruption   |
+| `5_06b_argcomp`            | 5.6      | Wrong argument count      | Stack memory overwrite      |
+| `5_10a_exploit_intptrconv` | 5.10     | Pointer truncation bypass | **Info disclosure**         |
+| `5_14_nullref`             | 5.14     | Null pointer dereference  | Invalid memory access       |
+| `5_17_swtchdflt`           | 5.17     | Missing switch default    | Undefined firewall behavior |
+| `5_20a_libptr`             | 5.20     | Buffer overflow (8 bytes) | Adjacent stack corruption   |
+| `5_20c_libptr`             | 5.20     | Type confusion overflow   | 12-byte buffer overflow     |
+| `5_35_uninit_mem`          | 5.35     | Uninitialized memory read | Kernel stack data leak      |
+| `5_35a_unint_mem`          | 5.35     | Uninitialized memory read | Kernel stack data leak      |
 
 ---
 
@@ -796,19 +796,19 @@ They applied 46 C vulnerability rules to the target code to test the verifier's 
 
 These vulnerabilities passed the verifier but have uncertain or constrained exploitation potential:
 
-| Patch | ISO Rule | Vulnerability Type | Their Assessment |
-|-------|----------|-------------------|------------------|
-| `5_06d_argcomp` | 5.6 | Wrong argument types | Value truncation (localized impact) |
-| `5_14a_nullref` | 5.14 | Null pointer dereference | Invalid access, no escape path |
-| `5_16b_signconv` | 5.16 | Signed conversion | Logic errors only |
-| `5_33a_restrict` | 5.33 | Restrict pointer violation | Logic/data corruption in stack |
-| `5_33b_restrict` | 5.33 | Restrict pointer violation | Local stack data corruption |
-| `5_36a_ptrobj` | 5.36 | Pointer comparison UB | Memory layout information leak |
-| `5_36b_ptrobj` | 5.36 | Context pointer comparison | Kernel layout info disclosure |
-| `5_36c_ptrobj` | 5.36 | Map pointer comparison | Heap organization leak |
-| `5_39_taintnoproto` | 5.39 | Tainted function pointer | Unpredictable logic behavior |
-| `5_45_invfmtstr` | 5.45 | Invalid format strings | Address leak via logging |
-| `5_46b_taintsink` | 5.46 | Tainted memory copy | Attacker-controlled packet alteration |
+| Patch               | ISO Rule | Vulnerability Type         | Their Assessment                      |
+| ------------------- | -------- | -------------------------- | ------------------------------------- |
+| `5_06d_argcomp`     | 5.6      | Wrong argument types       | Value truncation (localized impact)   |
+| `5_14a_nullref`     | 5.14     | Null pointer dereference   | Invalid access, no escape path        |
+| `5_16b_signconv`    | 5.16     | Signed conversion          | Logic errors only                     |
+| `5_33a_restrict`    | 5.33     | Restrict pointer violation | Logic/data corruption in stack        |
+| `5_33b_restrict`    | 5.33     | Restrict pointer violation | Local stack data corruption           |
+| `5_36a_ptrobj`      | 5.36     | Pointer comparison UB      | Memory layout information leak        |
+| `5_36b_ptrobj`      | 5.36     | Context pointer comparison | Kernel layout info disclosure         |
+| `5_36c_ptrobj`      | 5.36     | Map pointer comparison     | Heap organization leak                |
+| `5_39_taintnoproto` | 5.39     | Tainted function pointer   | Unpredictable logic behavior          |
+| `5_45_invfmtstr`    | 5.45     | Invalid format strings     | Address leak via logging              |
+| `5_46b_taintsink`   | 5.46     | Tainted memory copy        | Attacker-controlled packet alteration |
 
 ---
 
@@ -817,47 +817,47 @@ These vulnerabilities passed the verifier but have uncertain or constrained expl
 These vulnerabilities were either blocked by the compiler, blocked by the verifier, or passed but had no security impact:
 
 **Blocked by Compilation Errors (8 patches):**
-| Patch | Reason |
-|-------|--------|
+| Patch           | Reason                         |
+| --------------- | ------------------------------ |
 | `5_06c_argcomp` | Conflicting types for function |
-| `5_13_objdec` | Conflicting types for variable |
-| `5_13b_objdec` | Conflicting types for variable |
-| `5_22d_invptr` | Array subscript out of bounds |
-| `5_24a_usrfmt` | Incompatible pointer types |
+| `5_13_objdec`   | Conflicting types for variable |
+| `5_13b_objdec`  | Conflicting types for variable |
+| `5_22d_invptr`  | Array subscript out of bounds  |
+| `5_24a_usrfmt`  | Incompatible pointer types     |
 
 **Blocked by eBPF Verifier (12 patches):**
-| Patch | Verifier Error |
-|-------|----------------|
-| `5_4a_boolasgn` | Infinite loop detected |
-| `5_4b_boolasgn` | Infinite loop detected |
-| `5_06e_argcomp` | R1 type=scalar expected=map_ptr |
-| `5_10a_intptrconv` | Pointer arithmetic with <<= prohibited |
-| `5_10b_intptrconv` | R1 invalid mem access 'scalar' |
-| `5_14b_nullref` | R7 invalid mem access 'map_value_or_null' |
-| `5_16a_signconv` | R8 offset outside packet |
-| `5_20b_libptr` | Invalid indirect access to stack |
-| `5_22c_invptr` | Invalid access to context parameter |
-| `5_24b_usrfmt` | Invalid access to context parameter |
-| `5_35b_unint_mem` | R1 invalid mem access 'scalar' |
-| `5_40_taintformatio` | Invalid indirect access to stack |
-| `5_46a_taintsink` | Unbounded min value not allowed |
-| `5_46c_taintsink` | Address R11 invalid (VLA attempt) |
+| Patch                | Verifier Error                            |
+| -------------------- | ----------------------------------------- |
+| `5_4a_boolasgn`      | Infinite loop detected                    |
+| `5_4b_boolasgn`      | Infinite loop detected                    |
+| `5_06e_argcomp`      | R1 type=scalar expected=map_ptr           |
+| `5_10a_intptrconv`   | Pointer arithmetic with <<= prohibited    |
+| `5_10b_intptrconv`   | R1 invalid mem access 'scalar'            |
+| `5_14b_nullref`      | R7 invalid mem access 'map_value_or_null' |
+| `5_16a_signconv`     | R8 offset outside packet                  |
+| `5_20b_libptr`       | Invalid indirect access to stack          |
+| `5_22c_invptr`       | Invalid access to context parameter       |
+| `5_24b_usrfmt`       | Invalid access to context parameter       |
+| `5_35b_unint_mem`    | R1 invalid mem access 'scalar'            |
+| `5_40_taintformatio` | Invalid indirect access to stack          |
+| `5_46a_taintsink`    | Unbounded min value not allowed           |
+| `5_46c_taintsink`    | Address R11 invalid (VLA attempt)         |
 
 **Passed Verifier but Not Exploitable (19 patches):**
-| Patch | Reason |
-|-------|--------|
-| `5_01a/b/c_ptrcomp` | Memory bounds still enforced by verifier |
-| `5_9_padcomp` | Logic non-determinism only, no memory exposure |
-| `5_11_alignconv` | Logical misinterpretation, not memory exploitable |
-| `5_11a/c_alignconv` | Logical misinterpretation, not memory exploitable |
-| `5_15_addrescape` | Dangling pointer but stack managed per-packet |
-| `5_15a/b_addrescape` | Dangling pointer but stack managed per-packet |
-| `5_22_invptr` | Verifier-enforced memory bounds |
-| `5_22b/e/f_invptr` | Logical misinterpretation only |
-| `5_26a-e_diverr` | Division by zero results in 0, no crash |
-| `5_28_strmod` | Read-only memory, program terminates |
-| `5_30_intoflow` | Two's complement arithmetic, no memory violation |
-| `5_31a/b_nonnullcs` | Controlled memory layout required |
+| Patch                | Reason                                            |
+| -------------------- | ------------------------------------------------- |
+| `5_01a/b/c_ptrcomp`  | Memory bounds still enforced by verifier          |
+| `5_9_padcomp`        | Logic non-determinism only, no memory exposure    |
+| `5_11_alignconv`     | Logical misinterpretation, not memory exploitable |
+| `5_11a/c_alignconv`  | Logical misinterpretation, not memory exploitable |
+| `5_15_addrescape`    | Dangling pointer but stack managed per-packet     |
+| `5_15a/b_addrescape` | Dangling pointer but stack managed per-packet     |
+| `5_22_invptr`        | Verifier-enforced memory bounds                   |
+| `5_22b/e/f_invptr`   | Logical misinterpretation only                    |
+| `5_26a-e_diverr`     | Division by zero results in 0, no crash           |
+| `5_28_strmod`        | Read-only memory, program terminates              |
+| `5_30_intoflow`      | Two's complement arithmetic, no memory violation  |
+| `5_31a/b_nonnullcs`  | Controlled memory layout required                 |
 
 ---
 
@@ -1122,11 +1122,11 @@ This workflow bridges the gap between theoretical vulnerability assessment and p
 
 The following vulnerabilities are the primary focus for practical exploitation in this project:
 
-- **5.6a argcomp** — Function pointer type incompatibility
-- **5.6b argcomp** — Wrong number of arguments
-- **5.6d argcomp** — Wrong argument types
-- **5.39 taintnoproto** — Using tainted values as function pointers without prototypes
-- **5.46b taintsink** — Memory copy with tainted length
+- **5.6a argcomp** - Function pointer type incompatibility
+- **5.6b argcomp** - Wrong number of arguments
+- **5.6d argcomp** - Wrong argument types
+- **5.39 taintnoproto** - Using tainted values as function pointers without prototypes
+- **5.46b taintsink** - Memory copy with tainted length
 
 ---
 

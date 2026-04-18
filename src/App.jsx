@@ -62,13 +62,13 @@ const headByTab = {
   about: {
     title: 'Renato Mignone | Cybersecurity Researcher & Engineer',
     description:
-      'Portfolio of Renato Mignone — security researcher focused on applied cryptography, post-quantum protocols, systems security, and AI-driven threat detection.',
+      'Portfolio of Renato Mignone - security researcher focused on applied cryptography, post-quantum protocols, systems security, and AI-driven threat detection.',
     canonical: 'https://renatomignone.github.io/',
-    ogTitle: 'Renato Mignone — Cybersecurity Researcher & Engineer',
+    ogTitle: 'Renato Mignone - Cybersecurity Researcher & Engineer',
     ogDescription:
       'Portfolio of Renato Mignone: applied cybersecurity research and engineering across systems security, AI security, and resilient architecture design.',
     ogUrl: 'https://renatomignone.github.io/',
-    twitterTitle: 'Renato Mignone — Cybersecurity Researcher & Engineer',
+    twitterTitle: 'Renato Mignone - Cybersecurity Researcher & Engineer',
     twitterDescription:
       'Portfolio of Renato Mignone: applied cybersecurity research and engineering across systems security, AI security, and resilient architecture design.',
   },
@@ -277,15 +277,15 @@ export default function App() {
   const pageHead =
     activeTab === 'projects' && selectedProject
       ? {
-          title: `${selectedProject.name} | Renato Mignone`,
-          description: projectDetailDescription,
-          canonical: projectDetailCanonical,
-          ogTitle: `${selectedProject.name} | Renato Mignone`,
-          ogDescription: projectDetailDescription,
-          ogUrl: projectDetailCanonical,
-          twitterTitle: `${selectedProject.name} | Renato Mignone`,
-          twitterDescription: projectDetailDescription,
-        }
+        title: `${selectedProject.name} | Renato Mignone`,
+        description: projectDetailDescription,
+        canonical: projectDetailCanonical,
+        ogTitle: `${selectedProject.name} | Renato Mignone`,
+        ogDescription: projectDetailDescription,
+        ogUrl: projectDetailCanonical,
+        twitterTitle: `${selectedProject.name} | Renato Mignone`,
+        twitterDescription: projectDetailDescription,
+      }
       : headByTab[activeTab] || headByTab.about;
 
   return (
@@ -321,6 +321,7 @@ export default function App() {
                   aboutOverview={aboutOverview}
                   aboutBanner={aboutBanner}
                   skillGroups={skillGroups}
+                  links={profile.links}
                 />
               )}
               {activeTab === 'blog' && <Blog />}

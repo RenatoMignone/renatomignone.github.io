@@ -29,7 +29,7 @@ export const profile = {
   relocationNote: 'Always open to relocation for new experiences.',
   status: 'Open to opportunities',
   currentRole:
-    'I build practical security solutions across applied cryptography, systems security, and AI-driven threat analysis, with a strong focus on real-world resilience and deployment.',
+    'Bridging rigorous security research with real-world engineering.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/126204555?v=4',
   avatarAlt: 'Renato Mignone profile photo',
   links: [
@@ -53,15 +53,15 @@ export const profile = {
   footer: '@ Huawei Data Privacy Lab',
 };
 
-export const bio = `My passion for **cybersecurity** began during my Bachelor's at **Universita degli Studi del Sannio**, where my thesis research on malware analysis and software supply chain security went beyond detecting overtly malicious code and focused on uncovering hidden behaviours in trusted systems.
+export const bio = `My passion for **cybersecurity** began at **Unisannio**, where my thesis research on malware analysis and software supply chain security focused on uncovering hidden behaviours in trusted systems.
 
-That path led me to **Politecnico di Torino** for an MSc in Cybersecurity Engineering, where I built a broad foundation across **cryptography**, **network security**, **hardware security**, **wireless security**, **kernel security**, **AI-driven threat detection**, and **web application security**. I have deliberately avoided narrowing down too early, because understanding the full attack surface is what makes a security engineer truly effective.
+That path led me to **Politecnico di Torino** for an MEng in Cybersecurity Engineering, where I built a broad foundation across **cryptography**, **network security**, **hardware security**, **wireless security**, **kernel security**, **AI-driven threat detection**, and **web application security** - deliberately broad, because understanding the full attack surface is what makes a security engineer effective.
 
-From there, I moved abroad to **Huawei Research in Dusseldorf**, where I work on next-generation privacy-preserving technologies and secure authentication systems, applying cryptographic research to challenges that will remain relevant long after today's infrastructure evolves.
+From there, I moved to **Huawei Research in Dusseldorf**, working on privacy-preserving technologies and post-quantum secure authentication, applying cryptographic research to challenges that will matter as infrastructure evolves.
 
-Whether the problem is **vulnerability research**, **secure system design**, **threat analysis**, or **applied cryptography**, I am drawn to work that sits at the intersection of rigorous theory and real-world impact.
+Whether the problem is **vulnerability research**, **secure system design**, **threat analysis**, or **applied cryptography**, I am drawn to work at the intersection of rigorous theory and real-world impact.
 
-I also have a growing interest in **new and cutting-edge technologies**, especially **AI agentic tools** and their **security** and **architectural implications**: trust boundaries, orchestration risk, model-to-tool attack surfaces, and resilient-by-design deployment patterns.
+I also have a growing interest in **agentic AI systems** and their security and implications: trust boundaries, orchestration risk, model-to-tool attack surfaces, and resilient-by-design deployment patterns.
 
 Outside work, I am a **sport enthusiast** with a passion for basketball and the outdoors, always drawn to new landscapes and open spaces.`;
 
