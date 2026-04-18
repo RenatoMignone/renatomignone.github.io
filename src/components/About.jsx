@@ -8,6 +8,7 @@ const skillChipStyles = {
   'AI for Cybersecurity': 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55]',
   Programming: 'border-[#cfd6df] bg-[#eef2f6] text-[#3e556b]',
   'Systems & Platforms': 'border-[#c7e6c1] bg-[#edf9ea] text-[#2e7a3f]',
+  'Agentic AI Systems': 'border-[#ffc9b5] bg-[#fff0ea] text-[#a03d1a]',
 };
 
 export default function About({ bio, aboutOverview, aboutBanner, skillGroups }) {

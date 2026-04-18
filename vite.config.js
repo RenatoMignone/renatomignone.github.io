@@ -33,7 +33,8 @@ export default defineConfig({
         ...projectRoutes,
       ],
       renderer: new Renderer({
-        renderAfterTime: 3000,
+        renderAfterElementExists: '[data-prerender-ready]',
+        timeout: 10000,
       }),
     }),
   ],

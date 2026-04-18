@@ -101,15 +101,15 @@ const headByTab = {
   education: {
     title: 'Education | Renato Mignone',
     description:
-      'MEng Cybersecurity Engineering at Politecnico di Torino. Computer Science undergraduate with thesis research focused on user privacy and security.',
+      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30). BSc in Computer Engineering with thesis research on malware analysis and software supply chain security.',
     canonical: 'https://renatomignone.github.io/education/',
     ogTitle: 'Education | Renato Mignone',
     ogDescription:
-      'MEng Cybersecurity Engineering at Politecnico di Torino. Computer Science undergraduate with thesis research focused on user privacy and security.',
+      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30). BSc in Computer Engineering with thesis research on malware analysis and software supply chain security.',
     ogUrl: 'https://renatomignone.github.io/education/',
     twitterTitle: 'Education | Renato Mignone',
     twitterDescription:
-      'MEng Cybersecurity Engineering at Politecnico di Torino. Computer Science undergraduate with thesis research focused on user privacy and security.',
+      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30). BSc in Computer Engineering with thesis research on malware analysis and software supply chain security.',
   },
   achievements: {
     title: 'Achievements | Renato Mignone',
@@ -188,7 +188,7 @@ function getNavigationStateFromLocation(pathname, search) {
 function stripMarkdown(value) {
   return (value || '')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
-    .replace(/[*_`>#~-]/g, '')
+    .replace(/[*_`>#~]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }

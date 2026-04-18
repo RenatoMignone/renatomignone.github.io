@@ -201,6 +201,7 @@ export const experience = [
     location: 'Dusseldorf, North Rhine-Westphalia, Germany - On-site',
     period: 'Mar 2026 - Present - 2 mos',
     type: 'contract',
+    typeLabel: 'Internship',
     logoFallback: 'Huawei',
     logo: {
       src: getImage('Experience/Huawei/Huawei_Logo.png'),
@@ -233,6 +234,7 @@ export const experience = [
     location: 'Mu Nu Chapter, Politecnico di Torino',
     period: 'Dec 2025 - Present - 5 mos',
     type: 'honor',
+    typeLabel: 'Honor Society',
     logoFallback: 'HKN',
     logo: {
       src: getImage('Experience/IEEE-HKN/IEEE-HKN_Logo.jpeg'),
@@ -268,6 +270,7 @@ export const experience = [
     location: 'Turin, Piedmont, Italy - On-site',
     period: 'Apr 2025 - Present - 1 yr 1 mo',
     type: 'operations',
+    typeLabel: 'Student Organization',
     logoFallback: 'Mu Nu',
     logo: {
       src: getImage('Experience/MuNu/MuNu_Logo.jpeg'),
@@ -300,6 +303,7 @@ export const education = [
   {
     degree: 'Master of Engineering, Cybersecurity Engineering',
     institution: 'Politecnico di Torino',
+    defaultExpanded: true,
     location: 'Turin, Italy',
     period: 'Sep 2024 - Oct 2026',
     grade: 'GPA 29.48/30',

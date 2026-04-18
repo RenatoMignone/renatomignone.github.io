@@ -28,7 +28,7 @@ export default function Experience({ items }) {
 
                 <div className="flex items-center gap-2">
                   <span className="rounded bg-accentSubtle px-2 py-0.5 text-xs capitalize text-accent">
-                    {item.type}
+                    {item.typeLabel || item.type}
                   </span>
                 </div>
               </div>

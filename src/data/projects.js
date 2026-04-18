@@ -174,7 +174,7 @@ function getGitHubPreviewImage(github) {
 export const projects = [
   {
     key: 'AI_Agent_Hackathon',
-    routePath: '/AI_Agent_Hackathon/',
+    routePath: '/projects/AI_Agent_Hackathon/',
     name: 'AI Agents - Reply Code Challenge 2026',
     category: 'ctf',
     tags: ['LangChain', 'Langfuse', 'ReAct', 'multi-agent', 'fraud detection', 'token budget', 'prompt tuning'],

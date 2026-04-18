@@ -28,7 +28,7 @@ export default function ProjectDetail({ project, onBack }) {
       <header className="rounded-lg border border-borderMain bg-bgSurface p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-textPrimary">{project.name}</h2>
+            <h1 className="text-lg font-semibold text-textPrimary">{project.name}</h1>
             <div className="mt-2">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
@@ -85,7 +85,7 @@ export default function ProjectDetail({ project, onBack }) {
             h3: ({ children }) => (
               <h4 className="mt-4 text-sm font-semibold uppercase tracking-wide text-textPrimary">
                 {children}
-</h4>
+              </h4>
             ),
             p: ({ children }) => (
               <p className="mt-3 text-sm leading-relaxed text-textSecondary">{children}</p>

@@ -6,7 +6,7 @@ import { LinkedMediaStrip, LogoBadge } from './LinkedMedia';
 export default function Education({ items }) {
   const [expanded, setExpanded] = useState(() =>
     Object.fromEntries(
-      items.map((item) => [item.degree, item.degree.startsWith('MSc')])
+      items.map((item) => [item.degree, item.defaultExpanded === true])
     )
   );
 

@@ -5,11 +5,14 @@ export default function Blog() {
         <h2 className="text-sm uppercase tracking-widest text-textSecondary">Blog</h2>
 
         <article className="mt-3 rounded-lg border border-borderMain bg-bgSurface p-5">
-          <p className="text-sm font-medium text-textPrimary">No posts yet.</p>
+          <p className="text-sm font-medium text-textPrimary">Coming soon.</p>
           <p className="mt-2 text-sm leading-relaxed text-textSecondary">
-            I have not published articles in this section yet
+            I plan to write here about topics I spend the most time thinking about: post-quantum
+            cryptography and the practical challenges of deploying lattice-based and hash-based
+            schemes at scale; kernel security and eBPF internals; and the security and
+            architectural implications of agentic AI systems — trust boundaries, orchestration
+            risk, and resilient-by-design deployment patterns. No posts yet, but that will change.
           </p>
-          <p className="mt-3 font-mono text-xs text-textSecondary">Coming soon.</p>
         </article>
       </section>
     </div>
