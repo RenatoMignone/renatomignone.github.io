@@ -34,10 +34,10 @@ export default function Sidebar({ profile }) {
 
   return (
     <aside className="mb-4 lg:mb-0">
-      <div className="rounded-lg border border-borderMain bg-bgSurface p-4 lg:sticky lg:top-6 lg:p-5">
+      <div className="rounded-lg border border-borderMain bg-gradient-to-b from-white to-[#eef4ff] p-4 lg:sticky lg:top-6 lg:p-5">
         <div className="flex items-center justify-between lg:block">
           <div className="flex items-center gap-3 lg:block">
-            <div className="h-16 w-16 rounded-full bg-gradient-to-br from-[#9ec5ff] via-[#7ee0c2] to-[#ffd58f] p-0.5">
+            <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-[#9ec5ff] via-[#7ee0c2] to-[#ffd58f] p-0.5 lg:h-16 lg:w-16">
               {showAvatar ? (
                 <img
                   src={profile.avatarUrl}
@@ -52,9 +52,9 @@ export default function Sidebar({ profile }) {
               )}
             </div>
             <div>
-              <h1 className="text-2xl font-semibold text-textPrimary">{profile.name}</h1>
+              <h1 className="text-xl font-semibold text-textPrimary lg:text-2xl">{profile.name}</h1>
               {Array.isArray(profile.headlineItems) && profile.headlineItems.length > 0 ? (
-                <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-textSecondary">
+                <ul className="mt-1 hidden list-disc space-y-1 pl-4 text-sm text-textSecondary lg:block">
                   {profile.headlineItems.map((item, index) => (
                     <li key={`${item.label}-${index}`}>
                       {item.href ? (
@@ -88,7 +88,7 @@ export default function Sidebar({ profile }) {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-1 text-sm text-textSecondary">{profile.headline}</p>
+                <p className="mt-1 hidden text-sm text-textSecondary lg:block">{profile.headline}</p>
               )}
             </div>
           </div>
@@ -106,6 +106,42 @@ export default function Sidebar({ profile }) {
         </div>
 
         <div className={`mt-4 space-y-4 ${menuOpen ? 'block' : 'hidden'} lg:block`}>
+          {Array.isArray(profile.headlineItems) && profile.headlineItems.length > 0 && (
+            <ul className="list-disc space-y-1 pl-4 text-sm text-textSecondary lg:hidden">
+              {profile.headlineItems.map((item, index) => (
+                <li key={`mobile-${item.label}-${index}`}>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition hover:text-textPrimary hover:underline"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <>
+                      <span>{item.label}</span>
+                      {item.orgLabel && item.orgHref && (
+                        <>
+                          {' '}
+                          <a
+                            href={item.orgHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-accent transition hover:underline"
+                          >
+                            {item.orgLabel}
+                          </a>
+                        </>
+                      )}
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+
           <div>
             {profile.locationHref ? (
               <a

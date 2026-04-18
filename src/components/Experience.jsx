@@ -6,13 +6,13 @@ export default function Experience({ items }) {
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="text-sm uppercase tracking-widest text-textSecondary">Experience</h2>
+        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Experience</h2>
 
         <div className="mt-3 space-y-3">
           {items.map((item) => (
             <article
               key={`${item.role}-${item.org}`}
-              className="rounded-lg border border-borderMain bg-bgSurface p-5"
+              className="rounded-lg border border-borderMain bg-bgSurface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">

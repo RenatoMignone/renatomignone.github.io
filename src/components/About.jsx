@@ -22,10 +22,10 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups }) 
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="text-sm uppercase tracking-widest text-textSecondary">About</h2>
+        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">About</h2>
 
         <div className="mt-3 space-y-3">
-          <article className="rounded-lg border border-borderMain bg-bgSurface p-4">
+          <article className="rounded-lg border border-borderMain bg-bgSurface p-4 transition-all duration-200 hover:border-accent/40 hover:shadow-sm">
             {aboutBanner?.src && (
               <div className="mb-3 overflow-hidden rounded-md border border-borderMain bg-bgElevated">
                 <img
@@ -81,7 +81,7 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups }) 
       <div className="border-t border-borderSubtle" />
 
       <section>
-        <h2 className="text-sm uppercase tracking-widest text-textSecondary">Technical Skills</h2>
+        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Technical Skills</h2>
 
         <div className="mt-3 space-y-3">
           {skillGroups.map((group) => {
@@ -90,7 +90,7 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups }) 
             return (
               <article
                 key={group.title}
-                className="rounded-lg border border-borderMain bg-bgSurface p-5"
+                className="rounded-lg border border-borderMain bg-bgSurface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm"
               >
                 <h3 className="text-sm font-medium text-textPrimary">{group.title}</h3>
 

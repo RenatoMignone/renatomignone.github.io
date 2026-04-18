@@ -84,7 +84,7 @@ export default function ProjectList({ projects, onSelect }) {
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="text-sm uppercase tracking-widest text-textSecondary">Projects</h2>
+        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Projects</h2>
 
         <div className="mt-3 border-b border-borderSubtle">
           <div className="flex min-w-max gap-4 overflow-x-auto">
