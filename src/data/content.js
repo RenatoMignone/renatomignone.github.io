@@ -126,6 +126,18 @@ export const skillGroups = [
     ],
   },
   {
+    title: 'Agentic AI Systems',
+    items: [
+      'agentic workflow design and orchestration',
+      'multi-agent system architecture',
+      'ReAct-based agent systems (LangChain, Langfuse)',
+      'context engineering and prompt design',
+      'Claude Code and AI-assisted development',
+      'LLM API integration (Gemini)',
+      'coding agent pipelines and tooling',
+    ],
+  },
+  {
     title: 'Programming',
     items: [
       'Python (multithreading, automation, ML/AI)',
