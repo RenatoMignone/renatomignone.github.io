@@ -40,4 +40,22 @@
   body {
     @apply bg-bgBase text-textPrimary font-sans antialiased transition-colors duration-200;
   }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-bgBase;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-borderMain rounded-full border-2 border-solid border-bgBase;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-textTertiary;
+  }
 }

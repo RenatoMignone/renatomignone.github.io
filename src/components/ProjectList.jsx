@@ -10,9 +10,9 @@ const filters = [
 ];
 
 const categoryStyles = {
-  research: 'border-[#b9dcff] bg-[#eaf4ff] text-[#1f5ea8]',
-  coursework: 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55]',
-  ctf: 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00]',
+  research: 'border-[#b9dcff] bg-[#eaf4ff] text-[#1f5ea8] dark:border-[#1f5ea8] dark:bg-[#0c2445] dark:text-[#b9dcff]',
+  coursework: 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55] dark:border-[#1f7a55] dark:bg-[#082a1d] dark:text-[#b8ead7]',
+  ctf: 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00] dark:border-[#9f5c00] dark:bg-[#3d2100] dark:text-[#ffd8ae]',
 };
 
 function GitHubIcon() {
@@ -36,9 +36,9 @@ function ProjectPreviewImage({ project }) {
       onError={() => setFailed(true)}
     />
   ) : (
-    <div className="flex h-full w-full flex-col justify-end bg-gradient-to-br from-[#dbe9ff] via-[#d8f2e8] to-[#ffe9cb] p-2.5">
-      <p className="font-mono text-[10px] uppercase tracking-widest text-[#3d4b61]">{project.category}</p>
-      <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#1f2b3f]">{project.name}</p>
+    <div className="flex h-full w-full flex-col justify-end bg-gradient-to-br from-[#dbe9ff] via-[#d8f2e8] to-[#ffe9cb] dark:from-[#0c2445] dark:via-[#082a1d] dark:to-[#3d2100] p-2.5">
+      <p className="font-mono text-[10px] uppercase tracking-widest text-[#3d4b61] dark:text-[#aab8cd]">{project.category}</p>
+      <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#1f2b3f] dark:text-[#eef3ff]">{project.name}</p>
     </div>
   );
 

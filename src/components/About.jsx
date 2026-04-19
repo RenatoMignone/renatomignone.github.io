@@ -2,13 +2,13 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 const skillChipStyles = {
-  'Security Engineering': 'border-[#b9dcff] bg-[#eaf4ff] text-[#1f5ea8]',
-  'Threat Detection & Response': 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00]',
-  Cryptography: 'border-[#d8ccff] bg-[#f4f1ff] text-[#5e47a8]',
-  'AI for Cybersecurity': 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55]',
-  Programming: 'border-[#cfd6df] bg-[#eef2f6] text-[#3e556b]',
-  'Systems & Platforms': 'border-[#c7e6c1] bg-[#edf9ea] text-[#2e7a3f]',
-  'Agentic AI Systems': 'border-[#ffc9b5] bg-[#fff0ea] text-[#a03d1a]',
+  'Security Engineering': 'border-[#b9dcff] bg-[#eaf4ff] text-[#1f5ea8] dark:border-[#1f5ea8] dark:bg-[#0c2445] dark:text-[#b9dcff]',
+  'Threat Detection & Response': 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00] dark:border-[#9f5c00] dark:bg-[#3d2100] dark:text-[#ffd8ae]',
+  Cryptography: 'border-[#d8ccff] bg-[#f4f1ff] text-[#5e47a8] dark:border-[#5e47a8] dark:bg-[#231a45] dark:text-[#d8ccff]',
+  'AI for Cybersecurity': 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55] dark:border-[#1f7a55] dark:bg-[#082a1d] dark:text-[#b8ead7]',
+  Programming: 'border-[#cfd6df] bg-[#eef2f6] text-[#3e556b] dark:border-[#3e556b] dark:bg-[#1a2430] dark:text-[#cfd6df]',
+  'Systems & Platforms': 'border-[#c7e6c1] bg-[#edf9ea] text-[#2e7a3f] dark:border-[#2e7a3f] dark:bg-[#0e2a14] dark:text-[#c7e6c1]',
+  'Agentic AI Systems': 'border-[#ffc9b5] bg-[#fff0ea] text-[#a03d1a] dark:border-[#a03d1a] dark:bg-[#4a1608] dark:text-[#ffc9b5]',
 };
 
 export default function About({ bio, aboutOverview, aboutBanner, skillGroups, links }) {

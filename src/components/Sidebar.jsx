@@ -37,7 +37,7 @@ export default function Sidebar({ profile, isDarkMode, onToggleDarkMode }) {
       <div className="rounded-lg border border-borderMain bg-gradient-to-b from-white to-[#eef4ff] dark:from-bgSurface dark:to-bgElevated p-4 lg:sticky lg:top-6 lg:p-5">
         <div className="flex items-center justify-between lg:block">
           <div className="flex items-center gap-3 lg:block">
-            <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-[#9ec5ff] via-[#7ee0c2] to-[#ffd58f] p-0.5 lg:h-16 lg:w-16">
+            <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-[#9ec5ff] via-[#7ee0c2] to-[#ffd58f] dark:from-[#1f5ea8] dark:via-[#1f7a55] dark:to-[#9f5c00] p-0.5 lg:h-16 lg:w-16">
               {showAvatar ? (
                 <img
                   src={profile.avatarUrl}
