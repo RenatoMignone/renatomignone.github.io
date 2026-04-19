@@ -80,7 +80,7 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups, li
             const linkedin = links.find((l) => l.icon === 'linkedin');
             if (!email && !linkedin) return null;
             return (
-              <article className="rounded-lg border border-borderMain bg-gradient-to-br from-[#eaf4ff] to-[#f4fff9] p-5">
+              <article className="rounded-lg border border-borderMain bg-gradient-to-br from-[#eaf4ff] to-[#f4fff9] dark:from-bgElevated dark:to-bgSurface p-5">
                 <p className="text-sm font-medium text-textPrimary">
                   If something here caught your attention, a project, a research direction, or a shared interest, feel free to reach out. I'm always open to a good conversation.
                 </p>
@@ -102,7 +102,7 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups, li
                       href={linkedin.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-borderMain bg-white px-4 py-2 text-sm font-medium text-textSecondary transition hover:border-accent hover:text-textPrimary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-borderMain bg-white dark:bg-bgSurface px-4 py-2 text-sm font-medium text-textSecondary transition hover:border-accent hover:text-textPrimary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
                         <path d="M6.94 8.5H3.56V20h3.38V8.5Zm.22-3.55c0-1.03-.77-1.85-1.9-1.85-1.11 0-1.9.82-1.9 1.85 0 1 .77 1.83 1.86 1.83h.02c1.15 0 1.92-.83 1.92-1.83Zm12.84 8.44c0-3.1-1.65-5.1-4.68-5.1-2.15 0-3.11 1.2-3.64 2.03V8.5H8.3c.04 1.2 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.67.12-.91.27-.68.89-1.39 1.93-1.39 1.36 0 1.9 1.06 1.9 2.61V20H19v-6.61Z" />

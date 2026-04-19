@@ -27,14 +27,14 @@ function Icon({ kind }) {
   );
 }
 
-export default function Sidebar({ profile }) {
+export default function Sidebar({ profile, isDarkMode, onToggleDarkMode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
   const showAvatar = Boolean(profile.avatarUrl) && !avatarError;
 
   return (
     <aside className="mb-4 lg:mb-0">
-      <div className="rounded-lg border border-borderMain bg-gradient-to-b from-white to-[#eef4ff] p-4 lg:sticky lg:top-6 lg:p-5">
+      <div className="rounded-lg border border-borderMain bg-gradient-to-b from-white to-[#eef4ff] dark:from-bgSurface dark:to-bgElevated p-4 lg:sticky lg:top-6 lg:p-5">
         <div className="flex items-center justify-between lg:block">
           <div className="flex items-center gap-3 lg:block">
             <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-[#9ec5ff] via-[#7ee0c2] to-[#ffd58f] p-0.5 lg:h-16 lg:w-16">
@@ -93,16 +93,36 @@ export default function Sidebar({ profile }) {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((current) => !current)}
-            className="rounded border border-borderMain p-2 text-textSecondary transition hover:border-accent hover:text-textPrimary lg:hidden"
-            aria-label="Toggle profile links"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleDarkMode}
+              className="rounded border border-borderMain p-2 text-textSecondary transition hover:border-accent hover:text-textPrimary lg:absolute lg:top-4 lg:right-4"
+              aria-label="Toggle dark mode"
+            >
+              {isDarkMode ? (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((current) => !current)}
+              className="rounded border border-borderMain p-2 text-textSecondary transition hover:border-accent hover:text-textPrimary lg:hidden"
+              aria-label="Toggle profile links"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div className={`mt-4 space-y-4 ${menuOpen ? 'block' : 'hidden'} lg:block`}>

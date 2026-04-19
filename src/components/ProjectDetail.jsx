@@ -1,6 +1,8 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 function GitHubIcon() {
   return (
@@ -118,30 +120,39 @@ export default function ProjectDetail({ project, onBack }) {
                 {children}
               </ol>
             ),
-            code: ({ inline, className, children, ...props }) => {
-              const content = String(children).replace(/\n$/, '');
-
-              if (inline) {
+            code(props) {
+              const { children, className, node, ...rest } = props;
+              const match = /language-(\w+)/.exec(className || '');
+              
+              if (!match && !className?.includes('language-')) {
                 return (
                   <code
                     className="rounded bg-bgElevated px-1.5 py-0.5 font-mono text-xs text-textPrimary"
-                    {...props}
+                    {...rest}
                   >
-                    {content}
+                    {children}
                   </code>
                 );
               }
-
+              
               return (
-                <code
-                  className={`${className || ''} block overflow-x-auto rounded-lg bg-bgElevated p-3 font-mono text-xs text-textPrimary`}
-                  {...props}
-                >
-                  {content}
-                </code>
+                <div className="mt-3 overflow-hidden rounded-lg border border-borderMain">
+                  <SyntaxHighlighter
+                    {...rest}
+                    PreTag="div"
+                    children={String(children).replace(/\n$/, '')}
+                    language={match ? match[1] : 'text'}
+                    style={vscDarkPlus}
+                    customStyle={{
+                      margin: 0,
+                      padding: '12px',
+                      fontSize: '0.75rem',
+                      background: '#1e1e1e'
+                    }}
+                  />
+                </div>
               );
             },
-            pre: ({ children }) => <pre className="mt-3">{children}</pre>,
             table: ({ children }) => (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm text-textSecondary">

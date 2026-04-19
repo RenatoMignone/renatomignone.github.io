@@ -213,6 +213,22 @@ export default function App() {
 
     return projectKey ? projectByKey[projectKey] || null : null;
   });
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const stored = localStorage.getItem('theme');
+    if (stored) return stored === 'dark';
+    return false;
+  });
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [isDarkMode]);
 
   useEffect(() => {
     function handlePopState() {
@@ -289,7 +305,7 @@ export default function App() {
       : headByTab[activeTab] || headByTab.about;
 
   return (
-    <div className="relative min-h-screen bg-bgBase">
+    <div className="relative min-h-screen bg-bgBase transition-colors duration-200">
       <Helmet>
         <title>{pageHead.title}</title>
         <meta name="description" content={pageHead.description} />
@@ -302,19 +318,19 @@ export default function App() {
       </Helmet>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-16 -top-20 h-72 w-72 rounded-full bg-[#bad7ff] opacity-70 blur-3xl" />
-        <div className="absolute right-[-60px] top-[140px] h-80 w-80 rounded-full bg-[#c5f0df] opacity-60 blur-3xl" />
-        <div className="absolute bottom-[-80px] left-[20%] h-72 w-72 rounded-full bg-[#ffe2bf] opacity-70 blur-3xl" />
+        <div className="absolute -left-16 -top-20 h-72 w-72 rounded-full bg-accent opacity-20 blur-[100px] dark:opacity-10" />
+        <div className="absolute right-[-60px] top-[140px] h-80 w-80 rounded-full bg-accentGreen opacity-10 blur-[100px] dark:opacity-5" />
+        <div className="absolute bottom-[-80px] left-[20%] h-72 w-72 rounded-full bg-[#ffe2bf] opacity-30 blur-[100px] dark:bg-[#7e5c35] dark:opacity-10" />
       </div>
 
       <div className="relative mx-auto max-w-[1120px] px-4 py-4 md:px-6 md:py-6 lg:py-8">
         <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
-          <Sidebar profile={profile} />
+          <Sidebar profile={profile} isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(prev => !prev)} />
 
           <main className="min-w-0">
             <Tabs tabs={tabs} activeTab={activeTab} onChange={handleTabChange} />
 
-            <section className="mt-6 max-w-[720px]">
+            <section className="mt-6 max-w-[720px] animate-in fade-in duration-300">
               {activeTab === 'about' && (
                 <About
                   bio={bio}
