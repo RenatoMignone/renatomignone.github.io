@@ -4,7 +4,7 @@ export default function Achievements({ achievements, extracurriculars }) {
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Achievements</h2>
+        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Achievements</h1>
 
         <div className="mt-3 space-y-3">
           {achievements.map((item) => (

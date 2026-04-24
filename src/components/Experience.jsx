@@ -6,7 +6,7 @@ export default function Experience({ items }) {
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Experience</h2>
+        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Experience</h1>
 
         <div className="mt-3 space-y-3">
           {items.map((item) => (

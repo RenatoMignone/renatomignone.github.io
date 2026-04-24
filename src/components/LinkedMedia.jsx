@@ -1,11 +1,26 @@
+function buildMediaAlt(item, index) {
+  if (item.alt && item.alt.trim()) {
+    return item.alt;
+  }
+
+  if (item.placeholder && item.placeholder.trim()) {
+    return item.placeholder;
+  }
+
+  return `Linked media preview ${index + 1}`;
+}
+
 function ThumbnailBody({ item, index }) {
   if (item.src) {
     return (
       <img
         src={item.src}
-        alt={item.alt || `Linked preview ${index + 1}`}
+        alt={buildMediaAlt(item, index)}
+        width={item.width || 116}
+        height={item.height || 68}
         className="h-full w-full object-cover"
         loading="lazy"
+        decoding="async"
       />
     );
   }
@@ -22,8 +37,11 @@ export function LogoBadge({ logo, fallbackLabel = 'Logo' }) {
     <img
       src={logo.src}
       alt={logo.alt || fallbackLabel}
+      width={logo.width || 46}
+      height={logo.height || 46}
       className="h-full w-full object-contain p-1"
       loading="lazy"
+      decoding="async"
     />
   ) : (
     <div className="flex h-full w-full items-center justify-center px-1 text-center font-mono text-[10px] text-textTertiary">

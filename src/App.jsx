@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Sidebar from './components/Sidebar';
 import Tabs from './components/Tabs';
@@ -6,9 +6,9 @@ import About from './components/About';
 import Blog from './components/Blog';
 import Experience from './components/Experience';
 import ProjectList from './components/ProjectList';
-import ProjectDetail from './components/ProjectDetail';
 import Education from './components/Education';
 import Achievements from './components/Achievements';
+import NotFound from './components/NotFound';
 import {
   profile,
   bio,
@@ -21,6 +21,8 @@ import {
   extracurriculars,
 } from './data/content';
 import { projects } from './data/projects';
+
+const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
 
 const tabs = [
   { key: 'about', label: 'About', href: '/' },
@@ -47,7 +49,6 @@ const tabKeyByPath = Object.fromEntries(
 );
 
 const projectByKey = Object.fromEntries(projects.map((project) => [project.key, project]));
-const validProjectKeys = new Set(Object.keys(projectByKey));
 const projectPathByKey = Object.fromEntries(
   projects.map((project) => [project.key, project.routePath || `/projects/${encodeURIComponent(project.key)}/`])
 );
@@ -57,6 +58,11 @@ const projectKeyByPath = Object.fromEntries(
     [normalizePathname(`/projects/${encodeURIComponent(project.key)}/`), project.key],
   ])
 );
+
+const siteUrl = 'https://renatomignone.github.io';
+const defaultRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const defaultSocialImage = `${siteUrl}/og-preview.png?v=3`;
+const defaultSocialImageAlt = 'Renato Mignone cybersecurity portfolio preview';
 
 const headByTab = {
   about: {
@@ -137,6 +143,15 @@ const headByTab = {
     twitterDescription:
       'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
   },
+  notfound: {
+    title: '404 | Page Not Found | Renato Mignone',
+    description: 'The requested page could not be found on Renato Mignone\'s portfolio website.',
+    robots: 'noindex, nofollow, noarchive, nosnippet',
+    ogTitle: '404 | Page Not Found | Renato Mignone',
+    ogDescription: 'The requested page could not be found on Renato Mignone\'s portfolio website.',
+    twitterTitle: '404 | Page Not Found | Renato Mignone',
+    twitterDescription: 'The requested page could not be found on Renato Mignone\'s portfolio website.',
+  },
 };
 
 function normalizePathname(pathname) {
@@ -155,14 +170,14 @@ function getProjectKeyFromPath(pathname) {
 }
 
 function getNavigationStateFromLocation(pathname, search) {
+  const normalizedPath = normalizePathname(pathname);
   const params = new URLSearchParams(search || '');
   const queryTab = params.get('tab');
 
-  if (queryTab && validTabKeys.has(queryTab)) {
+  if (normalizedPath === '/' && queryTab && validTabKeys.has(queryTab)) {
     return { activeTab: queryTab, projectKey: null };
   }
 
-  const normalizedPath = normalizePathname(pathname);
   const projectKey = getProjectKeyFromPath(normalizedPath);
 
   if (projectKey) {
@@ -173,7 +188,10 @@ function getNavigationStateFromLocation(pathname, search) {
   }
 
   if (normalizedPath.startsWith('/projects/')) {
-    return { activeTab: 'projects', projectKey: null };
+    if (normalizedPath === '/projects/') {
+      return { activeTab: 'projects', projectKey: null };
+    }
+    return { activeTab: 'notfound', projectKey: null };
   }
 
   const pathTab = tabKeyByPath[normalizedPath];
@@ -182,7 +200,11 @@ function getNavigationStateFromLocation(pathname, search) {
     return { activeTab: pathTab, projectKey: null };
   }
 
-  return { activeTab: 'about', projectKey: null };
+  if (normalizedPath === '/') {
+    return { activeTab: 'about', projectKey: null };
+  }
+
+  return { activeTab: 'notfound', projectKey: null };
 }
 
 function stripMarkdown(value) {
@@ -213,6 +235,19 @@ export default function App() {
 
     return projectKey ? projectByKey[projectKey] || null : null;
   });
+  const [isProjectDetailReady, setIsProjectDetailReady] = useState(() => {
+    if (typeof window === 'undefined') {
+      return true;
+    }
+
+    const { activeTab: initialTab, projectKey } = getNavigationStateFromLocation(
+      window.location.pathname,
+      window.location.search
+    );
+
+    return !(initialTab === 'projects' && projectKey);
+  });
+
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false;
     const stored = localStorage.getItem('theme');
@@ -246,13 +281,35 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const rootElement = document.getElementById('root');
-    if (rootElement) {
-      rootElement.setAttribute('data-prerender-ready', 'true');
+    if (activeTab === 'projects' && selectedProject) {
+      setIsProjectDetailReady(false);
+      return;
     }
-  }, []);
+
+    setIsProjectDetailReady(true);
+  }, [activeTab, selectedProject]);
 
   useEffect(() => {
+    const rootElement = document.getElementById('root');
+    if (!rootElement) {
+      return;
+    }
+
+    const isReadyForPrerender = !(activeTab === 'projects' && selectedProject && !isProjectDetailReady);
+
+    if (isReadyForPrerender) {
+      rootElement.setAttribute('data-prerender-ready', 'true');
+      return;
+    }
+
+    rootElement.removeAttribute('data-prerender-ready');
+  }, [activeTab, selectedProject, isProjectDetailReady]);
+
+  useEffect(() => {
+    if (activeTab === 'notfound') {
+      return;
+    }
+
     const targetPath =
       activeTab === 'projects' && selectedProject
         ? projectPathByKey[selectedProject.key] || `/projects/${encodeURIComponent(selectedProject.key)}/`
@@ -282,8 +339,12 @@ export default function App() {
     setSelectedProject(null);
   }
 
+  const handleProjectDetailReady = useCallback(() => {
+    setIsProjectDetailReady(true);
+  }, []);
+
   const projectDetailCanonical = selectedProject
-    ? `https://renatomignone.github.io${projectPathByKey[selectedProject.key] || `/projects/${encodeURIComponent(selectedProject.key)}/`}`
+    ? `${siteUrl}${projectPathByKey[selectedProject.key] || `/projects/${encodeURIComponent(selectedProject.key)}/`}`
     : '';
 
   const projectDetailDescription = stripMarkdown(
@@ -309,12 +370,22 @@ export default function App() {
       <Helmet>
         <title>{pageHead.title}</title>
         <meta name="description" content={pageHead.description} />
-        <link rel="canonical" href={pageHead.canonical} />
-        <meta property="og:title" content={pageHead.ogTitle} />
-        <meta property="og:description" content={pageHead.ogDescription} />
-        <meta property="og:url" content={pageHead.ogUrl} />
-        <meta name="twitter:title" content={pageHead.twitterTitle} />
-        <meta name="twitter:description" content={pageHead.twitterDescription} />
+        <meta name="robots" content={pageHead.robots || defaultRobots} />
+        <meta name="googlebot" content={pageHead.robots || defaultRobots} />
+        {pageHead.canonical && <link rel="canonical" href={pageHead.canonical} />}
+        <meta property="og:site_name" content="Renato Mignone Portfolio" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:type" content={pageHead.ogType || 'website'} />
+        {pageHead.ogTitle && <meta property="og:title" content={pageHead.ogTitle} />}
+        {pageHead.ogDescription && <meta property="og:description" content={pageHead.ogDescription} />}
+        {pageHead.ogUrl && <meta property="og:url" content={pageHead.ogUrl} />}
+        <meta property="og:image" content={pageHead.ogImage || defaultSocialImage} />
+        <meta property="og:image:alt" content={pageHead.ogImageAlt || defaultSocialImageAlt} />
+        <meta name="twitter:card" content={pageHead.twitterCard || 'summary_large_image'} />
+        {pageHead.twitterTitle && <meta name="twitter:title" content={pageHead.twitterTitle} />}
+        {pageHead.twitterDescription && <meta name="twitter:description" content={pageHead.twitterDescription} />}
+        <meta name="twitter:image" content={pageHead.twitterImage || defaultSocialImage} />
+        <meta name="twitter:image:alt" content={pageHead.twitterImageAlt || defaultSocialImageAlt} />
       </Helmet>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -346,10 +417,13 @@ export default function App() {
                 <ProjectList projects={projects} onSelect={handleProjectSelect} />
               )}
               {activeTab === 'projects' && selectedProject && (
-                <ProjectDetail
-                  project={selectedProject}
-                  onBack={handleProjectBack}
-                />
+                <Suspense fallback={<p className="text-sm text-textSecondary">Loading project details...</p>}>
+                  <ProjectDetail
+                    project={selectedProject}
+                    onBack={handleProjectBack}
+                    onReady={handleProjectDetailReady}
+                  />
+                </Suspense>
               )}
               {activeTab === 'education' && <Education items={education} />}
               {activeTab === 'achievements' && (
@@ -358,6 +432,7 @@ export default function App() {
                   extracurriculars={extracurriculars}
                 />
               )}
+              {activeTab === 'notfound' && <NotFound />}
             </section>
           </main>
         </div>

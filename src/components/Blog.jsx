@@ -2,7 +2,7 @@ export default function Blog() {
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Blog</h2>
+        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Blog</h1>
 
         <article className="mt-3 rounded-lg border border-borderMain bg-bgSurface p-5 transition-all duration-200 hover:border-accent/40 hover:shadow-sm">
           <p className="text-sm font-medium text-textPrimary">Coming soon.</p>

@@ -22,7 +22,7 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups, li
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">About</h2>
+        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">About</h1>
 
         <div className="mt-3 space-y-3">
           <article className="rounded-lg border border-borderMain bg-bgSurface p-4 transition-all duration-200 hover:border-accent/40 hover:shadow-sm">
@@ -31,8 +31,11 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups, li
                 <img
                   src={aboutBanner.src}
                   alt={aboutBanner.alt || 'About banner'}
+                  width={aboutBanner.width || 1600}
+                  height={aboutBanner.height || 900}
                   className="h-[132px] w-full object-cover md:h-[168px]"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             )}

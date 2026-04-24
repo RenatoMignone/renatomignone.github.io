@@ -18,6 +18,16 @@ export default defineConfig({
   base: '/',
   build: {
     target: 'es2019',
+    modulePreload: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-helmet-async'],
+          markdown: ['react-markdown', 'remark-gfm', 'rehype-raw'],
+          syntax: ['react-syntax-highlighter'],
+        },
+      },
+    },
   },
   plugins: [
     react(),
@@ -25,6 +35,7 @@ export default defineConfig({
       staticDir: path.join(process.cwd(), 'dist'),
       routes: [
         '/',
+        '/404/',
         '/experience/',
         '/projects/',
         '/education/',

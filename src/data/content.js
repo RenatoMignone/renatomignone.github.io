@@ -32,6 +32,8 @@ export const profile = {
     'Bridging rigorous security research with real-world engineering.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/126204555?v=4',
   avatarAlt: 'Renato Mignone profile photo',
+  avatarWidth: 256,
+  avatarHeight: 256,
   links: [
     {
       label: 'GitHub',
@@ -171,30 +173,64 @@ function getImage(relativePath) {
   return imageModules[key] ?? null;
 }
 
+function withThumbnailMeta(item) {
+  if (!item) {
+    return item;
+  }
+
+  return {
+    ...item,
+    width: item.width || 116,
+    height: item.height || 68,
+  };
+}
+
+function withLogoMeta(logo) {
+  if (!logo) {
+    return logo;
+  }
+
+  return {
+    ...logo,
+    width: logo.width || 46,
+    height: logo.height || 46,
+  };
+}
+
+function withCardImageMeta(items) {
+  return items.map((item) => ({
+    ...item,
+    logo: withLogoMeta(item.logo),
+    mediaLinks: Array.isArray(item.mediaLinks) ? item.mediaLinks.map(withThumbnailMeta) : item.mediaLinks,
+  }));
+}
+
 export const aboutBanner = {
-  src: getImage('About/banner.jpeg'),
+  src: getImage('About/banner.webp'),
   alt: 'About banner',
+  width: 1600,
+  height: 900,
 };
 
 export const aboutMediaLinks = [
   {
-    src: getImage('Experience/Huawei/Dusseldorf.jpeg'),
+    src: getImage('Experience/Huawei/Dusseldorf.webp'),
     alt: 'Dusseldorf, Germany',
     href: 'https://www.huawei.com/en/corporate-information/research-development',
   },
   {
-    src: getImage('Education/PoliTo/Castello_Vale.jpeg'),
+    src: getImage('Education/PoliTo/Castello_Vale.webp'),
     alt: 'Politecnico di Torino context',
     href: 'https://www.polito.it/en/education/master-s-degree-programmes/cybersecurity-engineering',
   },
   {
-    src: getImage('Experience/IEEE-HKN/IEEE-HKN_Hackathon.jpeg'),
+    src: getImage('Experience/IEEE-HKN/IEEE-HKN_Hackathon.webp'),
     alt: 'IEEE-HKN Hackathon 2025',
     href: 'https://hkn.ieee.org/alumni-news/2026/02/engineering-a-shared-future-the-2025-ieee-hkn-global-hackathon',
   },
-];
+].map(withThumbnailMeta);
 
-export const experience = [
+const experienceEntries = [
   {
     role: 'Security Engineer Intern (Post Quantum Crypto. Research)',
     org: 'Huawei - Contract',
@@ -204,18 +240,18 @@ export const experience = [
     typeLabel: 'Internship',
     logoFallback: 'Huawei',
     logo: {
-      src: getImage('Experience/Huawei/Huawei_Logo.png'),
+      src: getImage('Experience/Huawei/Huawei_Logo.webp'),
       alt: 'Huawei logo',
       href: 'https://www.huawei.com/',
     },
     mediaLinks: [
       {
-        src: getImage('Experience/Huawei/Dusseldorf.jpeg'),
+        src: getImage('Experience/Huawei/Dusseldorf.webp'),
         alt: 'Huawei city research center',
         href: 'https://huaweiresearchcentergermanyaustria.teamtailor.com/departments/trustworthy-technology-and-engineering-laboratory-heisenberg-research-center',
       },
       {
-        src: getImage('Experience/Huawei/Huawei_img.png'),
+        src: getImage('Experience/Huawei/Huawei_img.webp'),
         alt: 'Huawei research and development',
         href: 'https://www.huawei.com/en/corporate-information/research-development',
       },
@@ -237,18 +273,18 @@ export const experience = [
     typeLabel: 'Honor Society',
     logoFallback: 'HKN',
     logo: {
-      src: getImage('Experience/IEEE-HKN/IEEE-HKN_Logo.jpeg'),
+      src: getImage('Experience/IEEE-HKN/IEEE-HKN_Logo.webp'),
       alt: 'IEEE Eta Kappa Nu logo',
       href: 'https://hkn.ieee.org/',
     },
     mediaLinks: [
       {
-        src: getImage('Experience/IEEE-HKN/Piscata.jpeg'),
+        src: getImage('Experience/IEEE-HKN/Piscata.webp'),
         alt: 'IEEE HKN city and chapter context',
         href: 'https://hkn.ieee.org/',
       },
       {
-        src: getImage('Experience/IEEE-HKN/IEEE-HKN_Hackathon.jpeg'),
+        src: getImage('Experience/IEEE-HKN/IEEE-HKN_Hackathon.webp'),
         alt: 'IEEE HKN global hackathon 2025',
         href: 'https://hkn.ieee.org/alumni-news/2026/02/engineering-a-shared-future-the-2025-ieee-hkn-global-hackathon',
       },
@@ -273,18 +309,18 @@ export const experience = [
     typeLabel: 'Student Organization',
     logoFallback: 'Mu Nu',
     logo: {
-      src: getImage('Experience/MuNu/MuNu_Logo.jpeg'),
+      src: getImage('Experience/MuNu/MuNu_Logo.webp'),
       alt: 'Mu Nu chapter logo',
       href: 'https://hkn.ieee.org/chapters/list-of-chapters/',
     },
     mediaLinks: [
       {
-        src: getImage('Experience/MuNu/Turin.jpeg'),
+        src: getImage('Experience/MuNu/Turin.webp'),
         alt: 'Turin and Mu Nu chapter context',
         href: 'https://www.dauin.polito.it/en/news/(idnews)/22552',
       },
       {
-        src: getImage('Experience/MuNu/MuNu_Img.png'),
+        src: getImage('Experience/MuNu/MuNu_Img.webp'),
         alt: 'Mu Nu chapter page',
         href: 'https://hkn.ieee.org/hkn-chapters/all-chapters/mu-nu-chapter',
       },
@@ -299,7 +335,9 @@ export const experience = [
   },
 ];
 
-export const education = [
+export const experience = withCardImageMeta(experienceEntries);
+
+const educationEntries = [
   {
     degree: 'Master of Engineering, Cybersecurity Engineering',
     institution: 'Politecnico di Torino',
@@ -309,13 +347,13 @@ export const education = [
     grade: 'GPA 29.48/30',
     logoFallback: 'PoliTo',
     logo: {
-      src: getImage('Education/PoliTo/Polito_Logo.jpeg'),
+      src: getImage('Education/PoliTo/Polito_Logo.webp'),
       alt: 'Politecnico di Torino logo',
       href: 'https://www.polito.it/',
     },
     mediaLinks: [
       {
-        src: getImage('Education/PoliTo/Castello_Vale.jpeg'),
+        src: getImage('Education/PoliTo/Castello_Vale.webp'),
         alt: 'Politecnico di Torino city and campus context',
         href: 'https://www.polito.it/en/education/master-s-degree-programmes/cybersecurity-engineering',
       },
@@ -338,18 +376,18 @@ export const education = [
     grade: '101/110',
     logoFallback: 'Unisannio',
     logo: {
-      src: getImage('Education/Unisannio/Unisannio_Logo.jpeg'),
+      src: getImage('Education/Unisannio/Unisannio_Logo.webp'),
       alt: 'Universita degli Studi del Sannio logo',
       href: 'https://www.unisannio.it/',
     },
     mediaLinks: [
       {
-        src: getImage('Education/Unisannio/Benevento.jpeg'),
+        src: getImage('Education/Unisannio/Benevento.webp'),
         alt: 'Unisannio city and course context',
         href: 'https://unisannio.coursecatalogue.cineca.it/corsi/2026/10050',
       },
       {
-        src: getImage('Education/Unisannio/Zeonodo.jpeg'),
+        src: getImage('Education/Unisannio/Zeonodo.webp'),
         alt: 'Zenodo publication record',
         href: 'https://zenodo.org/records/19262869',
       },
@@ -370,7 +408,9 @@ export const education = [
   },
 ];
 
-export const achievements = [
+export const education = withCardImageMeta(educationEntries);
+
+const achievementEntries = [
   {
     title: 'Top 60 (57th/2000 teams) AI Agents Challenge',
     subtitle: 'team spaghetti-overflow - 57th place globally',
@@ -380,13 +420,13 @@ export const achievements = [
     linkLabel: 'Open challenge',
     logoFallback: 'Reply',
     logo: {
-      src: getImage('Achievements/Reply_CTF/Reply_Logo.jpeg'),
+      src: getImage('Achievements/Reply_CTF/Reply_Logo.webp'),
       alt: 'Reply Challenge logo',
       href: 'https://challenges.reply.com/challenges/ai-agent/home/',
     },
     mediaLinks: [
       {
-        src: getImage('Achievements/Reply_AI_Agents/AI_Agents_Reply.png'),
+        src: getImage('Achievements/Reply_AI_Agents/AI_Agents_Reply.webp'),
         alt: 'Reply AI Agents challenge visual',
         href: 'https://challenges.reply.com/challenges/ai-agent/home/',
       },
@@ -402,18 +442,18 @@ export const achievements = [
     link: 'https://github.com/RenatoMignone/IEEE-HKN-Budget-Hack-2025',
     logoFallback: 'HKN',
     logo: {
-      src: getImage('Achievements/IEEE-HKN-Hackathon/IEEE-HKN_Logo.jpeg'),
+      src: getImage('Achievements/IEEE-HKN-Hackathon/IEEE-HKN_Logo.webp'),
       alt: 'IEEE-HKN logo',
       href: 'https://hkn.ieee.org/',
     },
     mediaLinks: [
       {
-        src: getImage('Achievements/IEEE-HKN-Hackathon/IEEE-Hackathon_Img.jpeg'),
+        src: getImage('Achievements/IEEE-HKN-Hackathon/IEEE-Hackathon_Img.webp'),
         alt: 'IEEE-HKN Hackathon visual',
         href: 'https://hkn.ieee.org/alumni-news/2026/02/engineering-a-shared-future-the-2025-ieee-hkn-global-hackathon',
       },
       {
-        src: getImage('Achievements/IEEE-HKN-Hackathon/Hackathon_Certificate.jpeg'),
+        src: getImage('Achievements/IEEE-HKN-Hackathon/Hackathon_Certificate.webp'),
         alt: 'IEEE-HKN Hackathon certificate',
         href: '/Achievements/files/IEEE-HKN_Hackathon.pdf',
       },
@@ -428,13 +468,13 @@ export const achievements = [
     type: 'competition',
     logoFallback: 'Reply',
     logo: {
-      src: getImage('Achievements/Reply_CTF/Reply_Logo.jpeg'),
+      src: getImage('Achievements/Reply_CTF/Reply_Logo.webp'),
       alt: 'Reply Challenge logo',
       href: 'https://challenges.reply.com/tamtamy/challenges/category/coding',
     },
     mediaLinks: [
       {
-        src: getImage('Achievements/Reply_CTF/Reply_Hack_The_Code_Certificate.jpeg'),
+        src: getImage('Achievements/Reply_CTF/Reply_Hack_The_Code_Certificate.webp'),
         alt: 'Reply Hack The Code certificate',
         href: '/Achievements/files/ReplyHackTheCodeChallenge2025_Certificate.pdf',
       },
@@ -449,13 +489,13 @@ export const achievements = [
     type: 'cert',
     logoFallback: 'PoliTo',
     logo: {
-      src: getImage('Achievements/GNU_Linux/Polito_Logo.jpeg'),
+      src: getImage('Achievements/GNU_Linux/Polito_Logo.webp'),
       alt: 'Politecnico di Torino logo',
       href: 'https://www.polito.it/',
     },
     mediaLinks: [
       {
-        src: getImage('Achievements/GNU_Linux/GNU_Certificate.jpeg'),
+        src: getImage('Achievements/GNU_Linux/GNU_Certificate.webp'),
         alt: 'GNU/Linux advanced certificate',
         href: '/Achievements/files/Linux_Advanced.pdf',
       },
@@ -470,19 +510,21 @@ export const achievements = [
     type: 'cert',
     logoFallback: 'Cambridge',
     logo: {
-      src: getImage('Achievements/B2_Certificate/Cambridge_Logo.jpeg'),
+      src: getImage('Achievements/B2_Certificate/Cambridge_Logo.webp'),
       alt: 'Cambridge English logo',
       href: 'https://www.cambridgeenglish.org/exams-and-tests/first/',
     },
     mediaLinks: [
       {
-        src: getImage('Achievements/B2_Certificate/Cambridge_Logo.jpeg'),
+        src: getImage('Achievements/B2_Certificate/Cambridge_Logo.webp'),
         alt: 'Cambridge B2 First credential',
         href: 'https://www.cambridgeenglish.org/exams-and-tests/first/',
       },
     ],
   },
 ];
+
+export const achievements = withCardImageMeta(achievementEntries);
 
 export const extracurriculars = [
   {

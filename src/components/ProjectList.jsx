@@ -30,9 +30,12 @@ function ProjectPreviewImage({ project }) {
   const previewBody = hasImage ? (
     <img
       src={project.previewImage}
-      alt={`${project.name} repository preview`}
+      alt={project.previewImageAlt || `${project.name} repository preview`}
+      width={project.previewImageWidth || 1200}
+      height={project.previewImageHeight || 630}
       className="h-full w-full object-cover"
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
     />
   ) : (
@@ -84,7 +87,7 @@ export default function ProjectList({ projects, onSelect }) {
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Projects</h2>
+        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Projects</h1>
 
         <div className="mt-3 border-b border-borderSubtle">
           <div className="flex min-w-max gap-4 overflow-x-auto">

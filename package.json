@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node generate-sitemap.js",
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "vite build && node create-404.js",
     "preview": "vite preview"
   },
   "dependencies": {

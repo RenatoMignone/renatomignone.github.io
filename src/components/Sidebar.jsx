@@ -42,7 +42,11 @@ export default function Sidebar({ profile, isDarkMode, onToggleDarkMode }) {
                 <img
                   src={profile.avatarUrl}
                   alt={profile.avatarAlt || `${profile.name} profile photo`}
+                  width={profile.avatarWidth || 256}
+                  height={profile.avatarHeight || 256}
                   className="h-full w-full rounded-full object-cover"
+                  loading="eager"
+                  decoding="async"
                   onError={() => setAvatarError(true)}
                 />
               ) : (
@@ -52,7 +56,7 @@ export default function Sidebar({ profile, isDarkMode, onToggleDarkMode }) {
               )}
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-textPrimary lg:text-2xl">{profile.name}</h1>
+              <p className="text-xl font-semibold text-textPrimary lg:text-2xl">{profile.name}</p>
               {Array.isArray(profile.headlineItems) && profile.headlineItems.length > 0 ? (
                 <ul className="mt-1 hidden list-disc space-y-1 pl-4 text-sm text-textSecondary lg:block">
                   {profile.headlineItems.map((item, index) => (

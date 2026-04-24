@@ -1,7 +1,6 @@
 const markdownModules = import.meta.glob('../resources/Projects/*/README.md', {
   query: '?raw',
   import: 'default',
-  eager: true,
 });
 
 const projectImageModules = import.meta.glob(
@@ -146,13 +145,17 @@ function rewriteMarkdownReferences(folderName, markdown, github) {
 
 function getMarkdown(folderName, github) {
   const key = `../resources/Projects/${folderName}/README.md`;
-  const markdown = markdownModules[key];
+  const loadMarkdown = markdownModules[key];
 
-  if (!markdown) {
+  if (!loadMarkdown) {
     return '# Not found\nNo README available for this project.';
   }
 
-  return rewriteMarkdownReferences(folderName, markdown, github);
+  return loadMarkdown().then((markdown) => rewriteMarkdownReferences(folderName, markdown, github));
+}
+
+export async function loadProjectMarkdown(projectKey, github) {
+  return getMarkdown(projectKey, github);
 }
 
 function getGitHubPreviewImage(github) {
@@ -287,5 +290,7 @@ export const projects = [
   ...project,
   preview: project.preview || project.summary,
   previewImage: project.previewImage || getGitHubPreviewImage(project.github),
-  markdown: getMarkdown(project.key, project.github),
+  previewImageAlt: project.previewImageAlt || `${project.name} GitHub repository preview`,
+  previewImageWidth: project.previewImageWidth || 1200,
+  previewImageHeight: project.previewImageHeight || 630,
 }));
