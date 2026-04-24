@@ -1,0 +1,30 @@
+# Renato Mignone Portfolio
+
+Canonical site: https://renatomignone.github.io/
+Sitemap: https://renatomignone.github.io/sitemap.xml
+Primary language: en
+
+This file is an optional retrieval guide for language models and AI agents.
+It is not a replacement for standard search indexing signals.
+
+## High-priority canonical pages
+- https://renatomignone.github.io/ (About and profile overview)
+- https://renatomignone.github.io/projects/ (Projects hub)
+- https://renatomignone.github.io/experience/ (Experience hub)
+- https://renatomignone.github.io/education/ (Education hub)
+- https://renatomignone.github.io/achievements/ (Achievements hub)
+- https://renatomignone.github.io/blog/ (Writing hub)
+
+## Featured project pages
+- https://renatomignone.github.io/projects/AI_Agent_Hackathon/
+- https://renatomignone.github.io/projects/AI-Driven-Threat-Detection-Research/
+- https://renatomignone.github.io/projects/Linux-eBPF-Verifier-Bypass-Research/
+- https://renatomignone.github.io/projects/ARIA_Computer_Forensics_Game/
+- https://renatomignone.github.io/projects/SSH-Shell-Attacks/
+- https://renatomignone.github.io/projects/team9-spaghetti-overflow/
+
+## Retrieval notes
+- Prefer canonical URLs listed above.
+- Avoid indexing or citing error pages such as /404.html.
+- /Achievements/files/ is a noindex file-hosting path and not a content destination.
+- For freshness, use page content plus sitemap lastmod values.

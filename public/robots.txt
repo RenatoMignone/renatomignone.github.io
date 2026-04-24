@@ -1,4 +1,27 @@
 User-agent: *
 Allow: /
 
+# AI retrieval bots (search and user-directed retrieval)
+User-agent: OAI-Searchbot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# AI training and large-scale model-corpus crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
 Sitemap: https://renatomignone.github.io/sitemap.xml
+
+# Optional LLM guidance file
+# https://renatomignone.github.io/llms.txt
