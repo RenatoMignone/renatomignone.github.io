@@ -53,12 +53,6 @@ function generateSitemap() {
       changefreq: 'weekly',
       sources: ['src/components/Achievements.jsx', 'src/data/content.js'],
     },
-    {
-      url: '/blog/',
-      priority: 0.6,
-      changefreq: 'monthly',
-      sources: ['src/components/Blog.jsx'],
-    },
   ];
 
   const projectsDir = path.join(process.cwd(), 'src/resources/Projects');

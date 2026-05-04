@@ -104,7 +104,7 @@ export default function About({ bio, aboutOverview, aboutBanner, skillGroups, li
                     <a
                       href={linkedin.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-md border border-borderMain bg-white dark:bg-bgSurface px-4 py-2 text-sm font-medium text-textSecondary transition hover:border-accent hover:text-textPrimary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">

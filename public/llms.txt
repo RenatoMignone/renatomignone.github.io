@@ -13,7 +13,6 @@ It is not a replacement for standard search indexing signals.
 - https://renatomignone.github.io/experience/ (Experience hub)
 - https://renatomignone.github.io/education/ (Education hub)
 - https://renatomignone.github.io/achievements/ (Achievements hub)
-- https://renatomignone.github.io/blog/ (Writing hub)
 
 ## Featured project pages
 - https://renatomignone.github.io/projects/AI_Agent_Hackathon/
@@ -27,4 +26,5 @@ It is not a replacement for standard search indexing signals.
 - Prefer canonical URLs listed above.
 - Avoid indexing or citing error pages such as /404.html.
 - /Achievements/files/ is a noindex file-hosting path and not a content destination.
+- /blog/ is reachable but currently noindex until substantive writing is published.
 - For freshness, use page content plus sitemap lastmod values.

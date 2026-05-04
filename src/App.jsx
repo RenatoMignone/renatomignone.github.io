@@ -135,6 +135,7 @@ const headByTab = {
     description:
       'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
     canonical: 'https://renatomignone.github.io/blog/',
+    robots: 'noindex, follow, noarchive',
     ogTitle: 'Blog | Renato Mignone',
     ogDescription:
       'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
@@ -213,6 +214,145 @@ function stripMarkdown(value) {
     .replace(/[*_`>#~]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function serializeJsonLd(schema) {
+  return JSON.stringify(schema).replace(/</g, '\\u003c');
+}
+
+function getIdentityLinks() {
+  return profile.links
+    .filter((link) => link.icon === 'github' || link.icon === 'linkedin')
+    .map((link) => link.href);
+}
+
+function getPersonSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${siteUrl}/#renato-mignone`,
+    name: profile.name,
+    url: `${siteUrl}/`,
+    image: profile.avatarUrl || `${siteUrl}/og-preview.png`,
+    jobTitle: 'Security Researcher',
+    description:
+      'Security researcher focused on applied cryptography, post-quantum protocols, systems security, and AI-driven threat detection.',
+    affiliation: {
+      '@type': 'Organization',
+      name: 'Huawei',
+      url: 'https://www.huawei.com/',
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Politecnico di Torino',
+      url: 'https://www.polito.it/',
+    },
+    knowsAbout: skillGroups.flatMap((group) => [group.title, ...group.items]),
+    sameAs: getIdentityLinks(),
+  };
+}
+
+function getWebsiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: 'Renato Mignone Portfolio',
+    url: `${siteUrl}/`,
+    inLanguage: 'en',
+    publisher: {
+      '@id': `${siteUrl}/#renato-mignone`,
+    },
+  };
+}
+
+function getBreadcrumbSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function getPageSchemas(activeTab, selectedProject, pageHead, projectDetailDescription) {
+  if (activeTab === 'notfound' || activeTab === 'blog') {
+    return [];
+  }
+
+  if (activeTab === 'about') {
+    return [
+      getPersonSchema(),
+      getWebsiteSchema(),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        '@id': `${siteUrl}/#profile-page`,
+        name: pageHead.title,
+        url: pageHead.canonical,
+        description: pageHead.description,
+        mainEntity: {
+          '@id': `${siteUrl}/#renato-mignone`,
+        },
+      },
+    ];
+  }
+
+  if (activeTab === 'projects' && selectedProject) {
+    const projectUrl = pageHead.canonical;
+    return [
+      getBreadcrumbSchema([
+        { name: 'About', url: `${siteUrl}/` },
+        { name: 'Projects', url: `${siteUrl}/projects/` },
+        { name: selectedProject.name, url: projectUrl },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        '@id': `${projectUrl}#software-source-code`,
+        name: selectedProject.name,
+        url: projectUrl,
+        description: projectDetailDescription,
+        codeRepository: selectedProject.github,
+        image: selectedProject.previewImage || defaultSocialImage,
+        keywords: selectedProject.tags.join(', '),
+        author: {
+          '@id': `${siteUrl}/#renato-mignone`,
+        },
+        isPartOf: {
+          '@id': `${siteUrl}/#website`,
+        },
+      },
+    ];
+  }
+
+  const sectionLabel = tabs.find((tab) => tab.key === activeTab)?.label || pageHead.title;
+  const pageType = activeTab === 'projects' ? 'CollectionPage' : 'WebPage';
+
+  return [
+    getBreadcrumbSchema([
+      { name: 'About', url: `${siteUrl}/` },
+      { name: sectionLabel, url: pageHead.canonical },
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': pageType,
+      '@id': `${pageHead.canonical}#webpage`,
+      name: pageHead.title,
+      url: pageHead.canonical,
+      description: pageHead.description,
+      isPartOf: {
+        '@id': `${siteUrl}/#website`,
+      },
+      about: {
+        '@id': `${siteUrl}/#renato-mignone`,
+      },
+    },
+  ];
 }
 
 export default function App() {
@@ -360,10 +500,18 @@ export default function App() {
         ogTitle: `${selectedProject.name} | Renato Mignone`,
         ogDescription: projectDetailDescription,
         ogUrl: projectDetailCanonical,
+        ogType: 'article',
+        ogImage: selectedProject.previewImage || defaultSocialImage,
+        ogImageAlt: selectedProject.previewImageAlt || `${selectedProject.name} project preview`,
+        ogImageWidth: selectedProject.previewImageWidth || 1200,
+        ogImageHeight: selectedProject.previewImageHeight || 630,
         twitterTitle: `${selectedProject.name} | Renato Mignone`,
         twitterDescription: projectDetailDescription,
+        twitterImage: selectedProject.previewImage || defaultSocialImage,
+        twitterImageAlt: selectedProject.previewImageAlt || `${selectedProject.name} project preview`,
       }
       : headByTab[activeTab] || headByTab.about;
+  const pageSchemas = getPageSchemas(activeTab, selectedProject, pageHead, projectDetailDescription);
 
   return (
     <div className="relative min-h-screen bg-bgBase transition-colors duration-200">
@@ -380,12 +528,19 @@ export default function App() {
         {pageHead.ogDescription && <meta property="og:description" content={pageHead.ogDescription} />}
         {pageHead.ogUrl && <meta property="og:url" content={pageHead.ogUrl} />}
         <meta property="og:image" content={pageHead.ogImage || defaultSocialImage} />
+        <meta property="og:image:width" content={String(pageHead.ogImageWidth || 1200)} />
+        <meta property="og:image:height" content={String(pageHead.ogImageHeight || 630)} />
         <meta property="og:image:alt" content={pageHead.ogImageAlt || defaultSocialImageAlt} />
         <meta name="twitter:card" content={pageHead.twitterCard || 'summary_large_image'} />
         {pageHead.twitterTitle && <meta name="twitter:title" content={pageHead.twitterTitle} />}
         {pageHead.twitterDescription && <meta name="twitter:description" content={pageHead.twitterDescription} />}
         <meta name="twitter:image" content={pageHead.twitterImage || defaultSocialImage} />
         <meta name="twitter:image:alt" content={pageHead.twitterImageAlt || defaultSocialImageAlt} />
+        {pageSchemas.map((schema, index) => (
+          <script key={`json-ld-${activeTab}-${selectedProject?.key || 'page'}-${index}`} type="application/ld+json">
+            {serializeJsonLd(schema)}
+          </script>
+        ))}
       </Helmet>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

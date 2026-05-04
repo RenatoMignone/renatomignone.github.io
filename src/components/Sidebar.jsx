@@ -195,18 +195,22 @@ export default function Sidebar({ profile, isDarkMode, onToggleDarkMode }) {
           <div className="border-t border-borderSubtle" />
 
           <nav className="space-y-2">
-            {profile.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                className="flex items-center gap-2 text-sm text-textSecondary transition hover:text-textPrimary"
-              >
-                <Icon kind={link.icon} />
-                <span>{link.label}</span>
-              </a>
-            ))}
+            {profile.links.map((link) => {
+              const isExternalProfile = link.icon === 'github' || link.icon === 'linkedin';
+
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={link.href.startsWith('mailto:') ? undefined : `${isExternalProfile ? 'me ' : ''}noopener noreferrer`}
+                  className="flex items-center gap-2 text-sm text-textSecondary transition hover:text-textPrimary"
+                >
+                  <Icon kind={link.icon} />
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
           </nav>
 
           {profile.contactNote && <p className="pt-1 text-sm text-textPrimary">{profile.contactNote}</p>}
