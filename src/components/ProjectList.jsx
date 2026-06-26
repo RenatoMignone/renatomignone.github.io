@@ -4,12 +4,14 @@ import remarkGfm from 'remark-gfm';
 
 const filters = [
   { key: 'all', label: 'All' },
+  { key: 'open-source', label: 'Open Source' },
   { key: 'research', label: 'Research' },
   { key: 'coursework', label: 'Coursework' },
   { key: 'ctf', label: 'CTF' },
 ];
 
 const categoryStyles = {
+  'open-source': 'border-[#c9c3ff] bg-[#f0edff] text-[#5542a8] dark:border-[#7467d6] dark:bg-[#1d183c] dark:text-[#d7d2ff]',
   research: 'border-[#b9dcff] bg-[#eaf4ff] text-[#1f5ea8] dark:border-[#1f5ea8] dark:bg-[#0c2445] dark:text-[#b9dcff]',
   coursework: 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55] dark:border-[#1f7a55] dark:bg-[#082a1d] dark:text-[#b8ead7]',
   ctf: 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00] dark:border-[#9f5c00] dark:bg-[#3d2100] dark:text-[#ffd8ae]',

@@ -176,26 +176,39 @@ function getGitHubPreviewImage(github) {
 
 export const projects = [
   {
+    key: 'AgentKit_SEO',
+    routePath: '/projects/AgentKit_SEO/',
+    name: 'AgentKit SEO',
+    category: 'open-source',
+    tags: ['agent skills', 'context engineering', 'Codex', 'Claude Code', 'Gemini CLI', 'OpenCode', 'Astro', 'npm'],
+    summary:
+      'I co-created **AgentKit SEO**, an MIT-licensed agent-skill framework that turns verified career context into scoped instructions for portfolio, GitHub, LinkedIn, CV/ATS, and X optimization.',
+    preview:
+      'I worked on the **context-routing and export layer** for a portable agent-skill bundle used across Codex, Claude Code, Gemini CLI, Antigravity, and OpenCode. The project reached **1,200+ npm downloads in its first 30 days** and treats verified facts, constraints, and evidence labels as first-class agent inputs.',
+    github: 'https://github.com/agentkit-seo/agentkit-seo',
+    homepage: 'https://agentkit-seo.github.io/',
+  },
+  {
     key: 'AI_Agent_Hackathon',
     routePath: '/projects/AI_Agent_Hackathon/',
     name: 'AI Agents - Reply Code Challenge 2026',
     category: 'ctf',
-    tags: ['LangChain', 'Langfuse', 'ReAct', 'multi-agent', 'fraud detection', 'token budget', 'prompt tuning'],
+    tags: ['LangChain', 'LangGraph', 'Langfuse', 'ReAct', 'multi-agent', 'fraud detection', 'token budget'],
     summary:
       'I built a **ReAct-based multi-agent system** for the Reply Code Challenge 2026, finishing 57th globally out of 2000 teams.',
     preview:
       'I developed a **fraud-detection agent stack** with LangChain and Langfuse, then tuned recursion depth, token use, and sampling settings to balance accuracy, cost, and latency under a tight contest budget.',
-    github: 'https://github.com/RenatoMignone/AI_Agents_Hackathon',
+    github: 'https://github.com/RenatoMignone/AI-Agents-Reply-Hackathon',
   },
   {
     key: 'AI-Driven-Threat-Detection-Research',
     name: 'AI-Driven Threat Detection',
     category: 'research',
-    tags: ['ML', 'PyTorch', 'BERT', 'GNN', 'anomaly detection', 'malware detection', 'intrusion detection'],
+    tags: ['ML', 'PyTorch', 'BERT', 'UniXcoder', 'GNN', 'anomaly detection', 'malware detection'],
     summary:
-      'I built a **multi-model defense suite** using FFNNs, GNNs, and transformers for malware, intrusion, and command-tactic detection.',
+      'I built a **four-repo AI security research hub** using FFNNs, GNNs, RNNs, autoencoders, and transformers for malware, intrusion, anomaly, and tactic detection.',
     preview:
-      'I designed and benchmarked a **multi-model defense pipeline** combining FFNNs, GNNs, and transformers across malware triage, intrusion alerting, and tactic attribution. It highlights model behavior under noisy data and practical deployment trade-offs for SOC workflows.',
+      'I designed and benchmarked a **multi-model defense pipeline** across network-flow classification, malware API-sequence analysis, unsupervised intrusion detection, and Bash command tactic attribution. Reported experiments include **98.1% malware accuracy**, **97.5% network-flow accuracy**, and **95% anomaly precision**.',
     github: 'https://github.com/RenatoMignone/AI-Driven-Threat-Detection-Research',
   },
   {
@@ -204,9 +217,9 @@ export const projects = [
     category: 'research',
     tags: ['kernel', 'eBPF', 'exploit', 'Linux', 'verifier internals', 'XDP', 'kernel hardening'],
     summary:
-      'I researched **Linux eBPF verifier bypass techniques** and translated static candidates into practical exploitation workflows.',
+      'I researched **Linux 6.8 eBPF verifier bypass techniques**, narrowing 60+ candidates into 5 confirmed local privilege-escalation case studies.',
     preview:
-      'I investigated **verifier edge cases** and mapped bypass candidates to reproducible exploitability conditions in controlled labs. The work connects kernel internals with hardening guidance and realistic attacker paths.',
+      'I investigated **verifier edge cases** and mapped bypass candidates to reproducible exploitability conditions with C/eBPF PoCs, Python/Scapy/raw-socket triggers, QEMU, GDB, bpftool, verifier logs, and XDP execution paths.',
     github: 'https://github.com/RenatoMignone/Linux-eBPF-Verifier-Bypass-Research',
   },
   {
@@ -221,14 +234,26 @@ export const projects = [
     github: 'https://github.com/RenatoMignone/ARIA_Computer_Forensics_Game',
   },
   {
+    key: 'Equivocal-Behaviour-Tool-Thesis',
+    routePath: '/projects/Equivocal-Behaviour-Tool-Thesis/',
+    name: 'Equivocal Behaviour Tool Thesis',
+    category: 'research',
+    tags: ['malware analysis', 'supply chain security', 'MITRE ATT&CK', 'sandboxing', 'VirusTotal', 'ANY.RUN', 'Python'],
+    summary:
+      'I built an **asynchronous sandbox-analysis tool** for my BSc thesis to detect equivocal behaviours in trusted Windows software.',
+    preview:
+      'I designed a multithreaded Python CLI that integrates Hybrid Analysis, VirusTotal, and ANY.RUN, then mapped 12 Equivocal Software Behaviours from 60 MITRE ATT&CK Enterprise techniques. The thesis analyzed 36 SourceForge goodware binaries and was published on Zenodo.',
+    github: 'https://github.com/RenatoMignone/Equivocal-Behaviour-Tool-Thesis',
+  },
+  {
     key: 'SSH-Shell-Attacks',
     name: 'SSH Attack Analysis',
     category: 'research',
     tags: ['ML', 'NLP', 'honeypot', 'MITRE ATT&CK', 'threat intelligence', 'sequence modeling'],
     summary:
-      'I analyzed **230k SSH attack sessions** from honeypots with ML and NLP models to classify attacker intent and map ATT&CK tactics.',
+      'I analyzed **233,035 SSH attack sessions** from honeypots with ML and NLP models to classify attacker intent and map ATT&CK tactics.',
     preview:
-      'I processed **230k SSH honeypot sessions** with NLP and sequence models to classify attacker intent and map behavior to ATT&CK techniques. The pipeline is built for analyst readability and downstream threat-intel use.',
+      'I processed **233,035 SSH honeypot sessions**, including 90,026 Base64-obfuscated payloads, then trained TF-IDF, Bag-of-Words, Random Forest, SVM, Doc2Vec, and BERT classifiers for 7 ATT&CK-derived tactic categories.',
     github: 'https://github.com/RenatoMignone/SSH-Shell-Attacks',
   },
   {
@@ -250,29 +275,41 @@ export const projects = [
     summary:
       'I ported and validated a **secure timeout and watchdog system** on the NXP S32K3X8EVB with FreeRTOS and emulation-driven testing.',
     preview:
-      'I engineered a **secure timeout and watchdog mechanism** on NXP S32K3 with FreeRTOS, validating behavior on hardware and in QEMU loops. The work prioritizes reliability under fault scenarios and secure embedded timing.',
+      'I engineered a **secure timeout and watchdog mechanism** on NXP S32K3 with FreeRTOS, custom startup/linker code, UART, timer handling, MPU-oriented memory protection, and QEMU build/run/debug loops for a 5-person university team.',
     github: 'https://github.com/RenatoMignone/Secure-Timeout-System-NXPS32K3X8EVB',
   },
   {
     key: 'SoftEtherVPN',
-    name: 'SoftEther VPN Lab',
+    name: 'SoftEther VPN Guardian',
     category: 'coursework',
-    tags: ['VPN', 'networking', 'Wireshark', 'IPSec', 'TLS', 'network forensics'],
+    tags: ['VPN', 'GNS3', 'Wireshark', 'IPSec', 'TLS', 'Docker', 'network forensics'],
     summary:
       'I deployed and evaluated **IPSec and TLS VPN architectures** with SoftEther, including packet-level verification and protocol trade-off analysis.',
     preview:
-      'I designed and compared **IPSec and TLS VPN lab topologies** in SoftEther, then inspected traffic with Wireshark to validate handshake and tunnel behavior. The final analysis documents security and performance trade-offs.',
-    github: 'https://github.com/RenatoMignone/SoftEther-VPN-LabActivity',
+      'I designed and compared **IPSec and TLS VPN topologies** in GNS3 using Cisco routers and Dockerized endpoints, then verified IKE/ESP security associations, TLS handshakes, NAT traversal, SecureNAT assignment, and protocol trade-offs with Wireshark and SoftEther logs.',
+    github: 'https://github.com/RenatoMignone/SoftEther-VPN-Guardian',
+  },
+  {
+    key: 'Wireless-Security-Labs',
+    routePath: '/projects/Wireless-Security-Labs/',
+    name: 'Wireless Security Labs',
+    category: 'coursework',
+    tags: ['wireless security', 'GNSS', 'spoofing detection', 'MATLAB', 'Wireshark', 'iperf', 'Android'],
+    summary:
+      'I worked on **wireless security labs** covering GNSS spoofing analysis and repeatable WiFi throughput experiments.',
+    preview:
+      'I processed Android GNSS measurements for pseudorange and spoofing analysis, then ran WiFi goodput experiments with iperf, tcpdump, and Wireshark across Ethernet, WiFi, and mixed scenarios with repeated min/max/average/std-dev reporting.',
+    github: 'https://github.com/WDCSecure/LabGNSS',
   },
   {
     key: 'WebApp_Project',
     name: 'Cybersecurity Forum App',
     category: 'coursework',
-    tags: ['React', 'Node.js', 'TOTP', 'OWASP', 'RBAC', 'JWT', 'PostgreSQL'],
+    tags: ['React', 'Node.js', 'TOTP', 'OWASP', 'RBAC', 'JWT', 'SQLite'],
     summary:
       'I built a **full-stack forum** with secure authentication, TOTP 2FA, RBAC authorization, and OWASP-aligned backend patterns.',
     preview:
-      'I developed a **security-first full-stack forum** with RBAC authorization, JWT-backed sessions, and TOTP-based 2FA. Backend patterns were aligned to OWASP guidance with a focus on practical abuse resistance.',
+      'I developed a **security-first full-stack forum** with RBAC authorization, JWT-backed sessions, TOTP-based admin 2FA, salted password hashing, parameterized SQLite queries, anonymous comments, and React/Express routing aligned to OWASP guidance.',
     github: 'https://github.com/RenatoMignone/WebApp_Project',
   },
   {

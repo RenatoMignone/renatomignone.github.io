@@ -1,10 +1,10 @@
 export const profile = {
   name: 'Renato Mignone',
   headline:
-    'Security Researcher Intern | MEng Cybersecurity Engineering | IEEE-HKN | Post Quantum Cryptography | AI Security | Agentic AI',
+    'Security Research Engineer | Agentic AI Security Direction | AI-Driven Threat Detection | Post-Quantum Privacy',
   headlineItems: [
     {
-      label: 'Security Researcher Intern',
+      label: 'Security Research Engineer Intern',
       orgLabel: '@Huawei',
       orgHref: 'https://www.huawei.com/',
     },
@@ -18,18 +18,18 @@ export const profile = {
       href: 'https://hkn.ieee.org/',
     },
     {
-      label: 'Post Quantum Cryptography',
+      label: 'Post-Quantum Privacy',
     },
     {
-      label: 'AI Security, Agentic AI',
+      label: 'Agentic AI & Cybersecurity',
     },
   ],
   location: 'Dusseldorf, Germany',
   locationHref: 'https://www.google.com/maps/place/Dusseldorf,+Germany/',
   relocationNote: 'Always open to relocation for new experiences.',
-  status: 'Open to opportunities',
+  status: 'Open to opportunities from Sept 2026',
   currentRole:
-    'Bridging rigorous security research with real-world engineering.',
+    'Security researcher building toward agentic AI and cybersecurity from applied cryptography, privacy, systems security, and AI-driven detection foundations.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/126204555?v=4',
   avatarAlt: 'Renato Mignone profile photo',
   avatarWidth: 256,
@@ -55,26 +55,27 @@ export const profile = {
   footer: '@ Huawei Data Privacy Lab',
 };
 
-export const bio = `My passion for **cybersecurity** began at **Unisannio**, where my thesis research on malware analysis and software supply chain security focused on uncovering hidden behaviours in trusted systems.
+export const bio = `I am a **security researcher** with applied foundations in **post-quantum cryptography**, **privacy-preserving systems**, **Linux/kernel security**, and **AI-driven threat detection**. My current direction is the intersection of **agentic AI and cybersecurity**: using agents to strengthen security workflows while studying how agentic systems can be made more auditable, permission-aware, and resistant to unsafe tool use.
 
-That path led me to **Politecnico di Torino** for an MEng in Cybersecurity Engineering, where I built a broad foundation across **cryptography**, **network security**, **hardware security**, **wireless security**, **kernel security**, **AI-driven threat detection**, and **web application security** - deliberately broad, because understanding the full attack surface is what makes a security engineer effective.
+My path started at **Universita degli Studi del Sannio**, where my BSc thesis investigated equivocal behaviours in trusted Windows software through sandbox-based malware and supply-chain security analysis. At **Politecnico di Torino**, I built a broad MEng foundation across **cryptography**, **network/cloud security**, **hardware security**, **wireless security**, **kernel security**, **security verification**, **AI for cybersecurity**, and **web application security**.
 
-From there, I moved to **Huawei Research in Dusseldorf**, working on privacy-preserving technologies and post-quantum secure authentication, applying cryptographic research to challenges that will matter as infrastructure evolves.
+At **Huawei Research in Dusseldorf**, I research **post-quantum policy-based anonymous tokens** for privacy-preserving authorization. My thesis work extends anonymous-token ideas toward policy, quota, endpoint, and tool-call checks where a verifier can confirm a scoped authorization fact without learning a stable user identity or issuance history.
 
-Whether the problem is **vulnerability research**, **secure system design**, **threat analysis**, or **applied cryptography**, I am drawn to work at the intersection of rigorous theory and real-world impact.
+Alongside that work, I have built projects in **Linux eBPF verifier analysis**, **AI-driven threat detection**, **SSH honeypot tactic classification**, **secure web applications**, **digital forensics training**, and **agent-context tooling**. I co-created **AgentKit SEO**, an open-source agent-skill framework that reached 1,200+ npm downloads in its first 30 days.
 
-I also have a growing interest in **agentic AI systems** and their security and implications: trust boundaries, orchestration risk, model-to-tool attack surfaces, and resilient-by-design deployment patterns.
+The connecting thread is security research that stays practical: evidence-first analysis, reproducible tooling, measured tradeoffs, and careful boundaries between what is verified today and what I am building toward next.
 
 Outside work, I am a **sport enthusiast** with a passion for basketball and the outdoors, always drawn to new landscapes and open spaces.`;
 
 export const aboutOverview = {
   focusedOn: [
-    'Post-Quantum Cryptography',
-    'AI agentic security interest',
+    'Post-Quantum Privacy & Anonymous Authorization',
+    'Agentic AI and Cybersecurity',
+    'AI-Driven Threat Detection',
   ],
   journey: [
-    "Started at Università degli Studi del Sannio researching malware analysis and supply-chain security, then moved to Politecnico di Torino for an MSc spanning cryptography, kernel security, and AI-driven threat detection.",
-    "Now at Huawei Research in Düsseldorf, working on next-generation privacy-preserving technologies and post-quantum cryptographic protocols - challenges that will remain relevant long after today's infrastructure evolves.",
+    "Started at Universita degli Studi del Sannio researching malware analysis and software supply-chain security, then moved to Politecnico di Torino for an MSc spanning cryptography, kernel security, AI-driven threat detection, wireless security, hardware security, and secure web systems.",
+    "Now at Huawei Research in Düsseldorf, working on post-quantum policy-based anonymous tokens for privacy-preserving authorization, with a thesis connection to AI-era tool gateways and scoped access control.",
   ],
   outsideWork: ['Basketball', 'Outdoors & hiking', 'New landscapes'],
 };
@@ -107,8 +108,11 @@ export const skillGroups = [
     title: 'Cryptography',
     items: [
       'post-quantum cryptography (lattice-based, hash-based)',
+      'CRYSTALS-Dilithium and SPHINCS+',
+      'policy-based anonymous tokens',
       'blind signatures',
       'zero-knowledge proofs (ZKP)',
+      'STARKs and anonymous credentials',
       'OPRFs and anonymous tokens',
       'PKI and OpenSSL',
       'cryptographic protocol design',
@@ -119,10 +123,13 @@ export const skillGroups = [
     items: [
       'AI-based threat detection',
       'PyTorch and scikit-learn',
-      'GNN, RNN/LSTM, FFNN',
+      'PyTorch Geometric, GNN, RNN/LSTM/GRU, FFNN',
       'transformers (BERT, UniXcoder)',
+      'Doc2Vec, Word2Vec, TF-IDF',
+      'malware classification and intrusion detection',
       'adversarial ML',
-      'agentic AI security and architecture',
+      'AI-assisted forensic validation',
+      'agentic AI security direction',
       'model-to-tool attack surface analysis',
       'LLM workflow trust boundaries',
     ],
@@ -132,10 +139,11 @@ export const skillGroups = [
     items: [
       'agentic workflow design and orchestration',
       'multi-agent system architecture',
-      'ReAct-based agent systems (LangChain, Langfuse)',
+      'ReAct-based agent systems (LangChain, LangGraph, Langfuse)',
       'context engineering and prompt design',
-      'Claude Code and AI-assisted development',
-      'LLM API integration (Gemini)',
+      'structured agent skills and context routing',
+      'Codex, Claude Code, Gemini CLI, OpenCode',
+      'LLM API integration (Gemini, OpenRouter)',
       'coding agent pipelines and tooling',
     ],
   },
@@ -144,9 +152,9 @@ export const skillGroups = [
     items: [
       'Python (multithreading, automation, ML/AI)',
       'C/C++ (systems, cryptographic implementations)',
-      'Bash and SQL',
-      'Java and JavaScript',
       'Rust (PQC and cryptographic libraries)',
+      'TypeScript and JavaScript',
+      'Bash, SQL, and Java',
       'Assembly (RISC-V, ARM)',
     ],
   },
@@ -157,6 +165,7 @@ export const skillGroups = [
       'Docker and container security',
       'QEMU and virtualization-driven testing',
       'Git and development workflows',
+      'GitHub Actions and npm packaging',
       'bpftool, Wireshark, Nmap',
       'GNS3 and network lab simulation',
     ],
@@ -232,10 +241,10 @@ export const aboutMediaLinks = [
 
 const experienceEntries = [
   {
-    role: 'Security Engineer Intern (Post Quantum Crypto. Research)',
-    org: 'Huawei - Contract',
+    role: 'Security Engineer Intern / Security Research Engineer',
+    org: 'Huawei Research - Contract',
     location: 'Dusseldorf, North Rhine-Westphalia, Germany - On-site',
-    period: 'Mar 2026 - Present - 2 mos',
+    period: 'Feb 2026 - Sep 2026 expected',
     type: 'contract',
     typeLabel: 'Internship',
     logoFallback: 'Huawei',
@@ -257,18 +266,19 @@ const experienceEntries = [
       },
     ],
     summary:
-      'At Huawei Research, I contribute to **post-quantum cryptographic protocols** and **privacy-preserving technologies**, with a focus on secure credentials and anonymous authentication.',
+      'At Huawei Research / Huawei Data Privacy Lab, I research **post-quantum policy-based anonymous tokens** for privacy-preserving authorization, anonymous credentials, and AI-era access-control problems.',
     bullets: [
-      '**Research scope:** hash-based and lattice-based signature schemes (NIST PQC standards), zero-knowledge proofs, and multi-party computation targeting deployable quantum-resistant architectures.',
-      '**Applied design:** privacy-preserving solutions for real-world identity and access-control use cases.',
-      '**Key areas:** Post-Quantum Cryptography, Zero-Knowledge Proofs, Anonymous Credentials, Privacy-Enhancing Technologies, MPC, NIST PQC (FIPS 205).',
+      '**Protocol engineering:** Extended a Rust-based post-quantum anonymous-token framework from plain anonymous tokens to policy-bound tokens, adding Dilithium-based issuance and tag-bound authorization logic.',
+      '**Privacy-preserving access control:** Designed token flows for policy, quota, endpoint, and tool-call checks where verifiers confirm scoped authorization without learning a stable user identity, master credential, or issuance history.',
+      '**Measured overhead:** Evaluated the policy layer against a plain-token baseline: +31.1% trace width, +22.4% proof size, about 2x constraint-evaluation time, and +16.4% public verification time.',
+      '**Agentic-AI connection:** Mapped policy-based anonymous tokens to MCP/tool/API gateway authorization, positioning them as a privacy-preserving complement to OAuth for non-account-specific policy checks.',
     ],
   },
   {
     role: 'Lifetime Inducted Member',
     org: 'IEEE-Eta Kappa Nu - Full-time',
     location: 'Mu Nu Chapter, Politecnico di Torino',
-    period: 'Dec 2025 - Present - 5 mos',
+    period: 'Dec 2025 - Present',
     type: 'honor',
     typeLabel: 'Honor Society',
     logoFallback: 'HKN',
@@ -292,19 +302,17 @@ const experienceEntries = [
     summary:
       'Inducted into the IEEE Honor Society, an international network reserved for top-performing engineering students and professionals demonstrating exceptional academic excellence, leadership, and character.',
     bullets: [
-      '**Key Achievement:** **1st Place Winner, IEEE-HKN International Hackathon (2025).** Led development on "Budget HQ," a full-stack financial management web app for chapter treasurers, securing 1st place globally out of the international network. Awarded a Certificate of Achievement by the central American leadership.',
-      '**Technical details and security architecture:**',
-      '**Security Implementation:** Integrated TOTP-based two-factor authentication (2FA) and JSON Web Tokens (JWT) via secure HTTP-only cookies.',
-      '**Access Control:** Designed a strict Role-Based Access Control (RBAC) middleware system to isolate administrative privileges from standard user actions.',
-      '**Stack Architecture:** Deployed a full-stack React/Node.js backend with PostgreSQL, utilizing parameterized queries and secure coding practices.',
-      '**DevOps & Infrastructure:** Engineered a fully Dockerized deployment orchestrating two communicating Alpine Linux containers, enabling a seamless, single-command launch environment.',
+      '**Key achievement:** **1st Place Winner, IEEE-HKN International Hackathon 2025.** Led Budget HQ, a secure chapter-finance platform for IEEE-HKN treasurers.',
+      '**Security implementation:** Integrated TOTP-based two-factor authentication and JWT sessions via secure HTTP-only cookies.',
+      '**Access control:** Designed RBAC middleware isolating admin, treasurer, and member workflows.',
+      '**Stack architecture:** Built with React, Node.js/Express, PostgreSQL, parameterized queries, Dockerized services, and finance-oriented export/reporting flows.',
     ],
   },
   {
     role: 'Logistics and Fundraising',
     org: 'Mu Nu Chapter of IEEE-Eta Kappa Nu',
     location: 'Turin, Piedmont, Italy - On-site',
-    period: 'Apr 2025 - Present - 1 yr 1 mo',
+    period: 'Apr 2025 - Present',
     type: 'operations',
     typeLabel: 'Student Organization',
     logoFallback: 'Mu Nu',
@@ -326,9 +334,8 @@ const experienceEntries = [
       },
     ],
     summary:
-      'IEEE-Eta Kappa Nu, the IEEE Honor Society, brings together top students from select fields, fostering academic and professional excellence. Mu Nu Chapter drives innovation in the STEM community by organizing hackathons, IT-themed competitions, and engaging events.',
+      'I support technical operations, logistics, partner coordination, and infrastructure for IEEE-HKN Mu Nu events at Politecnico di Torino.',
     bullets: [
-      '**Core contributions highlighting infrastructure and leadership:**',
       '**Technical Infrastructure & Logistics:** Coordinated 5+ STEM events (150-250 participants), managing logistics, network infrastructure, and real-time support.',
       '**Corporate Events:** Organized and executed major university events in collaboration with industry leaders including ARM, NXP, and STMicroelectronics.',
     ],
@@ -360,13 +367,19 @@ const educationEntries = [
     ],
     note: '**MSc Cyber Security Engineering (LM 32).** English-taught, ECSO-aligned curriculum.',
     description:
-      'My training is grounded in **applied security research**, not only theoretical coursework.',
+      'My training is grounded in **applied security research**, with a 29.48/30 GPA and a thesis on post-quantum policy-based anonymous tokens at Huawei Research.',
     highlights: [
       '**Kernel vulnerability research:** I performed a deep security analysis of Linux kernel 6.8 eBPF verifier logic and developed PoC exploits for 5 confirmed vulnerabilities.',
-      '**AI for cybersecurity:** I engineered a multi-model threat detection suite and reached 98.1% malware classification accuracy using GNN, RNN, and FFNN models.',
-      '**NLP-based detection:** I built a MITRE ATT&CK tactic classifier with BERT and UniXcoder to map bash command sequences to adversary tactics.',
-      '**Post-quantum cryptography:** I am researching post-quantum secure policy-based anonymous authentication tokens for my thesis at Huawei (FIPS 204/205).',
+      '**AI for cybersecurity:** I engineered a multi-model threat detection suite with FFNN, GNN, RNN, autoencoder, BERT, and UniXcoder pipelines, including reported 98.1% malware accuracy and 97.5% network-flow accuracy.',
+      '**NLP-based detection:** I mapped SSH/Bash command sessions to MITRE ATT&CK tactics using classical ML, Doc2Vec, BERT, and UniXcoder experiments.',
+      '**Wireless and hardware security:** I completed labs across GNSS spoofing analysis, WiFi measurement, NXP S32K3 emulation, FreeRTOS, MPU concepts, QEMU, and ARM Cortex-M workflows.',
+      '**Post-quantum thesis:** I am researching post-quantum policy-based anonymous tokens for privacy-preserving authorization, including scoped policy, quota, endpoint, and tool-call checks.',
     ],
+    thesis: {
+      title: 'Post-Quantum Policy-Based Anonymous Tokens: Design, Implementation, and Policy-Layer Overhead Evaluation',
+      summary:
+        'My thesis compares a plain anonymous-token baseline with a policy-bound variant to isolate the overhead of tag-bound authorization and unlinkability in a post-quantum proof framework.',
+    },
   },
   {
     degree: 'Bachelor of Engineering, Computer Engineering',
@@ -403,7 +416,7 @@ const educationEntries = [
     thesis: {
       title: 'Extracting Equivocal Behaviours from Trusted Systems',
       summary:
-        'My capstone addressed **software supply chain attacks** by identifying undocumented or malicious behaviours hidden in trusted software and validating findings with reproducible sandbox-based analysis.',
+        'My capstone addressed **software supply chain security** by identifying undocumented or malicious behaviours hidden in trusted software and validating findings with reproducible sandbox-based analysis. The work is publicly archived on Zenodo with DOI 10.5281/zenodo.19262869.',
     },
   },
 ];
@@ -411,6 +424,24 @@ const educationEntries = [
 export const education = withCardImageMeta(educationEntries);
 
 const achievementEntries = [
+  {
+    title: 'AgentKit SEO Open-Source Release',
+    subtitle: 'co-created agent-skill toolkit - 1,200+ npm downloads in 30 days',
+    date: 'April 2026',
+    type: 'open-source',
+    link: 'https://agentkit-seo.github.io/',
+    linkLabel: 'Open project',
+    logoFallback: 'AK',
+    mediaLinks: [
+      {
+        src: getImage('About/banner.webp'),
+        alt: 'AgentKit SEO open-source project context',
+        href: 'https://github.com/agentkit-seo/agentkit-seo',
+      },
+    ],
+    description:
+      'Co-created an MIT-licensed agent-context-engineering framework that exports provider-scoped skills for Codex, Claude Code, Gemini CLI, Antigravity, and OpenCode from one verified source of professional truth.',
+  },
   {
     title: 'Top 60 (57th/2000 teams) AI Agents Challenge',
     subtitle: 'team spaghetti-overflow - 57th place globally',
@@ -432,7 +463,7 @@ const achievementEntries = [
       },
     ],
     description:
-      'Built a ReAct-based multi-agent system with LangChain and Langfuse for real-time fraud detection, then tuned recursion limits, token budgets, and temperature to improve efficiency under contest constraints.',
+      'Built a ReAct-based multi-agent system with LangChain, LangGraph, and Langfuse for real-time fraud detection, ranking 57th/2,000 teams (top 3%) after tuning recursion limits, token budgets, temperature, and review flow under contest constraints.',
   },
   {
     title: '1st Place - IEEE-HKN International Hackathon 2025',
@@ -504,6 +535,20 @@ const achievementEntries = [
       'Covered GNU/Linux administration, shell workflows, system tooling, and open-source collaboration through the WEEE Open / NetStudent / open@polito course track.',
   },
   {
+    title: 'GNU/Linux Base Certificate',
+    subtitle: 'Politecnico di Torino',
+    date: 'January 2025',
+    type: 'cert',
+    logoFallback: 'PoliTo',
+    logo: {
+      src: getImage('Achievements/GNU_Linux/Polito_Logo.webp'),
+      alt: 'Politecnico di Torino logo',
+      href: 'https://www.polito.it/',
+    },
+    description:
+      'Completed the GNU/Linux base course covering Linux fundamentals, shell workflows, and system usage foundations.',
+  },
+  {
     title: 'Cambridge B2 First (FCE)',
     subtitle: 'Score 172 - Speaking C1',
     date: 'June 2024',
@@ -529,8 +574,8 @@ export const achievements = withCardImageMeta(achievementEntries);
 export const extracurriculars = [
   {
     title: 'IEEE-HKN Honor Society, Mu Nu Chapter',
-    period: 'April 2024 - Present',
+    period: 'April 2025 - Present',
     details:
-      'Member with organisational responsibilities focused on technical operations, partner coordination, and infrastructure support for chapter events.',
+      'Member with organisational responsibilities focused on technical operations, partner coordination, logistics, fundraising, and infrastructure support for chapter events.',
   },
 ];

@@ -15,11 +15,14 @@ It is not a replacement for standard search indexing signals.
 - https://renatomignone.github.io/achievements/ (Achievements hub)
 
 ## Featured project pages
+- https://renatomignone.github.io/projects/AgentKit_SEO/
 - https://renatomignone.github.io/projects/AI_Agent_Hackathon/
 - https://renatomignone.github.io/projects/AI-Driven-Threat-Detection-Research/
 - https://renatomignone.github.io/projects/Linux-eBPF-Verifier-Bypass-Research/
 - https://renatomignone.github.io/projects/ARIA_Computer_Forensics_Game/
+- https://renatomignone.github.io/projects/Equivocal-Behaviour-Tool-Thesis/
 - https://renatomignone.github.io/projects/SSH-Shell-Attacks/
+- https://renatomignone.github.io/projects/Wireless-Security-Labs/
 - https://renatomignone.github.io/projects/team9-spaghetti-overflow/
 
 ## Retrieval notes

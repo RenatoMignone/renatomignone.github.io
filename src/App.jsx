@@ -66,69 +66,69 @@ const defaultSocialImageAlt = 'Renato Mignone cybersecurity portfolio preview';
 
 const headByTab = {
   about: {
-    title: 'Renato Mignone | Cybersecurity Researcher & Engineer',
+    title: 'Renato Mignone | Security Research Engineer',
     description:
-      'Portfolio of Renato Mignone - security researcher focused on applied cryptography, post-quantum protocols, systems security, and AI-driven threat detection.',
+      'Portfolio of Renato Mignone - security researcher working on post-quantum policy-based anonymous tokens, systems security, AI-driven threat detection, and agentic AI cybersecurity direction.',
     canonical: 'https://renatomignone.github.io/',
-    ogTitle: 'Renato Mignone - Cybersecurity Researcher & Engineer',
+    ogTitle: 'Renato Mignone - Security Research Engineer',
     ogDescription:
-      'Portfolio of Renato Mignone: applied cybersecurity research and engineering across systems security, AI security, and resilient architecture design.',
+      'Portfolio of Renato Mignone: post-quantum privacy research, systems security, AI-driven threat detection, and agentic AI cybersecurity direction.',
     ogUrl: 'https://renatomignone.github.io/',
-    twitterTitle: 'Renato Mignone - Cybersecurity Researcher & Engineer',
+    twitterTitle: 'Renato Mignone - Security Research Engineer',
     twitterDescription:
-      'Portfolio of Renato Mignone: applied cybersecurity research and engineering across systems security, AI security, and resilient architecture design.',
+      'Portfolio of Renato Mignone: post-quantum privacy research, systems security, AI-driven threat detection, and agentic AI cybersecurity direction.',
   },
   experience: {
     title: 'Experience | Renato Mignone',
     description:
-      'Security Researcher Intern at Huawei focusing on post-quantum cryptographic protocols, zero-knowledge proofs, and privacy-preserving technologies. IEEE-HKN Lifetime Member.',
+      'Security Research Engineer Intern at Huawei Research working on post-quantum policy-based anonymous tokens, privacy-preserving authorization, and IEEE-HKN technical leadership.',
     canonical: 'https://renatomignone.github.io/experience/',
     ogTitle: 'Experience | Renato Mignone',
     ogDescription:
-      'Security Researcher Intern at Huawei focusing on post-quantum cryptographic protocols, zero-knowledge proofs, and privacy-preserving technologies.',
+      'Security Research Engineer Intern at Huawei Research working on post-quantum policy-based anonymous tokens and privacy-preserving authorization.',
     ogUrl: 'https://renatomignone.github.io/experience/',
     twitterTitle: 'Experience | Renato Mignone',
     twitterDescription:
-      'Security Researcher Intern at Huawei focusing on post-quantum cryptographic protocols, zero-knowledge proofs, and privacy-preserving technologies.',
+      'Security Research Engineer Intern at Huawei Research working on post-quantum policy-based anonymous tokens and privacy-preserving authorization.',
   },
   projects: {
     title: 'Projects | Renato Mignone',
     description:
-      'Cybersecurity research projects spanning AI-driven threat detection, agentic AI challenge work, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
+      'Projects by Renato Mignone spanning AgentKit SEO, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
     canonical: 'https://renatomignone.github.io/projects/',
     ogTitle: 'Projects | Renato Mignone',
     ogDescription:
-      'Cybersecurity research projects spanning AI-driven threat detection, agentic AI challenge work, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
+      'Projects spanning AgentKit SEO, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
     ogUrl: 'https://renatomignone.github.io/projects/',
     twitterTitle: 'Projects | Renato Mignone',
     twitterDescription:
-      'Cybersecurity research projects spanning AI-driven threat detection, agentic AI challenge work, post-quantum cryptography, VPN implementations, QEMU board emulation, and full-stack secure web applications.',
+      'Projects spanning AgentKit SEO, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
   },
   education: {
     title: 'Education | Renato Mignone',
     description:
-      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30). BSc in Computer Engineering with thesis research on malware analysis and software supply chain security.',
+      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on malware analysis and software supply chain security.',
     canonical: 'https://renatomignone.github.io/education/',
     ogTitle: 'Education | Renato Mignone',
     ogDescription:
-      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30). BSc in Computer Engineering with thesis research on malware analysis and software supply chain security.',
+      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on software supply chain security.',
     ogUrl: 'https://renatomignone.github.io/education/',
     twitterTitle: 'Education | Renato Mignone',
     twitterDescription:
-      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30). BSc in Computer Engineering with thesis research on malware analysis and software supply chain security.',
+      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on software supply chain security.',
   },
   achievements: {
     title: 'Achievements | Renato Mignone',
     description:
-      'IEEE-HKN Lifetime Member, Reply AI Agents Challenge 2026, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
+      'AgentKit SEO open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
     canonical: 'https://renatomignone.github.io/achievements/',
     ogTitle: 'Achievements | Renato Mignone',
     ogDescription:
-      'IEEE-HKN Lifetime Member, Reply AI Agents Challenge 2026, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
+      'AgentKit SEO open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
     ogUrl: 'https://renatomignone.github.io/achievements/',
     twitterTitle: 'Achievements | Renato Mignone',
     twitterDescription:
-      'IEEE-HKN Lifetime Member, Reply AI Agents Challenge 2026, 1st Place IEEE-HKN International Hackathon 2025, and academic and technical achievements in cybersecurity and engineering.',
+      'AgentKit SEO open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
   },
   blog: {
     title: 'Blog | Renato Mignone',
@@ -234,9 +234,9 @@ function getPersonSchema() {
     name: profile.name,
     url: `${siteUrl}/`,
     image: profile.avatarUrl || `${siteUrl}/og-preview.png`,
-    jobTitle: 'Security Researcher',
+    jobTitle: 'Security Research Engineer',
     description:
-      'Security researcher focused on applied cryptography, post-quantum protocols, systems security, and AI-driven threat detection.',
+      'Security researcher with foundations in post-quantum privacy, privacy-preserving authorization, systems security, AI-driven threat detection, and agentic AI security direction.',
     affiliation: {
       '@type': 'Organization',
       name: 'Huawei',
