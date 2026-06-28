@@ -18,7 +18,7 @@ function ThumbnailBody({ item, index }) {
         alt={buildMediaAlt(item, index)}
         width={item.width || 116}
         height={item.height || 68}
-        className="h-full w-full object-cover"
+        className={`h-full w-full ${item.fit === 'contain' ? 'object-contain' : 'object-cover'}`}
         loading="lazy"
         decoding="async"
       />
@@ -75,7 +75,7 @@ export function LinkedMediaStrip({ items = [] }) {
     <div className="mt-3 flex flex-wrap gap-2">
       {items.map((item, index) => {
         const preview = (
-          <div className="h-[68px] w-[116px] overflow-hidden rounded-md border border-borderMain bg-bgElevated">
+          <div className={`h-[68px] w-[116px] overflow-hidden rounded-md border border-borderMain ${item.fit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated'}`}>
             <ThumbnailBody item={item} index={index} />
           </div>
         );

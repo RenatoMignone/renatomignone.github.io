@@ -191,6 +191,7 @@ export const projects = [
     homepage: 'https://agentkit-seo.github.io/',
     previewImage: agentKitPreview,
     previewImageAlt: 'AgentKit SEO multi-provider agent skill framework preview',
+    previewImageFit: 'contain',
   },
   {
     key: 'AI_Agent_Hackathon',

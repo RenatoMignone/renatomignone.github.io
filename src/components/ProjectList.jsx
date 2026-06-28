@@ -35,7 +35,7 @@ function ProjectPreviewImage({ project }) {
       alt={project.previewImageAlt || `${project.name} repository preview`}
       width={project.previewImageWidth || 1200}
       height={project.previewImageHeight || 630}
-      className="h-full w-full object-cover"
+      className={`h-full w-full ${project.previewImageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
@@ -48,7 +48,7 @@ function ProjectPreviewImage({ project }) {
   );
 
   const previewBox = (
-    <div className="h-[78px] w-[132px] overflow-hidden rounded-md border border-borderMain bg-bgElevated md:h-[86px] md:w-[148px]">
+    <div className={`h-[78px] w-[132px] overflow-hidden rounded-md border border-borderMain md:h-[86px] md:w-[148px] ${project.previewImageFit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated'}`}>
       {previewBody}
     </div>
   );

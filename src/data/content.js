@@ -441,6 +441,7 @@ const achievementEntries = [
         src: getImage('Achievements/agentkit-seo/preview.png'),
         alt: 'AgentKit SEO project preview',
         href: 'https://github.com/agentkit-seo/agentkit-seo',
+        fit: 'contain',
       },
     ],
     description:
