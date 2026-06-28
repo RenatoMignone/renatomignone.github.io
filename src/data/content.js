@@ -431,11 +431,15 @@ const achievementEntries = [
     type: 'open-source',
     link: 'https://agentkit-seo.github.io/',
     linkLabel: 'Open project',
-    logoFallback: 'AK',
+    logo: {
+      src: getImage('Achievements/agentkit-seo/logo.png'),
+      alt: 'AgentKit SEO logo',
+      href: 'https://agentkit-seo.github.io/',
+    },
     mediaLinks: [
       {
-        src: getImage('About/banner.webp'),
-        alt: 'AgentKit SEO open-source project context',
+        src: getImage('Achievements/agentkit-seo/preview.png'),
+        alt: 'AgentKit SEO project preview',
         href: 'https://github.com/agentkit-seo/agentkit-seo',
       },
     ],

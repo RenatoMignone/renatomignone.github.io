@@ -4,31 +4,31 @@
 
 @layer base {
   :root {
-    --bg-base: #f4f7fb;
-    --bg-surface: #ffffff;
-    --bg-elevated: #eef3ff;
-    --border-main: #d3dceb;
-    --border-subtle: #e7edf7;
-    --text-primary: #1b2b4b;
-    --text-secondary: #415477;
-    --text-tertiary: #6b7b99;
-    --accent: #1f6feb;
-    --accent-green: #1f9d62;
-    --accent-subtle: rgba(31, 111, 235, 0.10);
+    --bg-base: #f5f3ee;
+    --bg-surface: #fbfaf7;
+    --bg-elevated: #ebe8df;
+    --border-main: #d7d2c7;
+    --border-subtle: #e2ded5;
+    --text-primary: #172421;
+    --text-secondary: #53615d;
+    --text-tertiary: #78837f;
+    --accent: #087f6b;
+    --accent-green: #087f6b;
+    --accent-subtle: rgba(8, 127, 107, 0.10);
   }
 
   .dark {
-    --bg-base: #0d1117;
-    --bg-surface: #161b22;
-    --bg-elevated: #21262d;
-    --border-main: #30363d;
-    --border-subtle: #21262d;
-    --text-primary: #c9d1d9;
-    --text-secondary: #8b949e;
-    --text-tertiary: #6e7681;
-    --accent: #58a6ff;
-    --accent-green: #3fb950;
-    --accent-subtle: rgba(88, 166, 255, 0.10);
+    --bg-base: #101816;
+    --bg-surface: #15201d;
+    --bg-elevated: #202c28;
+    --border-main: #34413d;
+    --border-subtle: #27332f;
+    --text-primary: #edf2ef;
+    --text-secondary: #acb8b4;
+    --text-tertiary: #7f8e89;
+    --accent: #58c7ac;
+    --accent-green: #58c7ac;
+    --accent-subtle: rgba(88, 199, 172, 0.11);
   }
 
   html,
@@ -39,6 +39,8 @@
 
   body {
     @apply bg-bgBase text-textPrimary font-sans antialiased transition-colors duration-200;
+    background-image: radial-gradient(rgba(120,131,127,.12) .6px, transparent .6px);
+    background-size: 22px 22px;
   }
 
   /* Custom Scrollbar */
@@ -58,4 +60,26 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-textTertiary;
   }
+}
+
+@layer components {
+  .site-header { @apply flex h-20 items-center justify-between border-b border-borderSubtle; }
+  .icon-button { @apply grid h-9 w-9 place-items-center rounded-full text-textTertiary transition hover:bg-bgElevated hover:text-textPrimary; }
+  .header-social-button { @apply items-center gap-2 rounded-full border border-borderMain bg-bgSurface px-3 py-2 text-xs font-medium text-textSecondary transition hover:border-accent hover:text-textPrimary; }
+  .eyebrow { @apply font-mono text-[10px] uppercase tracking-[0.22em] text-accent; }
+  .section-space { @apply py-16 md:py-24; }
+  .section-title { @apply mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.035em] text-textPrimary md:text-4xl; }
+  .section-heading { @apply flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between; }
+  .hero-grid { @apply grid gap-12 lg:grid-cols-[1.45fr_0.55fr]; }
+  .primary-button { @apply inline-flex items-center gap-2 rounded-full bg-textPrimary px-5 py-3 text-sm font-medium text-bgBase transition hover:bg-accent hover:text-white; }
+  .secondary-button { @apply inline-flex items-center rounded-full border border-borderMain px-5 py-3 text-sm font-medium text-textPrimary transition hover:border-textPrimary; }
+  .social-button { @apply inline-flex items-center gap-2 rounded-full border border-borderMain bg-bgSurface px-4 py-3 text-sm font-medium text-textPrimary transition hover:border-accent hover:text-accent; }
+  .text-link { @apply inline-flex items-center gap-2 text-sm text-textSecondary transition hover:text-accent; }
+  .research-card { @apply flex min-h-40 flex-col justify-between rounded-xl border border-borderMain bg-bgSurface p-5; }
+  .research-card span { @apply font-mono text-[10px] text-accent; }
+  .research-card p { @apply text-base font-medium leading-6 text-textPrimary; }
+  .prose-intro { @apply space-y-5 text-base leading-8 text-textSecondary md:text-lg; }
+  .prose-intro strong { @apply font-semibold text-textPrimary; }
+  .project-fallback { @apply flex items-end bg-gradient-to-br from-accentSubtle via-bgElevated to-bgSurface p-5; }
+  .project-fallback span { @apply font-mono text-[10px] uppercase tracking-[0.18em] text-accent; }
 }

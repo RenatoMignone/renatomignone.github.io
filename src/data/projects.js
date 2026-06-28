@@ -174,6 +174,8 @@ function getGitHubPreviewImage(github) {
   return `https://opengraph.githubassets.com/1/${owner}/${repository}`;
 }
 
+import agentKitPreview from '../resources/images/Achievements/agentkit-seo/preview.png';
+
 export const projects = [
   {
     key: 'AgentKit_SEO',
@@ -187,6 +189,8 @@ export const projects = [
       'I worked on the **context-routing and export layer** for a portable agent-skill bundle used across Codex, Claude Code, Gemini CLI, Antigravity, and OpenCode. The project reached **1,200+ npm downloads in its first 30 days** and treats verified facts, constraints, and evidence labels as first-class agent inputs.',
     github: 'https://github.com/agentkit-seo/agentkit-seo',
     homepage: 'https://agentkit-seo.github.io/',
+    previewImage: agentKitPreview,
+    previewImageAlt: 'AgentKit SEO multi-provider agent skill framework preview',
   },
   {
     key: 'AI_Agent_Hackathon',

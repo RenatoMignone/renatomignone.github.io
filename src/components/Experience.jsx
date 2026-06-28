@@ -4,25 +4,29 @@ import { LinkedMediaStrip, LogoBadge } from './LinkedMedia';
 
 export default function Experience({ items }) {
   return (
-    <div className="space-y-6">
+    <div className="section-space">
       <section>
-        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Experience</h1>
+        <p className="eyebrow">Experience</p>
+        <h1 className="section-title">A timeline of research, engineering, and leadership.</h1>
 
-        <div className="mt-3 space-y-3">
-          {items.map((item) => (
+        <div className="mt-12">
+          {items.map((item, index) => (
             <article
               key={`${item.role}-${item.org}`}
-              className="rounded-lg border border-borderMain bg-bgSurface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm"
+              className="grid gap-6 border-t border-borderSubtle py-10 lg:grid-cols-[0.35fr_1fr]"
             >
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">0{index + 1} · {item.period}</p>
+                <p className="mt-2 text-sm text-textTertiary">{item.location}</p>
+              </div>
+              <div>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">
                   <LogoBadge logo={item.logo} fallbackLabel={item.logoFallback || 'Logo'} />
 
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-textPrimary">{item.role}</p>
-                    <p className="text-sm text-textSecondary">{item.org}</p>
-                    <p className="mt-1 font-mono text-xs text-textSecondary">{item.period}</p>
-                    <p className="mt-1 font-mono text-xs text-textSecondary">{item.location}</p>
+                    <h2 className="text-xl font-semibold tracking-tight text-textPrimary">{item.role}</h2>
+                    <p className="mt-1 text-sm text-textSecondary">{item.org}</p>
                   </div>
                 </div>
 
@@ -72,6 +76,7 @@ export default function Experience({ items }) {
               </ul>
 
               <LinkedMediaStrip items={item.mediaLinks} />
+              </div>
             </article>
           ))}
         </div>

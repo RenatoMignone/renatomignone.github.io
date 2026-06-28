@@ -87,12 +87,16 @@ export default function ProjectList({ projects, onSelect }) {
   }, [activeFilter, projects]);
 
   return (
-    <div className="space-y-6">
+    <div className="section-space">
       <section>
-        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Projects</h1>
+        <p className="eyebrow">Work archive</p>
+        <div className="mt-4 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <h1 className="section-title mt-0">Investigations, systems, and experiments.</h1>
+          <p className="max-w-md text-sm leading-6 text-textSecondary">Selected work across applied cryptography, system security, AI-assisted defense, and secure software engineering.</p>
+        </div>
 
-        <div className="mt-3 border-b border-borderSubtle">
-          <div className="flex min-w-max gap-4 overflow-x-auto">
+        <div className="mt-10 border-b border-borderSubtle">
+          <div className="flex min-w-max gap-6 overflow-x-auto">
             {filters.map((filter) => {
               const selected = filter.key === activeFilter;
 
@@ -101,7 +105,7 @@ export default function ProjectList({ projects, onSelect }) {
                   key={filter.key}
                   type="button"
                   onClick={() => setActiveFilter(filter.key)}
-                  className={`border-b pb-2 text-xs uppercase tracking-wider transition ${
+                  className={`border-b pb-3 font-mono text-[10px] uppercase tracking-[0.15em] transition ${
                     selected
                       ? 'border-accent text-textPrimary'
                       : 'border-transparent text-textSecondary hover:text-textPrimary'
@@ -115,7 +119,7 @@ export default function ProjectList({ projects, onSelect }) {
         </div>
       </section>
 
-      <section className="space-y-3">
+      <section className="mt-8 grid gap-4 md:grid-cols-2">
         {visibleProjects.map((project) => (
           <article
             key={project.key}
@@ -128,7 +132,7 @@ export default function ProjectList({ projects, onSelect }) {
                 onSelect(project);
               }
             }}
-            className="group cursor-pointer rounded-xl border border-borderMain bg-bgSurface p-4 transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-bgElevated md:p-5"
+            className="group flex cursor-pointer flex-col rounded-2xl border border-borderMain bg-bgSurface p-5 transition duration-200 hover:-translate-y-1 hover:border-accent md:min-h-[420px] md:p-7"
           >
             <div className="flex items-center justify-between gap-3">
               <span
@@ -154,7 +158,7 @@ export default function ProjectList({ projects, onSelect }) {
               )}
             </div>
 
-            <h3 className="mt-3 text-base font-semibold text-textPrimary">
+            <h3 className="mt-8 text-xl font-semibold tracking-tight text-textPrimary">
               <a
                 href={getProjectHref(project)}
                 onClick={(event) => {
@@ -183,7 +187,7 @@ export default function ProjectList({ projects, onSelect }) {
               </ReactMarkdown>
             </div>
 
-            <p className="mt-2 text-[11px] uppercase tracking-wider text-textTertiary">
+            <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.15em] text-textTertiary">
               <a
                 href={getProjectHref(project)}
                 onClick={(event) => {
@@ -208,8 +212,8 @@ export default function ProjectList({ projects, onSelect }) {
               ))}
             </div>
 
-            <div className="mt-3 border-t border-borderSubtle pt-3">
-              <p className="text-[10px] uppercase tracking-wider text-textTertiary">Repository preview</p>
+            <div className="mt-auto border-t border-borderSubtle pt-5">
+              <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-textTertiary">Repository preview</p>
               <div className="mt-2">
                 <ProjectPreviewImage project={project} />
               </div>

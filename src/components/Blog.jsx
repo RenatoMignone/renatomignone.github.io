@@ -1,13 +1,14 @@
 export default function Blog() {
   return (
-    <div className="space-y-6">
+    <div className="section-space">
       <section>
-        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Blog</h1>
+        <p className="eyebrow">Writing</p>
+        <h1 className="section-title">Notes from the workbench.</h1>
 
-        <article className="mt-3 rounded-lg border border-borderMain bg-bgSurface p-5 transition-all duration-200 hover:border-accent/40 hover:shadow-sm">
-          <p className="text-sm font-medium text-textPrimary">Coming soon.</p>
-          <p className="mt-2 text-sm leading-relaxed text-textSecondary">
-            I plan to write here about topics I spend the most time thinking about.
+        <article className="mt-12 grid gap-6 border-y border-borderSubtle py-10 md:grid-cols-[0.35fr_1fr]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Editorial queue</p>
+          <p className="max-w-xl text-xl leading-8 text-textSecondary">
+            Technical writing on post-quantum privacy, agentic system boundaries, and evidence-first security research is in progress.
           </p>
         </article>
       </section>

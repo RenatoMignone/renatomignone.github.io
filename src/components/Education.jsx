@@ -18,15 +18,16 @@ export default function Education({ items }) {
   }
 
   return (
-    <div className="space-y-6">
+    <div>
       <section>
-        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Education</h1>
+        <p className="eyebrow">Background</p>
+        <h1 className="section-title">Education shaped by hands-on inquiry.</h1>
 
-        <div className="mt-3 space-y-3">
+        <div className="mt-12 space-y-4">
           {items.map((item) => (
             <article
               key={`${item.degree}-${item.institution}`}
-              className="rounded-lg border border-borderMain bg-bgSurface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm"
+              className="rounded-2xl border border-borderMain bg-bgSurface p-5 md:p-7"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex min-w-0 items-start gap-3">

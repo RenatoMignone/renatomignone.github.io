@@ -25,15 +25,14 @@ import { projects } from './data/projects';
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
 
 const tabs = [
-  { key: 'about', label: 'About', href: '/' },
+  { key: 'about', label: 'Home', href: '/' },
   { key: 'experience', label: 'Experience', href: '/experience/' },
-  { key: 'projects', label: 'Projects', href: '/projects/' },
+  { key: 'projects', label: 'Work', href: '/projects/' },
   { key: 'education', label: 'Education', href: '/education/' },
-  { key: 'achievements', label: 'Achievements', href: '/achievements/' },
-  { key: 'blog', label: 'Blog', href: '/blog/' },
+  { key: 'achievements', label: 'Awards & Hackathons', href: '/achievements/' },
 ];
 
-const validTabKeys = new Set(tabs.map((tab) => tab.key));
+const validTabKeys = new Set([...tabs.map((tab) => tab.key), 'blog']);
 
 const tabPathByKey = {
   about: '/',
@@ -543,27 +542,21 @@ export default function App() {
         ))}
       </Helmet>
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-16 -top-20 h-72 w-72 rounded-full bg-accent opacity-20 blur-[100px] dark:opacity-10" />
-        <div className="absolute right-[-60px] top-[140px] h-80 w-80 rounded-full bg-accentGreen opacity-10 blur-[100px] dark:opacity-5" />
-        <div className="absolute bottom-[-80px] left-[20%] h-72 w-72 rounded-full bg-[#ffe2bf] opacity-30 blur-[100px] dark:bg-[#7e5c35] dark:opacity-10" />
-      </div>
-
-      <div className="relative mx-auto max-w-[1120px] px-4 py-4 md:px-6 md:py-6 lg:py-8">
-        <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
-          <Sidebar profile={profile} isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(prev => !prev)} />
-
-          <main className="min-w-0">
+      <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
+        <Sidebar profile={profile} isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(prev => !prev)} />
+        <main className="min-w-0">
             <Tabs tabs={tabs} activeTab={activeTab} onChange={handleTabChange} />
-
-            <section className="mt-6 max-w-[720px] animate-in fade-in duration-300">
+            <section className="animate-in fade-in duration-300">
               {activeTab === 'about' && (
                 <About
                   bio={bio}
                   aboutOverview={aboutOverview}
                   aboutBanner={aboutBanner}
                   skillGroups={skillGroups}
-                  links={profile.links}
+                  profile={profile}
+                  projects={projects}
+                  onNavigate={handleTabChange}
+                  onProjectSelect={handleProjectSelect}
                 />
               )}
               {activeTab === 'blog' && <Blog />}
@@ -580,17 +573,26 @@ export default function App() {
                   />
                 </Suspense>
               )}
-              {activeTab === 'education' && <Education items={education} />}
+              {activeTab === 'education' && (
+                <div className="section-space">
+                  <Education items={education} />
+                </div>
+              )}
               {activeTab === 'achievements' && (
-                <Achievements
-                  achievements={achievements}
-                  extracurriculars={extracurriculars}
-                />
+                <div className="section-space">
+                  <Achievements
+                    achievements={achievements}
+                    extracurriculars={extracurriculars}
+                  />
+                </div>
               )}
               {activeTab === 'notfound' && <NotFound />}
             </section>
-          </main>
-        </div>
+        </main>
+        <footer className="flex flex-col gap-3 border-t border-borderSubtle py-8 text-xs text-textTertiary sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Renato Mignone</p>
+          <p className="font-mono">Research · engineer · verify</p>
+        </footer>
       </div>
     </div>
   );

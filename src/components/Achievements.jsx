@@ -2,15 +2,16 @@ import { LinkedMediaStrip, LogoBadge } from './LinkedMedia';
 
 export default function Achievements({ achievements, extracurriculars }) {
   return (
-    <div className="space-y-6">
+    <div>
       <section>
-        <h1 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">Achievements</h1>
+        <p className="eyebrow">Recognition</p>
+        <h2 className="section-title">Milestones, awards, and credentials.</h2>
 
-        <div className="mt-3 space-y-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           {achievements.map((item) => (
             <article
               key={`${item.title}-${item.date}`}
-              className="rounded-lg border border-borderMain bg-bgSurface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm"
+              className="rounded-2xl border border-borderMain bg-bgSurface p-5 md:p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex min-w-0 items-start gap-3">
@@ -52,18 +53,17 @@ export default function Achievements({ achievements, extracurriculars }) {
         </div>
       </section>
 
-      <div className="border-t border-borderSubtle" />
+      <div className="my-16 border-t border-borderSubtle" />
 
       <section>
-        <h2 className="border-l-2 border-accent pl-2.5 text-sm font-semibold uppercase tracking-widest text-textSecondary">
-          Leadership & Extracurriculars
-        </h2>
+        <p className="eyebrow">Beyond the lab</p>
+        <h2 className="section-title">Leadership & extracurriculars.</h2>
 
         <div className="mt-3 space-y-3">
           {extracurriculars.map((item) => (
             <article
               key={`${item.title}-${item.period}`}
-              className="rounded-lg border border-borderMain bg-bgSurface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm"
+              className="rounded-2xl border border-borderMain bg-bgSurface p-5 md:p-6"
             >
               <p className="text-sm font-medium text-textPrimary">{item.title}</p>
               <p className="mt-1 font-mono text-xs text-textSecondary">{item.period}</p>
