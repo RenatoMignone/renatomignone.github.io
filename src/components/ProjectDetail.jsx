@@ -103,17 +103,30 @@ export default function ProjectDetail({ project, onBack, onReady }) {
             </div>
           </div>
 
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded border border-borderMain px-2.5 py-1.5 text-xs text-textSecondary transition hover:border-accent hover:text-textPrimary"
-            >
-              <GitHubIcon />
-              Repository
-            </a>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {project.homepage && (
+              <a
+                href={project.homepage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded border border-borderMain bg-bgElevated px-2.5 py-1.5 text-xs font-medium text-textPrimary transition hover:border-accent hover:text-accent"
+              >
+                <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm-6.3 7h12.6M10 3c2 2 3 4.5 3 7s-1 5-3 7c-2-2-3-4.5-3-7s1-5 3-7Z" /></svg>
+                Live site
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded border border-borderMain px-2.5 py-1.5 text-xs text-textSecondary transition hover:border-accent hover:text-textPrimary"
+              >
+                <GitHubIcon />
+                Repository
+              </a>
+            )}
+          </div>
         </div>
 
         <div className="mt-3 flex flex-wrap gap-1.5">

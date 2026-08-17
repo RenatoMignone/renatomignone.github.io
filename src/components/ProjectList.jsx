@@ -48,18 +48,20 @@ function ProjectPreviewImage({ project }) {
   );
 
   const previewBox = (
-    <div className={`h-[78px] w-[132px] overflow-hidden rounded-md border border-borderMain md:h-[86px] md:w-[148px] ${project.previewImageFit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated'}`}>
+    <div className={`h-[78px] w-[132px] overflow-hidden rounded-md border border-borderMain md:h-[86px] md:w-[148px] ${project.previewBg || (project.previewImageFit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated')}`}>
       {previewBody}
     </div>
   );
 
-  if (project.github) {
+  const previewTarget = project.previewHref || project.homepage || project.github;
+
+  if (previewTarget) {
     return (
       <a
-        href={project.github}
+        href={previewTarget}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Open ${project.name} repository preview`}
+        aria-label={`Open ${project.name} preview link`}
         onClick={(event) => event.stopPropagation()}
         className="inline-block transition hover:opacity-90"
       >

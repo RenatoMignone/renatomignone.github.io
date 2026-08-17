@@ -15,7 +15,8 @@ It is not a replacement for standard search indexing signals.
 - https://renatomignone.github.io/achievements/ (Achievements hub)
 
 ## Featured project pages
-- https://renatomignone.github.io/projects/AgentKit_SEO/
+- https://renatomignone.github.io/projects/From-LLMs-to-Secure-Agents/
+- https://renatomignone.github.io/projects/VitaeContext/
 - https://renatomignone.github.io/projects/AI_Agent_Hackathon/
 - https://renatomignone.github.io/projects/AI-Driven-Threat-Detection-Research/
 - https://renatomignone.github.io/projects/Linux-eBPF-Verifier-Bypass-Research/

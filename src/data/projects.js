@@ -174,23 +174,41 @@ function getGitHubPreviewImage(github) {
   return `https://opengraph.githubassets.com/1/${owner}/${repository}`;
 }
 
-import agentKitPreview from '../resources/images/Achievements/agentkit-seo/preview.png';
+import vitaeContextPreview from '../resources/images/Achievements/vitaecontext/preview.png';
+import secureAgentsPreview from '../resources/images/Achievements/from-llms-to-secure-agents/preview.png';
 
 export const projects = [
   {
-    key: 'AgentKit_SEO',
-    routePath: '/projects/AgentKit_SEO/',
-    name: 'AgentKit SEO',
-    category: 'open-source',
-    tags: ['agent skills', 'context engineering', 'Codex', 'Claude Code', 'Gemini CLI', 'OpenCode', 'Astro', 'npm'],
+    key: 'From-LLMs-to-Secure-Agents',
+    routePath: '/projects/From-LLMs-to-Secure-Agents/',
+    name: 'From LLMs to Secure Agents',
+    category: 'research',
+    tags: ['agentic AI', 'AI security', 'threat model', 'MCP security', 'reference architecture', 'Astro', 'Python CLI'],
     summary:
-      'I co-created **AgentKit SEO**, an MIT-licensed agent-skill framework that turns verified career context into scoped instructions for portfolio, GitHub, LinkedIn, CV/ATS, and X optimization.',
+      'I am building **From LLMs to Secure Agents**, a deep, visual, source-grounded guide to understanding complete agentic AI systems and learning how to secure them across 209 ordered units and two learning passes.',
     preview:
-      'I worked on the **context-routing and export layer** for a portable agent-skill bundle used across Codex, Claude Code, Gemini CLI, Antigravity, and OpenCode. The project reached **1,200+ npm downloads in its first 30 days** and treats verified facts, constraints, and evidence labels as first-class agent inputs.',
-    github: 'https://github.com/agentkit-seo/agentkit-seo',
-    homepage: 'https://agentkit-seo.github.io/',
-    previewImage: agentKitPreview,
-    previewImageAlt: 'AgentKit SEO multi-provider agent skill framework preview',
+      'I designed the **two-pass architecture (Understand first, Secure second)**, modular Python CLI toolkit for token-optimized autonomous agent authoring, deterministic web ingestion, and static documentation site deployed with Astro and Starlight. Covers trust boundaries, tool authorization, prompt injection, and secure reference architectures.',
+    github: 'https://github.com/RenatoMignone/From-LLMs-to-Secure-Agents',
+    homepage: 'https://renatomignone.github.io/From-LLMs-to-Secure-Agents/',
+    previewImage: secureAgentsPreview,
+    previewImageAlt: 'From LLMs to Secure Agents: Core Purpose and Mental Model',
+    previewImageFit: 'contain',
+    previewBg: 'bg-[#fcf7e9] dark:bg-[#1a1713]',
+  },
+  {
+    key: 'VitaeContext',
+    routePath: '/projects/VitaeContext/',
+    name: 'VitaeContext',
+    category: 'open-source',
+    tags: ['agent skills', 'context engineering', 'MCP server', 'VitaeGraph', 'Claude Code', 'Codex', 'Gemini CLI', 'OpenCode', 'npm'],
+    summary:
+      'I co-created **VitaeContext** (formerly AgentKit SEO), an MIT-licensed open-source framework and MCP server that turns verified career context into scoped instructions for AI agents.',
+    preview:
+      'I worked on the **context-routing, VitaeGraph structured memory, and native MCP server integration** for a portable agent-skill framework across Claude Code, Codex, Gemini CLI, Antigravity, and OpenCode. The project reached **1,200+ npm downloads in its first 30 days** and enforces strict evidence boundaries and deterministic context retrieval.',
+    github: 'https://github.com/vitaecontext/vitaecontext',
+    homepage: 'https://vitaecontext.github.io/',
+    previewImage: vitaeContextPreview,
+    previewImageAlt: 'VitaeContext multi-provider agent skill framework and MCP server preview',
     previewImageFit: 'contain',
   },
   {

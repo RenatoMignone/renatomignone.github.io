@@ -51,12 +51,15 @@ const projectByKey = Object.fromEntries(projects.map((project) => [project.key, 
 const projectPathByKey = Object.fromEntries(
   projects.map((project) => [project.key, project.routePath || `/projects/${encodeURIComponent(project.key)}/`])
 );
-const projectKeyByPath = Object.fromEntries(
-  projects.flatMap((project) => [
-    [normalizePathname(project.routePath || `/projects/${encodeURIComponent(project.key)}/`), project.key],
-    [normalizePathname(`/projects/${encodeURIComponent(project.key)}/`), project.key],
-  ])
-);
+const projectKeyByPath = {
+  ...Object.fromEntries(
+    projects.flatMap((project) => [
+      [normalizePathname(project.routePath || `/projects/${encodeURIComponent(project.key)}/`), project.key],
+      [normalizePathname(`/projects/${encodeURIComponent(project.key)}/`), project.key],
+    ])
+  ),
+  '/projects/AgentKit_SEO/': 'VitaeContext',
+};
 
 const siteUrl = 'https://renatomignone.github.io';
 const defaultRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -93,15 +96,15 @@ const headByTab = {
   projects: {
     title: 'Projects | Renato Mignone',
     description:
-      'Projects by Renato Mignone spanning AgentKit SEO, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
+      'Projects by Renato Mignone spanning From LLMs to Secure Agents, VitaeContext, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
     canonical: 'https://renatomignone.github.io/projects/',
     ogTitle: 'Projects | Renato Mignone',
     ogDescription:
-      'Projects spanning AgentKit SEO, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
+      'Projects spanning From LLMs to Secure Agents, VitaeContext, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
     ogUrl: 'https://renatomignone.github.io/projects/',
     twitterTitle: 'Projects | Renato Mignone',
     twitterDescription:
-      'Projects spanning AgentKit SEO, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
+      'Projects spanning From LLMs to Secure Agents, VitaeContext, AI agents, AI-driven threat detection, Linux eBPF verifier research, BSc malware-analysis thesis work, VPN labs, QEMU emulation, and secure web apps.',
   },
   education: {
     title: 'Education | Renato Mignone',
@@ -119,15 +122,15 @@ const headByTab = {
   achievements: {
     title: 'Achievements | Renato Mignone',
     description:
-      'AgentKit SEO open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
+      'VitaeContext open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
     canonical: 'https://renatomignone.github.io/achievements/',
     ogTitle: 'Achievements | Renato Mignone',
     ogDescription:
-      'AgentKit SEO open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
+      'VitaeContext open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
     ogUrl: 'https://renatomignone.github.io/achievements/',
     twitterTitle: 'Achievements | Renato Mignone',
     twitterDescription:
-      'AgentKit SEO open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
+      'VitaeContext open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
   },
   blog: {
     title: 'Blog | Renato Mignone',

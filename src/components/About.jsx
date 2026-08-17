@@ -74,7 +74,7 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
           {featured.map((project) => (
             <article key={project.key} className="group overflow-hidden rounded-2xl border border-borderMain bg-bgSurface transition hover:-translate-y-1 hover:border-accent">
               <button onClick={() => onProjectSelect(project)} className="w-full text-left">
-                <div className={`aspect-[2/1] overflow-hidden border-b border-borderSubtle ${project.previewImageFit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated'}`}>
+                <div className={`aspect-[2/1] overflow-hidden border-b border-borderSubtle ${project.previewBg || (project.previewImageFit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated')}`}>
                   {project.previewImage ? <img src={project.previewImage} alt={project.previewImageAlt} className={`h-full w-full ${project.previewImageFit === 'contain' ? 'object-contain' : 'object-cover'}`} /> : <div className="project-fallback h-full"><span>{project.category}</span></div>}
                 </div>
                 <div className="p-5">

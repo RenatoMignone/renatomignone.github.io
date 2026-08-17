@@ -61,7 +61,7 @@ My path started at **Universita degli Studi del Sannio**, where my BSc thesis in
 
 At **Huawei Research in Dusseldorf**, I research **post-quantum policy-based anonymous tokens** for privacy-preserving authorization. My thesis work extends anonymous-token ideas toward policy, quota, endpoint, and tool-call checks where a verifier can confirm a scoped authorization fact without learning a stable user identity or issuance history.
 
-Alongside that work, I have built projects in **Linux eBPF verifier analysis**, **AI-driven threat detection**, **SSH honeypot tactic classification**, **secure web applications**, **digital forensics training**, and **agent-context tooling**. I co-created **AgentKit SEO**, an open-source agent-skill framework that reached 1,200+ npm downloads in its first 30 days.
+Alongside that work, I have built projects in **Linux eBPF verifier analysis**, **AI-driven threat detection**, **SSH honeypot tactic classification**, **secure web applications**, **digital forensics training**, and **agentic AI security architecture** (including the **From LLMs to Secure Agents** guide and **VitaeContext**). I co-created **VitaeContext** (formerly AgentKit SEO), an open-source agent-skill framework and MCP server that reached 1,200+ npm downloads in its first 30 days.
 
 The connecting thread is security research that stays practical: evidence-first analysis, reproducible tooling, measured tradeoffs, and careful boundaries between what is verified today and what I am building toward next.
 
@@ -425,27 +425,27 @@ export const education = withCardImageMeta(educationEntries);
 
 const achievementEntries = [
   {
-    title: 'AgentKit SEO Open-Source Release',
-    subtitle: 'co-created agent-skill toolkit - 1,200+ npm downloads in 30 days',
+    title: 'VitaeContext Open-Source Release',
+    subtitle: 'co-created agent-skill framework & MCP server - 1,200+ npm downloads in 30 days',
     date: 'April 2026',
     type: 'open-source',
-    link: 'https://agentkit-seo.github.io/',
+    link: 'https://vitaecontext.github.io/',
     linkLabel: 'Open project',
     logo: {
-      src: getImage('Achievements/agentkit-seo/logo.png'),
-      alt: 'AgentKit SEO logo',
-      href: 'https://agentkit-seo.github.io/',
+      src: getImage('Achievements/vitaecontext/logo.png'),
+      alt: 'VitaeContext logo',
+      href: 'https://vitaecontext.github.io/',
     },
     mediaLinks: [
       {
-        src: getImage('Achievements/agentkit-seo/preview.png'),
-        alt: 'AgentKit SEO project preview',
-        href: 'https://github.com/agentkit-seo/agentkit-seo',
+        src: getImage('Achievements/vitaecontext/preview.png'),
+        alt: 'VitaeContext project preview',
+        href: 'https://github.com/vitaecontext/vitaecontext',
         fit: 'contain',
       },
     ],
     description:
-      'Co-created an MIT-licensed agent-context-engineering framework that exports provider-scoped skills for Codex, Claude Code, Gemini CLI, Antigravity, and OpenCode from one verified source of professional truth.',
+      'Co-created an MIT-licensed agent-context-engineering framework and Model Context Protocol (MCP) server that exports provider-scoped skills for Claude Code, Codex, Gemini CLI, Antigravity, and OpenCode from one verified source of professional truth.',
   },
   {
     title: 'Top 60 (57th/2000 teams) AI Agents Challenge',
