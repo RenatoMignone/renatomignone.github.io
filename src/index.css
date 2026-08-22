@@ -105,12 +105,9 @@
   .prose-intro strong { @apply font-semibold text-textPrimary; }
   .project-fallback { @apply flex items-end bg-gradient-to-br from-accentSubtle via-bgElevated to-bgSurface p-5; }
   .project-fallback span { @apply font-mono text-[10px] uppercase tracking-[0.18em] text-accent; }
-  .experience-card { @apply rounded-2xl border border-borderMain p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-md md:p-7; background: linear-gradient(145deg, var(--bg-surface), var(--card-gradient-end)); }
-  .experience-date { @apply inline-flex rounded-full px-3 py-1.5 text-xs font-semibold text-white shadow-sm; background: linear-gradient(115deg, var(--gradient-button-start), var(--gradient-button-end)); }
-  .experience-duration { @apply inline-flex rounded-full border border-borderMain bg-bgElevated px-3 py-1.5 text-xs font-medium text-textSecondary; }
-  .experience-list { @apply mt-6 list-disc space-y-3 pl-5 text-[15px] leading-7 text-textSecondary; }
-  .experience-list li { @apply pl-1; }
-  .experience-list li::marker { color: var(--accent); }
+  .timeline-list { @apply mt-4 list-disc space-y-2 pl-4 text-sm leading-6 text-textSecondary; }
+  .timeline-list li { @apply pl-0.5; }
+  .timeline-list li::marker { color: var(--accent); }
   .hero-portrait { background: linear-gradient(145deg, var(--bg-elevated), var(--accent-subtle)); box-shadow: 0 24px 70px rgba(48, 82, 158, 0.18); }
   .project-card { background: linear-gradient(145deg, var(--bg-surface), var(--card-gradient-end)); }
   .contact-panel { background: linear-gradient(135deg, #102544 0%, #244e92 60%, #4d6bfe 125%); }
