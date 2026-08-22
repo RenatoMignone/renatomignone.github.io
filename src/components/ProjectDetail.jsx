@@ -160,9 +160,28 @@ export default function ProjectDetail({ project, onBack, onReady }) {
                   {children}
                 </h4>
               ),
-              p: ({ children }) => (
-                <p className="mt-3 text-sm leading-relaxed text-textSecondary">{children}</p>
-              ),
+              div: ({ node, children, className, align, ...props }) => {
+                const isCentered = align === 'center' || node?.properties?.align === 'center' || className?.includes('text-center');
+                return (
+                  <div
+                    className={`${isCentered ? 'text-center' : ''} ${className || ''}`}
+                    {...props}
+                  >
+                    {children}
+                  </div>
+                );
+              },
+              p: ({ node, children, className, align, ...props }) => {
+                const isCentered = align === 'center' || node?.properties?.align === 'center' || className?.includes('text-center');
+                return (
+                  <p
+                    className={`mt-3 text-sm leading-relaxed text-textSecondary ${isCentered ? 'text-center' : ''} ${className || ''}`}
+                    {...props}
+                  >
+                    {children}
+                  </p>
+                );
+              },
               a: ({ href, children }) => (
                 <a
                   href={href}
@@ -174,6 +193,23 @@ export default function ProjectDetail({ project, onBack, onReady }) {
                 </a>
               ),
               img: ({ src, alt, width, height }) => {
+                const isBadge =
+                  src?.includes('shields.io') ||
+                  src?.includes('badge') ||
+                  (Number(height) > 0 && Number(height) <= 32);
+
+                if (isBadge) {
+                  return (
+                    <img
+                      src={src}
+                      alt={alt || ''}
+                      className="inline-block align-middle my-0.5 mx-0.5 max-h-5 w-auto"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  );
+                }
+
                 const numericWidth = Number(width);
                 const numericHeight = Number(height);
 
@@ -183,7 +219,7 @@ export default function ProjectDetail({ project, onBack, onReady }) {
                     alt={alt || inferImageAlt(src, project.name)}
                     width={Number.isFinite(numericWidth) && numericWidth > 0 ? numericWidth : 1200}
                     height={Number.isFinite(numericHeight) && numericHeight > 0 ? numericHeight : 675}
-                    className="mx-auto mt-3 max-h-[280px] w-auto max-w-full rounded-md border border-borderMain bg-bgElevated object-contain"
+                    className="mx-auto mt-3 max-h-[360px] w-auto max-w-full rounded-md border border-borderMain bg-bgElevated object-contain"
                     loading="lazy"
                     decoding="async"
                   />

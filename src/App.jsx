@@ -27,7 +27,7 @@ const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
 const tabs = [
   { key: 'about', label: 'Home', href: '/' },
   { key: 'experience', label: 'Experience', href: '/experience/' },
-  { key: 'projects', label: 'Work', href: '/projects/' },
+  { key: 'projects', label: 'Projects', href: '/projects/' },
   { key: 'education', label: 'Education', href: '/education/' },
   { key: 'achievements', label: 'Awards & Hackathons', href: '/achievements/' },
 ];

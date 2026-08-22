@@ -4,7 +4,10 @@ const markdownModules = import.meta.glob('../resources/Projects/*/README.md', {
 });
 
 const projectImageModules = import.meta.glob(
-  '../resources/Projects/**/*.{png,jpg,jpeg,gif,webp,avif,svg,PNG,JPG,JPEG,GIF,WEBP,AVIF,SVG}',
+  [
+    '../resources/Projects/**/*.{png,jpg,jpeg,gif,webp,avif,svg,PNG,JPG,JPEG,GIF,WEBP,AVIF,SVG}',
+    '../resources/Projects/**/.*/**/*.{png,jpg,jpeg,gif,webp,avif,svg,PNG,JPG,JPEG,GIF,WEBP,AVIF,SVG}',
+  ],
   {
     eager: true,
     import: 'default',
@@ -53,7 +56,27 @@ function normalizeProjectPath(pathname) {
   return normalized;
 }
 
-function resolveProjectImageReference(folderName, reference) {
+function toGitHubRawReference(reference, github) {
+  const { pathname, search, hash } = splitReference(reference);
+  const normalizedPath = normalizeProjectPath(pathname);
+
+  if (!normalizedPath || !github) {
+    return reference;
+  }
+
+  const match = github.match(/^https?:\/\/github\.com\/([^/]+)\/([^/?#]+)/i);
+  if (!match) {
+    return reference;
+  }
+
+  const owner = match[1];
+  const repository = match[2].replace(/\.git$/i, '');
+  const encodedPath = encodeURI(normalizedPath);
+
+  return `https://raw.githubusercontent.com/${owner}/${repository}/main/${encodedPath}${search}${hash}`;
+}
+
+function resolveProjectImageReference(folderName, reference, github) {
   if (!isRelativeReference(reference)) {
     return reference;
   }
@@ -64,6 +87,9 @@ function resolveProjectImageReference(folderName, reference) {
   const resolved = projectImageModules[key];
 
   if (!resolved) {
+    if (github) {
+      return toGitHubRawReference(reference, github);
+    }
     return null;
   }
 
@@ -91,8 +117,8 @@ function toGitHubReference(reference, github) {
 }
 
 function resolveLinkReference(folderName, reference, github) {
-  const projectImageReference = resolveProjectImageReference(folderName, reference);
-  if (projectImageReference) {
+  const projectImageReference = resolveProjectImageReference(folderName, reference, github);
+  if (projectImageReference && projectImageReference !== reference) {
     return projectImageReference;
   }
 
@@ -108,7 +134,7 @@ function rewriteMarkdownReferences(folderName, markdown, github) {
 
   // Markdown image syntax: ![alt](path)
   rewritten = rewritten.replace(/!\[([^\]]*)\]\(([^)\s]+)([^)]*)\)/g, (full, alt, src, trailing) => {
-    const resolved = resolveProjectImageReference(folderName, src);
+    const resolved = resolveProjectImageReference(folderName, src, github);
     if (!resolved || resolved === src) {
       return full;
     }
@@ -132,7 +158,7 @@ function rewriteMarkdownReferences(folderName, markdown, github) {
 
   // Inline HTML image tags: <img src="path" ...>
   rewritten = rewritten.replace(/<img([^>]*?)src=(['"])(.*?)\2([^>]*)>/gi, (full, before, quote, src, after) => {
-    const resolved = resolveProjectImageReference(folderName, src);
+    const resolved = resolveProjectImageReference(folderName, src, github);
     if (!resolved || resolved === src) {
       return full;
     }
@@ -182,7 +208,7 @@ export const projects = [
     key: 'From-LLMs-to-Secure-Agents',
     routePath: '/projects/From-LLMs-to-Secure-Agents/',
     name: 'From LLMs to Secure Agents',
-    category: 'research',
+    category: 'open-source',
     tags: ['agentic AI', 'AI security', 'threat model', 'MCP security', 'reference architecture', 'Astro', 'Python CLI'],
     summary:
       'I am building **From LLMs to Secure Agents**, a deep, visual, source-grounded guide to understanding complete agentic AI systems and learning how to secure them across 209 ordered units and two learning passes.',

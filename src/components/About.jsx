@@ -67,8 +67,8 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
 
       <section className="section-space border-t border-borderSubtle">
         <div className="section-heading">
-          <div><p className="eyebrow">Selected work</p><h2 className="section-title">Selected work across agent systems and security research.</h2></div>
-          <button onClick={() => onNavigate('projects')} className="text-link">See all work <Arrow /></button>
+          <div><p className="eyebrow">Selected projects</p><h2 className="section-title">Selected projects across agent systems and security research.</h2></div>
+          <button onClick={() => onNavigate('projects')} className="text-link">See all projects <Arrow /></button>
         </div>
         <div className="mt-9 grid gap-4 lg:grid-cols-3">
           {featured.map((project) => (

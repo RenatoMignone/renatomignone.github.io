@@ -1,14 +1,12 @@
-<p align="center">
-  <img src=".assets/image/banners/vitaecontext/vitaecontext-light.png" alt="VitaeContext - Keep your career context. Reuse it across AI." width="90%" />
-</p>
+<div align="center">
 
-<p align="center">
-  <strong>Keep your career context. Reuse it across AI.</strong>
-</p>
+<img src=".assets/image/banners/vitaecontext/vitaecontext-light.png" alt="VitaeContext - Keep your career context. Reuse it across AI." width="90%" />
 
-<p align="center">VitaeContext gives AI agents a private, reusable source of truth about a person's career, then provides focused skills and a Model Context Protocol (MCP) server for turning that context into grounded professional work.</p>
+<p><strong>Keep your career context. Reuse it across AI.</strong></p>
 
-<p align="center">
+<p>VitaeContext gives AI agents a private, reusable source of truth about a person's career, then provides focused skills and a Model Context Protocol (MCP) server for turning that context into grounded professional work.</p>
+
+<p>
   <a href="https://www.npmjs.com/package/vitaecontext"><img src="https://img.shields.io/npm/v/vitaecontext?style=flat-square&logo=npm&color=CB3837" alt="npm version" /></a>
   <a href="#modules"><img src="https://img.shields.io/badge/agent_skills-8-2563EB?style=flat-square" alt="8 agent skills" /></a>
   <a href="#mcp-server"><img src="https://img.shields.io/badge/mcp_server-2024--11--05-0EA5E9?style=flat-square" alt="MCP Server" /></a>
@@ -18,7 +16,7 @@
   <img src="https://img.shields.io/badge/formerly-AgentKit_SEO-1F684B?style=flat-square&labelColor=123C2D" alt="formerly AgentKit SEO" />
 </p>
 
-<p align="center">
+<p>
   <a href="https://vitaecontext.github.io/">Website</a> •
   <a href="https://github.com/vitaecontext/vitaecontext">Repository</a> •
   <a href="https://www.npmjs.com/package/vitaecontext">npm Package</a> •
@@ -27,6 +25,8 @@
   <a href="#mcp-server">MCP Server</a> •
   <a href="#vitaegraph">VitaeGraph</a>
 </p>
+
+</div>
 
 ---
 

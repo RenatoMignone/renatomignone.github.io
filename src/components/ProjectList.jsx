@@ -91,7 +91,7 @@ export default function ProjectList({ projects, onSelect }) {
   return (
     <div className="section-space">
       <section>
-        <p className="eyebrow">Work archive</p>
+        <p className="eyebrow">Projects archive</p>
         <h1 className="section-title">Open Source, projects, and experiments.</h1>
 
         <div className="mt-10 border-b border-borderSubtle">
