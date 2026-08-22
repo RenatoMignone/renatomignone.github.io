@@ -92,7 +92,7 @@ export default function ProjectList({ projects, onSelect }) {
     <div className="section-space">
       <section>
         <p className="eyebrow">Work archive</p>
-        <h1 className="section-title">Investigations, systems, and experiments.</h1>
+        <h1 className="section-title">Open Source, projects, and experiments.</h1>
 
         <div className="mt-10 border-b border-borderSubtle">
           <div className="flex min-w-max gap-6 overflow-x-auto">
