@@ -10,8 +10,8 @@
     /* Wrapper to center the preview in your browser */
     body {
       margin: 0;
-      padding: 40px;
-      background-color: #1a1a1a;
+      padding: 0;
+      background-color: #f4f8ff;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -22,19 +22,17 @@
     .og-container {
       width: 1200px;
       height: 630px;
-      background-color: #0f0f0f; /* Dark base background */
+      background: linear-gradient(145deg, #f4f8ff 0%, #ffffff 70%, #e8f0ff 100%);
       position: relative;
       overflow: hidden;
       font-family: 'Manrope', sans-serif;
-      color: #e5e7eb;
+      color: #102544;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 100px;
       box-sizing: border-box;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-      border: 1px solid rgba(255,255,255,0.08); /* Subtle border for dark mode */
-      border-radius: 12px;
+      box-shadow: inset 0 0 0 1px #c8d7f0;
     }
 
     /* Ambient glowing gradients mirroring App.jsx */
@@ -44,7 +42,7 @@
       left: -200px;
       width: 700px;
       height: 700px;
-      background: radial-gradient(circle, rgba(126, 224, 194, 0.15) 0%, rgba(15, 15, 15, 0) 70%);
+      background: radial-gradient(circle, rgba(77, 107, 254, 0.24) 0%, rgba(77, 107, 254, 0) 70%);
       border-radius: 50%;
       z-index: 1;
     }
@@ -54,7 +52,7 @@
       right: -100px;
       width: 900px;
       height: 900px;
-      background: radial-gradient(circle, rgba(158, 197, 255, 0.12) 0%, rgba(15, 15, 15, 0) 70%);
+      background: radial-gradient(circle, rgba(36, 78, 146, 0.16) 0%, rgba(36, 78, 146, 0) 70%);
       border-radius: 50%;
       z-index: 1;
     }
@@ -68,10 +66,10 @@
     .avatar {
       width: 110px;
       height: 110px;
-      background: linear-gradient(135deg, #9ec5ff, #7ee0c2, #ffd58f);
+      background: linear-gradient(135deg, #b9ccff, #4d6bfe, #244e92);
       border-radius: 50%;
       margin-bottom: 45px;
-      box-shadow: 0 0 0 6px rgba(255,255,255,0.05);
+      box-shadow: 0 0 0 6px rgba(77, 107, 254, 0.10);
       padding: 4px;
       box-sizing: border-box;
     }
@@ -88,7 +86,7 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       margin: 0 0 20px 0;
-      background: linear-gradient(180deg, #ffffff 0%, #d1d5db 100%);
+      background: linear-gradient(135deg, #102544 0%, #244e92 70%, #4d6bfe 115%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -96,7 +94,7 @@
     .subtitle {
       font-size: 34px;
       font-weight: 500;
-      color: #a1a5b0;
+      color: #49627f;
       margin: 0;
       letter-spacing: -0.01em;
     }
@@ -110,11 +108,11 @@
 
     .tag {
       padding: 10px 20px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(77, 107, 254, 0.08);
+      border: 1px solid rgba(77, 107, 254, 0.20);
       border-radius: 8px;
       font-size: 18px;
-      color: #d1d5db;
+      color: #244e92;
     }
 
     /* Display domain and Github logo at the bottom */
@@ -124,7 +122,7 @@
       left: 100px;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 24px;
-      color: #9ca3af;
+      color: #49627f;
       z-index: 2;
       display: flex;
       align-items: center;
@@ -150,11 +148,11 @@
         <img src="https://avatars.githubusercontent.com/u/126204555?v=4" alt="Renato Mignone">
       </div>
       <h1 class="title">Renato Mignone</h1>
-      <h2 class="subtitle">Cybersecurity Researcher & Engineer</h2>
+      <h2 class="subtitle">Security Engineer</h2>
       
       <div class="tags">
-        <div class="tag">Post-Quantum Cryptography</div>
         <div class="tag">Agentic AI Security</div>
+        <div class="tag">Privacy-Preserving Authorization</div>
       </div>
     </div>
 

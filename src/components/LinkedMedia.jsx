@@ -34,15 +34,28 @@ function ThumbnailBody({ item, index }) {
 
 export function LogoBadge({ logo, fallbackLabel = 'Logo' }) {
   const content = logo?.src ? (
-    <img
-      src={logo.src}
-      alt={logo.alt || fallbackLabel}
-      width={logo.width || 46}
-      height={logo.height || 46}
-      className="h-full w-full object-contain p-1"
-      loading="lazy"
-      decoding="async"
-    />
+    <>
+      <img
+        src={logo.src}
+        alt={logo.alt || fallbackLabel}
+        width={logo.width || 46}
+        height={logo.height || 46}
+        className={`h-full w-full object-contain p-1 ${logo.darkSrc ? 'dark:hidden' : ''}`}
+        loading="lazy"
+        decoding="async"
+      />
+      {logo.darkSrc && (
+        <img
+          src={logo.darkSrc}
+          alt={logo.alt || fallbackLabel}
+          width={logo.width || 46}
+          height={logo.height || 46}
+          className="hidden h-full w-full object-contain p-1 dark:block"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </>
   ) : (
     <div className="flex h-full w-full items-center justify-center px-1 text-center font-mono text-[10px] text-textTertiary">
       {fallbackLabel}
@@ -75,7 +88,15 @@ export function LinkedMediaStrip({ items = [] }) {
     <div className="mt-3 flex flex-wrap gap-2">
       {items.map((item, index) => {
         const preview = (
-          <div className={`h-[68px] w-[116px] overflow-hidden rounded-md border border-borderMain ${item.fit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated'}`}>
+          <div
+            className={`h-[68px] w-[116px] overflow-hidden rounded-md border border-borderMain ${
+              item.surface === 'light'
+                ? 'bg-white'
+                : item.fit === 'contain'
+                  ? 'bg-[#00152b]'
+                  : 'bg-bgElevated'
+            }`}
+          >
             <ThumbnailBody item={item} index={index} />
           </div>
         );

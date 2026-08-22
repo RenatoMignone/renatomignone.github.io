@@ -63,35 +63,35 @@ const projectKeyByPath = {
 
 const siteUrl = 'https://renatomignone.github.io';
 const defaultRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-const defaultSocialImage = `${siteUrl}/og-preview.png?v=3`;
-const defaultSocialImageAlt = 'Renato Mignone cybersecurity portfolio preview';
+const defaultSocialImage = `${siteUrl}/og-preview.png?v=5`;
+const defaultSocialImageAlt = 'Renato Mignone security engineering portfolio preview';
 
 const headByTab = {
   about: {
-    title: 'Renato Mignone | Security Research Engineer',
+    title: 'Renato Mignone | Security Engineer',
     description:
-      'Portfolio of Renato Mignone - security researcher working on post-quantum policy-based anonymous tokens, systems security, AI-driven threat detection, and agentic AI cybersecurity direction.',
+      'Portfolio of Renato Mignone, a security engineer with experience in systems security, AI-driven threat detection, and privacy-preserving authorization, building toward secure agentic AI systems.',
     canonical: 'https://renatomignone.github.io/',
-    ogTitle: 'Renato Mignone - Security Research Engineer',
+    ogTitle: 'Renato Mignone - Security Engineer',
     ogDescription:
-      'Portfolio of Renato Mignone: post-quantum privacy research, systems security, AI-driven threat detection, and agentic AI cybersecurity direction.',
+      'Security engineering experience across systems security, AI-driven threat detection, and privacy-preserving authorization, with a growing focus on agentic AI security.',
     ogUrl: 'https://renatomignone.github.io/',
-    twitterTitle: 'Renato Mignone - Security Research Engineer',
+    twitterTitle: 'Renato Mignone - Security Engineer',
     twitterDescription:
-      'Portfolio of Renato Mignone: post-quantum privacy research, systems security, AI-driven threat detection, and agentic AI cybersecurity direction.',
+      'Security engineering experience across systems security, AI-driven threat detection, and privacy-preserving authorization, with a growing focus on agentic AI security.',
   },
   experience: {
     title: 'Experience | Renato Mignone',
     description:
-      'Security Research Engineer Intern at Huawei Research working on post-quantum policy-based anonymous tokens, privacy-preserving authorization, and IEEE-HKN technical leadership.',
+      'Experience in privacy-preserving authorization at Huawei, OWASP GenAI Security Project community membership, IEEE-HKN operations, and software-security research.',
     canonical: 'https://renatomignone.github.io/experience/',
     ogTitle: 'Experience | Renato Mignone',
     ogDescription:
-      'Security Research Engineer Intern at Huawei Research working on post-quantum policy-based anonymous tokens and privacy-preserving authorization.',
+      'Security engineering and research experience spanning privacy-preserving authorization, agentic AI security, technical operations, and software behavior analysis.',
     ogUrl: 'https://renatomignone.github.io/experience/',
     twitterTitle: 'Experience | Renato Mignone',
     twitterDescription:
-      'Security Research Engineer Intern at Huawei Research working on post-quantum policy-based anonymous tokens and privacy-preserving authorization.',
+      'Security engineering and research experience spanning privacy-preserving authorization, agentic AI security, technical operations, and software behavior analysis.',
   },
   projects: {
     title: 'Projects | Renato Mignone',
@@ -109,15 +109,15 @@ const headByTab = {
   education: {
     title: 'Education | Renato Mignone',
     description:
-      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on malware analysis and software supply chain security.',
+      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on malware analysis and software supply chain security.',
     canonical: 'https://renatomignone.github.io/education/',
     ogTitle: 'Education | Renato Mignone',
     ogDescription:
-      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on software supply chain security.',
+      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on software supply chain security.',
     ogUrl: 'https://renatomignone.github.io/education/',
     twitterTitle: 'Education | Renato Mignone',
     twitterDescription:
-      'MEng Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on software supply chain security.',
+      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on software supply chain security.',
   },
   achievements: {
     title: 'Achievements | Renato Mignone',
@@ -236,9 +236,9 @@ function getPersonSchema() {
     name: profile.name,
     url: `${siteUrl}/`,
     image: profile.avatarUrl || `${siteUrl}/og-preview.png`,
-    jobTitle: 'Security Research Engineer',
+    jobTitle: 'Security Engineer',
     description:
-      'Security researcher with foundations in post-quantum privacy, privacy-preserving authorization, systems security, AI-driven threat detection, and agentic AI security direction.',
+      'Security engineer with experience in systems security, AI-driven threat detection, and privacy-preserving authorization, building toward secure agentic AI systems.',
     affiliation: {
       '@type': 'Organization',
       name: 'Huawei',
@@ -594,7 +594,7 @@ export default function App() {
         </main>
         <footer className="flex flex-col gap-3 border-t border-borderSubtle py-8 text-xs text-textTertiary sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Renato Mignone</p>
-          <p className="font-mono">Research · engineer · verify</p>
+          <p className="font-mono">Build · secure · verify</p>
         </footer>
       </div>
     </div>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".assets/image/banners/vitaecontext/vitaecontext-light.png" alt="VitaeContext — Keep your career context. Reuse it across AI." width="90%" />
+  <img src=".assets/image/banners/vitaecontext/vitaecontext-light.png" alt="VitaeContext - Keep your career context. Reuse it across AI." width="90%" />
 </p>
 
 <p align="center">

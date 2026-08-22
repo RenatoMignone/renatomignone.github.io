@@ -14,7 +14,6 @@ export default {
         textSecondary: 'var(--text-secondary)',
         textTertiary: 'var(--text-tertiary)',
         accent: 'var(--accent)',
-        accentGreen: 'var(--accent-green)',
         accentSubtle: 'var(--accent-subtle)',
       },
       fontFamily: {

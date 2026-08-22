@@ -24,8 +24,8 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
       <section className="grid items-center gap-10 border-b border-borderSubtle py-12 md:py-20 lg:grid-cols-[1fr_280px] lg:gap-20">
         <div>
           <p className="eyebrow">Hello, I&apos;m Renato</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.04] tracking-[-0.045em] text-textPrimary md:text-6xl">
-            Security researcher working across privacy, systems, and AI.
+          <h1 className="hero-title mt-4 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-[-0.045em] md:text-6xl md:leading-[1.12]">
+            Security Engineer.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-textSecondary">
             {profile.currentRole}
@@ -37,11 +37,11 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
               </a>
             ))}
           </div>
-          <p className="mt-5 font-mono text-[11px] text-textTertiary">{profile.location} · {profile.status}</p>
+          <p className="mt-5 font-mono text-[11px] text-textTertiary">{profile.status}</p>
         </div>
 
         <div className="hidden w-full lg:block">
-          <div className="aspect-square overflow-hidden rounded-[2rem] border border-borderMain bg-bgElevated p-2 shadow-[0_24px_70px_rgba(23,36,33,0.12)]">
+          <div className="hero-portrait aspect-square overflow-hidden rounded-[2rem] border border-borderMain p-2">
             <img src={profile.avatarUrl} alt={profile.avatarAlt} width={profile.avatarWidth} height={profile.avatarHeight} className="h-full w-full rounded-[1.55rem] object-cover" />
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
       <section className="section-space grid gap-10 lg:grid-cols-[0.55fr_1.45fr]">
         <div>
           <p className="eyebrow">Overview</p>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-textPrimary">A practical research path.</h2>
+          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">Security engineering with a growing focus on agentic AI.</h2>
         </div>
         <div className="prose-intro">
           {paragraphs.slice(0, 2).map((paragraph) => (
@@ -67,12 +67,12 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
 
       <section className="section-space border-t border-borderSubtle">
         <div className="section-heading">
-          <div><p className="eyebrow">Selected work</p><h2 className="section-title">A few things I have built and investigated.</h2></div>
+          <div><p className="eyebrow">Selected work</p><h2 className="section-title">Selected work across agent systems and security research.</h2></div>
           <button onClick={() => onNavigate('projects')} className="text-link">See all work <Arrow /></button>
         </div>
         <div className="mt-9 grid gap-4 lg:grid-cols-3">
           {featured.map((project) => (
-            <article key={project.key} className="group overflow-hidden rounded-2xl border border-borderMain bg-bgSurface transition hover:-translate-y-1 hover:border-accent">
+            <article key={project.key} className="project-card group overflow-hidden rounded-2xl border border-borderMain transition hover:-translate-y-1 hover:border-accent">
               <button onClick={() => onProjectSelect(project)} className="w-full text-left">
                 <div className={`aspect-[2/1] overflow-hidden border-b border-borderSubtle ${project.previewBg || (project.previewImageFit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated')}`}>
                   {project.previewImage ? <img src={project.previewImage} alt={project.previewImageAlt} className={`h-full w-full ${project.previewImageFit === 'contain' ? 'object-contain' : 'object-cover'}`} /> : <div className="project-fallback h-full"><span>{project.category}</span></div>}
@@ -88,10 +88,10 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
         </div>
       </section>
 
-      <section className="mb-16 grid gap-8 rounded-3xl bg-textPrimary px-6 py-10 text-bgBase md:px-10 md:py-12 lg:grid-cols-[1fr_auto] lg:items-center">
+      <section className="contact-panel mb-16 grid gap-8 rounded-3xl px-6 py-10 text-white shadow-lg md:px-10 md:py-12 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-60">Get in touch</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Want to discuss security research or an opportunity?</h2>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Want to discuss agentic AI systems, security research, or an opportunity?</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 opacity-75">{profile.relocationNote}</p>
         </div>
         <a href="mailto:renato.mignone@gmail.com" className="inline-flex w-fit items-center gap-2 rounded-full bg-bgBase px-5 py-3 text-sm font-medium text-textPrimary transition hover:bg-accent hover:text-white">

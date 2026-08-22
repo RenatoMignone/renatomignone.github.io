@@ -204,7 +204,7 @@ export const projects = [
     summary:
       'I co-created **VitaeContext** (formerly AgentKit SEO), an MIT-licensed open-source framework and MCP server that turns verified career context into scoped instructions for AI agents.',
     preview:
-      'I worked on the **context-routing, VitaeGraph structured memory, and native MCP server integration** for a portable agent-skill framework across Claude Code, Codex, Gemini CLI, Antigravity, and OpenCode. The project reached **1,200+ npm downloads in its first 30 days** and enforces strict evidence boundaries and deterministic context retrieval.',
+      'I worked on the **context-routing, VitaeGraph structured memory, and native MCP server integration** for a portable framework with eight focused skills and adapters for 11 agent environments. The zero-external-dependency MCP server exposes four resources, three tools, and four reusable prompts while preserving evidence boundaries and deterministic context retrieval.',
     github: 'https://github.com/vitaecontext/vitaecontext',
     homepage: 'https://vitaecontext.github.io/',
     previewImage: vitaeContextPreview,
@@ -221,7 +221,7 @@ export const projects = [
       'I built a **ReAct-based multi-agent system** for the Reply Code Challenge 2026, finishing 57th globally out of 2000 teams.',
     preview:
       'I developed a **fraud-detection agent stack** with LangChain and Langfuse, then tuned recursion depth, token use, and sampling settings to balance accuracy, cost, and latency under a tight contest budget.',
-    github: 'https://github.com/RenatoMignone/AI-Agents-Reply-Hackathon',
+    github: 'https://github.com/RenatoMignone/AI_Agents_Hackathon',
   },
   {
     key: 'AI-Driven-Threat-Detection-Research',
@@ -229,9 +229,9 @@ export const projects = [
     category: 'research',
     tags: ['ML', 'PyTorch', 'BERT', 'UniXcoder', 'GNN', 'anomaly detection', 'malware detection'],
     summary:
-      'I built a **four-repo AI security research hub** using FFNNs, GNNs, RNNs, autoencoders, and transformers for malware, intrusion, anomaly, and tactic detection.',
+      'I trained and evaluated **neural, graph, anomaly-detection, and transformer models** across four security use cases: malware, network flows, unseen attacks, and tactic detection.',
     preview:
-      'I designed and benchmarked a **multi-model defense pipeline** across network-flow classification, malware API-sequence analysis, unsupervised intrusion detection, and Bash command tactic attribution. Reported experiments include **98.1% malware accuracy**, **97.5% network-flow accuracy**, and **95% anomaly precision**.',
+      'I trained and evaluated a **multi-model detection pipeline** across network flows, malware API traces, unseen attacks, and shell-command tactic attribution. Selected results include **0.82 test macro F1** for the strongest malware models and **92% anomaly recall**, alongside shortcut-learning and minority-class analyses.',
     github: 'https://github.com/RenatoMignone/AI-Driven-Threat-Detection-Research',
   },
   {
@@ -240,9 +240,9 @@ export const projects = [
     category: 'research',
     tags: ['kernel', 'eBPF', 'exploit', 'Linux', 'verifier internals', 'XDP', 'kernel hardening'],
     summary:
-      'I researched **Linux 6.8 eBPF verifier bypass techniques**, narrowing 60+ candidates into 5 confirmed local privilege-escalation case studies.',
+      'I triaged **60 eBPF vulnerability patches** and analyzed five Linux 6.8 cases from source to runtime without overstating bounded findings as privilege escalation.',
     preview:
-      'I investigated **verifier edge cases** and mapped bypass candidates to reproducible exploitability conditions with C/eBPF PoCs, Python/Scapy/raw-socket triggers, QEMU, GDB, bpftool, verifier logs, and XDP execution paths.',
+      'I built evidence chains across source, bytecode, verifier logs, translated instructions, and runtime traces. The analysis confirmed one taint-tracking bypass and one bounded **54-byte intra-packet overflow**; neither established kernel RCE or privilege escalation.',
     github: 'https://github.com/RenatoMignone/Linux-eBPF-Verifier-Bypass-Research',
   },
   {
@@ -253,7 +253,7 @@ export const projects = [
     summary:
       'I developed an **AI-resistant investigator workflow** for a computer forensics game focused on evidence validation and hallucination detection.',
     preview:
-      'I built an **investigation workflow** where AI-generated output must pass evidence-grounded checks before acceptance. The project emphasizes hallucination resistance, adversarial prompt robustness, and reproducible validation logic for forensic tasks.',
+      'I built an **investigation workflow** where players inspect five evidence types and assess supported and hallucinated AI claims against chain-of-custody ground truth. An evidence-review gate prevents verdicts before raw artifacts are inspected.',
     github: 'https://github.com/RenatoMignone/ARIA_Computer_Forensics_Game',
   },
   {
@@ -274,9 +274,9 @@ export const projects = [
     category: 'research',
     tags: ['ML', 'NLP', 'honeypot', 'MITRE ATT&CK', 'threat intelligence', 'sequence modeling'],
     summary:
-      'I analyzed **233,035 SSH attack sessions** from honeypots with ML and NLP models to classify attacker intent and map ATT&CK tactics.',
+      'I analyzed roughly **230,000 SSH honeypot sessions** with ML and NLP models to classify attacker intent and map MITRE ATT&CK tactics.',
     preview:
-      'I processed **233,035 SSH honeypot sessions**, including 90,026 Base64-obfuscated payloads, then trained TF-IDF, Bag-of-Words, Random Forest, SVM, Doc2Vec, and BERT classifiers for 7 ATT&CK-derived tactic categories.',
+      'I built preprocessing and evaluation pipelines for **seven intent categories** using classical ML, clustering, and BERT representations. Supervised and frozen-BERT classifiers reached about **0.99 weighted F1** on the dataset while remaining weaker on rare behavior.',
     github: 'https://github.com/RenatoMignone/SSH-Shell-Attacks',
   },
   {
@@ -296,9 +296,9 @@ export const projects = [
     category: 'coursework',
     tags: ['embedded', 'C', 'NXP', 'hardware security', 'FreeRTOS', 'watchdog', 'QEMU'],
     summary:
-      'I ported and validated a **secure timeout and watchdog system** on the NXP S32K3X8EVB with FreeRTOS and emulation-driven testing.',
+      'I added an **NXP S32K358EVB machine model to QEMU**, ported a FreeRTOS workload, and used a multi-task timeout application to validate the emulated board and peripherals.',
     preview:
-      'I engineered a **secure timeout and watchdog mechanism** on NXP S32K3 with FreeRTOS, custom startup/linker code, UART, timer handling, MPU-oriented memory protection, and QEMU build/run/debug loops for a 5-person university team.',
+      'I implemented custom QEMU initialization for memory, clocks, NVIC, LPUART, and PIT timers, then ported FreeRTOS and built event, monitoring, and alert tasks. The MPU study documents an adaptation route rather than claiming a completed MPU port.',
     github: 'https://github.com/RenatoMignone/Secure-Timeout-System-NXPS32K3X8EVB',
   },
   {
@@ -328,11 +328,11 @@ export const projects = [
     key: 'WebApp_Project',
     name: 'Cybersecurity Forum App',
     category: 'coursework',
-    tags: ['React', 'Node.js', 'TOTP', 'OWASP', 'RBAC', 'JWT', 'SQLite'],
+    tags: ['React', 'Node.js', 'TOTP', 'OWASP', 'RBAC', 'sessions', 'SQLite'],
     summary:
       'I built a **full-stack forum** with secure authentication, TOTP 2FA, RBAC authorization, and OWASP-aligned backend patterns.',
     preview:
-      'I developed a **security-first full-stack forum** with RBAC authorization, JWT-backed sessions, TOTP-based admin 2FA, salted password hashing, parameterized SQLite queries, anonymous comments, and React/Express routing aligned to OWASP guidance.',
+      'I developed a **security-first full-stack forum** with server-enforced role and ownership checks, session-based authentication, TOTP-gated admin moderation, salted scrypt password verification, parameterized SQLite queries, and anonymous comments.',
     github: 'https://github.com/RenatoMignone/WebApp_Project',
   },
   {
@@ -344,7 +344,7 @@ export const projects = [
       'I co-developed **Budget HQ**, the IEEE-HKN International Hackathon 2025 winning project, securing **1st place globally**.',
     preview:
       'I co-built **Budget HQ**, a fintech-focused web platform created during the IEEE-HKN Global Hackathon where we secured **1st place worldwide**. The delivery balanced rapid product iteration with secure full-stack engineering.',
-    github: 'https://github.com/RenatoMignone/IEEE-HKN-Budget-Hack-2025',
+    github: 'https://github.com/RenatoMignone/team9-spaghetti-overflow',
   },
 ].map((project) => ({
   ...project,

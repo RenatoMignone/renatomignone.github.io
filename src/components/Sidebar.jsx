@@ -15,7 +15,7 @@ export default function Sidebar({ profile, isDarkMode, onToggleDarkMode }) {
 
   return (
     <header className="site-header">
-      <a href="/" className="group flex items-center gap-3" aria-label={`${profile.name} — home`}>
+      <a href="/" className="group flex items-center gap-3" aria-label={`${profile.name} - home`}>
         <span className="relative h-12 w-12 overflow-hidden rounded-full border border-borderMain bg-bgElevated">
           {profile.avatarUrl && !avatarError ? (
             <img src={profile.avatarUrl} alt="" width="80" height="80" className="h-full w-full object-cover" onError={() => setAvatarError(true)} />
@@ -25,7 +25,7 @@ export default function Sidebar({ profile, isDarkMode, onToggleDarkMode }) {
         </span>
         <span>
           <span className="block text-sm font-semibold tracking-tight text-textPrimary">{profile.name}</span>
-          <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-textTertiary">Security research engineer</span>
+          <span className="sidebar-role block font-mono text-[10px] uppercase tracking-[0.14em]">Security Engineer</span>
         </span>
       </a>
 
