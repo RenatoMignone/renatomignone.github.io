@@ -22,6 +22,7 @@ User-agent: CCBot
 Disallow: /
 
 Sitemap: https://renatomignone.github.io/sitemap.xml
+Sitemap: https://renatomignone.github.io/From-LLMs-to-Secure-Agents/sitemap-index.xml
 
 # Optional LLM guidance file
 # https://renatomignone.github.io/llms.txt
