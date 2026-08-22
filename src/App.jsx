@@ -83,7 +83,7 @@ const headByTab = {
   experience: {
     title: 'Experience | Renato Mignone',
     description:
-      'Experience in privacy-preserving authorization at Huawei, OWASP GenAI Security Project community membership, IEEE-HKN operations, and software-security research.',
+      'Experience in privacy-preserving authorization at Huawei Research, OWASP Agentic AI Security Initiative membership, IEEE-HKN operations, and software-security research.',
     canonical: 'https://renatomignone.github.io/experience/',
     ogTitle: 'Experience | Renato Mignone',
     ogDescription:
@@ -109,15 +109,15 @@ const headByTab = {
   education: {
     title: 'Education | Renato Mignone',
     description:
-      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on malware analysis and software supply chain security.',
+      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with applied work in systems security, AI for cybersecurity, and privacy-preserving authorization. BSc research in software behavior analysis.',
     canonical: 'https://renatomignone.github.io/education/',
     ogTitle: 'Education | Renato Mignone',
     ogDescription:
-      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on software supply chain security.',
+      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with applied work in systems security, AI for cybersecurity, and privacy-preserving authorization. BSc research in software behavior analysis.',
     ogUrl: 'https://renatomignone.github.io/education/',
     twitterTitle: 'Education | Renato Mignone',
     twitterDescription:
-      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with thesis work on post-quantum policy-based anonymous tokens. BSc thesis on software supply chain security.',
+      'MSc Cybersecurity Engineering at Politecnico di Torino (GPA 29.48/30) with applied work in systems security, AI for cybersecurity, and privacy-preserving authorization. BSc research in software behavior analysis.',
   },
   achievements: {
     title: 'Achievements | Renato Mignone',

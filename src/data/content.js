@@ -50,12 +50,12 @@ export const profile = {
     },
   ],
   contactNote: "Let's keep in touch!",
-  footer: '@ Huawei Data Privacy Lab',
+  footer: '@ Huawei Research, Data and Privacy Protection Lab',
 };
 
 export const bio = `I am a **Security Engineer** with experience in **Security Research**, **Systems Security**, **AI for Cybersecurity**, and **Privacy-Preserving Authorization**. My current direction is **Agentic AI Security**: understanding agent architectures and studying how their tools, permissions, context, memory, execution, and human controls can be secured.
 
-At **Huawei Research / Huawei Data Privacy Lab**, I research privacy-enhancing technologies and privacy-preserving authorization. My thesis specifies, implements, and evaluates policy-based anonymous tokens with a post-quantum security target, aiming to verify scoped authorization facts while minimizing unnecessary identity disclosure and persistent tracking.
+At **Huawei Research, Data and Privacy Protection Lab**, I research privacy-enhancing technologies and privacy-preserving authorization. My thesis specifies, implements, and evaluates policy-based anonymous tokens with a post-quantum security target, aiming to verify scoped authorization facts while minimizing unnecessary identity disclosure and persistent tracking.
 
 I also research how this privacy-enhancing technology can support **Agentic AI authorization workflows**. The proposed architecture uses trusted host components to mediate model-proposed tool calls and select privacy-preserving, identity-bound, or step-up authorization for tools, APIs, and MCP servers. This architecture is analyzed rather than deployed or benchmarked end to end.
 
@@ -238,12 +238,13 @@ export const aboutMediaLinks = [
 const experienceEntries = [
   {
     role: 'Security Research Intern',
-    org: 'Huawei',
+    org: 'Huawei Research, Data and Privacy Protection Lab',
     employmentType: 'Full-time',
     location: 'Düsseldorf, North Rhine-Westphalia, Germany · On-site',
-    period: 'Feb 2026 - Present',
-    duration: '7 mos',
+    period: 'February 2026 to Present',
+    duration: '7 months',
     type: 'employment',
+    typeLabel: 'Internship',
     logoFallback: 'Huawei',
     logo: {
       src: getImage('Experience/Huawei/Huawei_Logo_Light.webp'),
@@ -264,7 +265,7 @@ const experienceEntries = [
       },
     ],
     bullets: [
-      '**Privacy-enhancing technologies:** I research data minimization, anonymous authentication, secure credentials, and privacy-preserving, policy-scoped authorization at Huawei Research / Huawei Data Privacy Lab.',
+      '**Privacy-enhancing technologies:** I research data minimization, anonymous authentication, secure credentials, and privacy-preserving, policy-scoped authorization at Huawei Research, Data and Privacy Protection Lab.',
       '**Policy-based anonymous tokens:** For my Master’s thesis, I specified, implemented, and evaluated a protocol under a post-quantum security target. The goal is least-disclosure authorization, unlinkability, and local derivation of policy tokens, rather than cryptography in isolation.',
       '**Application to Agentic AI workflows:** I designed an authorization architecture in which trusted host components mediate model-proposed tool calls and select among anonymous, identity-bound, and step-up authorization for tools, APIs, and MCP servers. The architecture is analyzed, not deployed or benchmarked end to end.',
       '**Measured trade-offs:** At the evaluated endpoint, the policy-bound construction added 16.8% client redemption time including local derivation, 22.4% proof size, and 16.4% verifier time. These are artifact-level results rather than an end-to-end deployment benchmark.',
@@ -273,12 +274,13 @@ const experienceEntries = [
     ],
   },
   {
-    role: 'Community Member',
+    role: 'Agentic AI Security Initiative Member',
     org: 'OWASP GenAI Security Project',
     location: 'Remote',
-    period: 'Jul 2026 - Present',
-    duration: '2 mos',
+    period: 'July 2026 to Present',
+    duration: '2 months',
     type: 'community',
+    typeLabel: 'Initiative',
     logoFallback: 'OWASP',
     logo: {
       src: getImage('Experience/OWASP/OWASP_GenAI_Logo.webp'),
@@ -300,7 +302,7 @@ const experienceEntries = [
       },
     ],
     bullets: [
-      '**Community membership:** I am a member of the OWASP GenAI Security Project community, with a focus on the Agentic Security Initiative.',
+      '**Initiative membership:** I participate in the OWASP GenAI Security Project with a focus on its Agentic AI Security Initiative.',
       '**Initiative scope:** The community develops open guidance around risks and mitigations for LLM applications, autonomous agents, memory, tools, APIs, MCP integrations, multi-step workflows, governance, testing, and secure deployment.',
       '**Professional direction:** I joined to follow current agentic-security risks, learn from practitioners, and participate in the community around open threat guidance for agentic systems.',
     ],
@@ -309,8 +311,8 @@ const experienceEntries = [
     role: 'Technical Operations & Partnerships',
     org: 'Mu Nu Chapter of IEEE-Eta Kappa Nu',
     location: 'Turin, Piedmont, Italy · On-site',
-    period: 'Apr 2025 - Jun 2026',
-    duration: '1 yr 3 mos',
+    period: 'April 2025 to June 2026',
+    duration: '1 year 3 months',
     type: 'operations',
     logoFallback: 'Mu Nu',
     logo: {
@@ -344,8 +346,8 @@ const experienceEntries = [
     role: 'Undergraduate Researcher - Software Security',
     org: 'Università degli Studi del Sannio-Benevento',
     location: 'Benevento, Campania, Italy · On-site',
-    period: 'Jan 2024 - Jun 2024',
-    duration: '6 mos',
+    period: 'January 2024 to June 2024',
+    duration: '6 months',
     type: 'research',
     logoFallback: 'UniSannio',
     logo: {
@@ -382,10 +384,10 @@ const educationEntries = [
   {
     degree: 'Master of Science, Cybersecurity Engineering',
     institution: 'Politecnico di Torino',
-    defaultExpanded: true,
     location: 'Turin, Italy',
-    period: 'Sep 2024 - Oct 2026',
+    period: 'September 2024 to October 2026 expected',
     grade: 'GPA 29.48/30',
+    levelLabel: "Master's degree",
     logoFallback: 'PoliTo',
     logo: {
       src: getImage('Education/PoliTo/Polito_Logo.webp'),
@@ -399,28 +401,36 @@ const educationEntries = [
         href: 'https://www.polito.it/en/education/master-s-degree-programmes/cybersecurity-engineering',
       },
     ],
-    note: '**MSc Cyber Security Engineering (LM 32).** English-taught, ECSO-aligned curriculum.',
     description:
-      'My training is grounded in **applied security research**, with a 29.48/30 GPA and a thesis on post-quantum policy-based anonymous tokens at Huawei Research.',
+      '**MSc Cyber Security Engineering (LM-32).** An English-taught, ECSO-aligned programme spanning systems, network, application, hardware, AI, cryptography, forensics, verification, and cybersecurity governance.',
     highlights: [
-      '**Kernel vulnerability research:** I triaged 60 eBPF vulnerability patches and analyzed five Linux 6.8 cases from source to runtime. The work confirmed one taint-tracking bypass and one bounded 54-byte intra-packet overflow, without claiming kernel RCE or privilege escalation.',
-      '**AI for cybersecurity:** I trained and evaluated FFNN, GNN, RNN, autoencoder, BERT, and UniXcoder pipelines. Selected results include 0.82 test macro F1 for the strongest malware models, 92% anomaly recall, and a shortcut-learning test where Brute Force recall fell from 94% to 5% after one destination-port pattern changed.',
-      '**NLP-based detection:** I mapped SSH/Bash command sessions to MITRE ATT&CK tactics using classical ML, Doc2Vec, BERT, and UniXcoder experiments.',
-      '**Wireless and hardware security:** I completed labs across GNSS spoofing analysis, WiFi measurement, NXP S32K3 emulation, FreeRTOS, MPU concepts, QEMU, and ARM Cortex-M workflows.',
-      '**Post-quantum thesis:** I am researching post-quantum policy-based anonymous tokens for privacy-preserving authorization, including scoped policy, quota, endpoint, and tool-call checks.',
+      '**Systems security research:** Triaged 60 eBPF vulnerability patches and analyzed five Linux 6.8 cases from source to runtime, confirming one verifier taint-tracking bypass and one bounded 54-byte intra-packet overflow without claiming kernel RCE or privilege escalation.',
+      '**AI for cybersecurity:** Trained and evaluated neural, graph, sequence, anomaly-detection, and transformer pipelines. Selected results include 0.82 test macro F1 for the strongest malware models, 92% anomaly recall, and a shortcut-learning test in which Brute Force recall fell from 94% to 5% after one destination-port pattern changed.',
+      '**Applied security engineering:** Built work across secure web authorization, VPN architectures, GNSS spoofing analysis, digital forensics, QEMU emulation, FreeRTOS, MPU concepts, and ARM Cortex-M systems.',
+      '**Master’s research at Huawei:** Researching policy-based anonymous tokens for privacy-preserving authorization at Huawei Research, Data and Privacy Protection Lab. The work covers scoped policy, quota, endpoint, and tool-call checks, and studies how the privacy-enhancing technology can be applied to authorization in Agentic AI workflows.',
     ],
-    thesis: {
-      title: 'Post-Quantum Policy-Based Anonymous Tokens: Design, Implementation, Evaluation, and Application to Agentic AI Authorization',
-      summary:
-        'My thesis develops privacy-preserving, policy-scoped authorization under a post-quantum security target, evaluates its measured trade-offs, and studies its application to authorization boundaries in Agentic AI workflows.',
-    },
+    courses: [
+      { name: 'Information Systems Security', code: '02TYMUV', grade: '29/30' },
+      { name: 'Networks & Cloud Technologies and Security', code: '01NXIUV', grade: '30L/30' },
+      { name: 'Machine Learning for Networking', code: '01DSMUV', grade: '27/30' },
+      { name: 'Computer Architectures and Operating Systems', code: '01GYKUV', grade: '30/30' },
+      { name: 'Hardware & Wireless Security', code: '01GYSUV', grade: '30L/30' },
+      { name: 'Cryptography', code: '06LPYUV', grade: '30L/30' },
+      { name: 'Web Applications', code: '01GYOUV', grade: '30L/30' },
+      { name: 'Advanced Information Systems Security', code: '02GYYUV', grade: '30L/30' },
+      { name: 'AI and Cybersecurity', code: '01GYZUV', grade: '30L/30' },
+      { name: 'Security Verification and Testing', code: '02TYAUV', grade: '30L/30' },
+      { name: 'Cybersecurity Laws and Regulations', code: '01GZBUV', grade: '27/30' },
+      { name: 'Computer Forensics and Cyber Crime Analysis', code: '01GZDUV', grade: '30L/30' },
+    ],
   },
   {
     degree: 'Bachelor of Engineering, Computer Engineering',
     institution: 'Universita degli Studi del Sannio-Benevento',
     location: 'Benevento, Italy',
-    period: 'Sep 2021 - Jun 2024',
+    period: 'September 2021 to June 2024',
     grade: '101/110',
+    levelLabel: "Bachelor's degree",
     logoFallback: 'Unisannio',
     logo: {
       src: getImage('Education/Unisannio/Unisannio_Logo.webp'),
@@ -439,19 +449,14 @@ const educationEntries = [
         href: 'https://zenodo.org/records/19262869',
       },
     ],
-    note: '**BSc in Computer Science Engineering (L-8).**',
     description:
-      '**Thesis research:** Extracting Equivocal Behaviours from Trusted Systems.',
+      '**BSc in Computer Science Engineering (L-8).** Built foundations across software engineering, computer systems, networking, data, and cybersecurity, graduating with a final grade of 101/110.',
     highlights: [
-      '**Sandbox orchestration engineering:** I designed and implemented an asynchronous multithreaded Python orchestrator to coordinate Hybrid Analysis, VirusTotal, and ANY.RUN sandbox analysis across Windows 10 and 11.',
-      '**Behavioral taxonomy mapping:** I mapped observations from 60 reviewed MITRE ATT&CK techniques into a 12-category taxonomy of Equivocal Software Behaviours.',
-      '**Study outcome:** Across 36 goodware binaries in ten software categories, system and resource discovery appeared in 100% of the analyzed systems, illustrating why trusted status alone does not explain runtime behavior.',
+      '**Bachelor’s thesis:** Designed and implemented a system for extracting Equivocal Software Behaviours from trusted applications through reproducible multi-sandbox runtime analysis.',
+      '**Analysis pipeline:** Built an asynchronous multithreaded Python orchestrator for Hybrid Analysis, VirusTotal, and ANY.RUN, then mapped observations from 60 reviewed MITRE ATT&CK techniques into a 12-category behavioral taxonomy.',
+      '**Study outcome:** Analyzed 36 widely downloaded goodware binaries across ten software categories. System and resource discovery appeared in 100% of the analyzed systems, illustrating why trusted status alone does not fully explain runtime behavior.',
+      '**Public research record:** The thesis, dataset, analysis, and limitations are archived on Zenodo with DOI 10.5281/zenodo.19262869.',
     ],
-    thesis: {
-      title: 'Extracting Equivocal Behaviours from Trusted Systems',
-      summary:
-        'My capstone addressed **software supply chain security** by identifying ambiguous security-relevant behaviours in trusted software and validating findings with reproducible sandbox-based analysis. The work is publicly archived on Zenodo with DOI 10.5281/zenodo.19262869.',
-    },
   },
 ];
 
