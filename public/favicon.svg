@@ -1,19 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="100%" height="100%">
   <defs>
-    <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e3a5f"/>
-      <stop offset="100%" stop-color="#0f1f3c"/>
+    <linearGradient id="themeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102544" class="theme-stop-start"/>
+      <stop offset="36%" stop-color="#1b407b" class="theme-stop-mid1"/>
+      <stop offset="72%" stop-color="#2d58c1" class="theme-stop-mid2"/>
+      <stop offset="100%" stop-color="#4d6bfe" class="theme-stop-end"/>
     </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#8297ff" stop-opacity="0.5"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="85%" cy="85%" r="60%">
+      <stop offset="0%" stop-color="#8297ff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#8297ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topGlow" cx="20%" cy="15%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2f6ff"/>
+    </linearGradient>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .theme-stop-start { stop-color: #0b1c36; }
+        .theme-stop-mid1 { stop-color: #17376a; }
+        .theme-stop-mid2 { stop-color: #2b54b8; }
+        .theme-stop-end { stop-color: #5d7bee; }
+      }
+    </style>
   </defs>
-  <rect x="0" y="0" width="180" height="180" rx="32" fill="url(#circleGrad)"/>
-  <text
-    x="90"
-    y="128"
-    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    font-size="100"
-    font-weight="800"
-    letter-spacing="-8"
-    fill="#ffffff"
-    text-anchor="middle"
-  >RM</text>
+
+  <!-- Squircle Base with Site Theme Gradient -->
+  <rect x="2" y="2" width="176" height="176" rx="38" fill="url(#themeGrad)" stroke="url(#rimGrad)" stroke-width="2.5"/>
+  
+  <!-- Specular & Ambient Lighting -->
+  <rect x="2" y="2" width="176" height="176" rx="38" fill="url(#topGlow)"/>
+  <rect x="2" y="2" width="176" height="176" rx="38" fill="url(#ambientGlow)"/>
+
+  <!-- Perfectly Balanced RM Vector Monogram -->
+  <g fill="url(#textGrad)">
+    <!-- Letter R -->
+    <path d="M 28 48 H 61 C 74.5 48 83.5 56 83.5 67.5 C 83.5 76.5 77.5 83.2 68.5 86 L 85 132 H 67.5 L 53.5 91 H 44.5 V 132 H 28 V 48 Z M 44.5 62 V 77.5 H 60 C 65.5 77.5 68.5 74.8 68.5 69.5 C 68.5 64.2 65.5 62 60 62 H 44.5 Z"/>
+    <!-- Letter M -->
+    <path d="M 94 48 H 111.5 L 123.5 96 L 135.5 48 H 153 V 132 H 138 V 74 L 129 110 H 118 L 109 74 V 132 H 94 V 48 Z"/>
+  </g>
 </svg>
