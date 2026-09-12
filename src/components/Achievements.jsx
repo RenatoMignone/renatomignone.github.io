@@ -1,6 +1,6 @@
 import { LinkedMediaStrip, LogoBadge } from './LinkedMedia';
 
-export default function Achievements({ achievements, extracurriculars }) {
+export default function Achievements({ achievements }) {
   return (
     <div>
       <section>
@@ -53,25 +53,6 @@ export default function Achievements({ achievements, extracurriculars }) {
         </div>
       </section>
 
-      <div className="my-16 border-t border-borderSubtle" />
-
-      <section>
-        <p className="eyebrow">Beyond the lab</p>
-        <h2 className="section-title">Leadership & extracurriculars.</h2>
-
-        <div className="mt-3 space-y-3">
-          {extracurriculars.map((item) => (
-            <article
-              key={`${item.title}-${item.period}`}
-              className="rounded-2xl border border-borderMain bg-bgSurface p-5 md:p-6"
-            >
-              <p className="text-sm font-medium text-textPrimary">{item.title}</p>
-              <p className="mt-1 font-mono text-xs text-textSecondary">{item.period}</p>
-              <p className="mt-2 text-sm leading-relaxed text-textSecondary">{item.details}</p>
-            </article>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

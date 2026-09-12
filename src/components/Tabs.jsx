@@ -1,12 +1,21 @@
+import { useEffect, useRef } from 'react';
+
 export default function Tabs({ tabs, activeTab, onChange }) {
+  const activeLinkRef = useRef(null);
+
+  useEffect(() => {
+    activeLinkRef.current?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [activeTab]);
+
   return (
     <nav aria-label="Main sections" className="border-b border-borderSubtle">
-      <div className="flex gap-6 overflow-x-auto">
+      <div className="flex space-x-6 overflow-x-auto">
         {tabs.map((tab) => {
           const active = tab.key === activeTab;
           return (
             <a
               key={tab.key}
+              ref={active ? activeLinkRef : undefined}
               href={tab.href}
               onClick={(event) => { event.preventDefault(); onChange(tab.key); }}
               aria-current={active ? 'page' : undefined}

@@ -36,6 +36,12 @@ function generateSitemap() {
       sources: ['src/components/Experience.jsx', 'src/data/content.js'],
     },
     {
+      url: '/leadership-community/',
+      priority: 0.9,
+      changefreq: 'weekly',
+      sources: ['src/components/LeadershipCommunity.jsx', 'src/components/TimelineEntries.jsx', 'src/data/content.js'],
+    },
+    {
       url: '/projects/',
       priority: 0.9,
       changefreq: 'weekly',
@@ -52,6 +58,12 @@ function generateSitemap() {
       priority: 0.8,
       changefreq: 'weekly',
       sources: ['src/components/Achievements.jsx', 'src/data/content.js'],
+    },
+    {
+      url: '/blog/',
+      priority: 0.8,
+      changefreq: 'weekly',
+      sources: ['src/components/Blog.jsx', 'src/components/BlogPost.jsx', 'src/data/blog.js'],
     },
     {
       url: '/inside-deepseek-harness/',
@@ -79,7 +91,32 @@ function generateSitemap() {
     console.error('Error reading projects directory:', error);
   }
 
-  const allRoutes = [...staticRoutes, ...projectRoutes].map((route) => ({
+  const blogDir = path.join(process.cwd(), 'src/content/blog');
+  let blogRoutes = [];
+
+  try {
+    const files = fs.readdirSync(blogDir, { withFileTypes: true });
+    blogRoutes = files
+      .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+      .sort((left, right) => left.name.localeCompare(right.name))
+      .map((entry) => {
+        const relativePath = `src/content/blog/${entry.name}`;
+        const source = fs.readFileSync(path.join(process.cwd(), relativePath), 'utf8');
+        const slug = source.match(/^slug:\s*["']?([^\s"']+)["']?\s*$/m)?.[1]
+          || entry.name.replace(/\.md$/i, '');
+
+        return {
+          url: `/blog/${encodeURIComponent(slug)}/`,
+          priority: 0.7,
+          changefreq: 'monthly',
+          sources: [relativePath],
+        };
+      });
+  } catch (error) {
+    console.error('Error reading blog directory:', error);
+  }
+
+  const allRoutes = [...staticRoutes, ...projectRoutes, ...blogRoutes].map((route) => ({
     ...route,
     lastmod: resolveLastModFromSources(route.sources),
   }));

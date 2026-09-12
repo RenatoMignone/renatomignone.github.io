@@ -50,16 +50,18 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
       <section className="section-space grid gap-10 lg:grid-cols-[0.55fr_1.45fr]">
         <div>
           <p className="eyebrow">Overview</p>
-          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">Security engineering with a growing focus on agentic AI.</h2>
+          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">Security research and engineering for agentic AI systems.</h2>
         </div>
         <div className="prose-intro">
-          {paragraphs.slice(0, 2).map((paragraph) => (
+          {paragraphs.map((paragraph) => (
             <ReactMarkdown key={paragraph} remarkPlugins={[remarkGfm]} components={{ p: ({ children }) => <p>{children}</p>, strong: ({ children }) => <strong>{children}</strong> }}>
               {paragraph}
             </ReactMarkdown>
           ))}
           <div className="flex flex-wrap gap-5 pt-1">
             <button onClick={() => onNavigate('experience')} className="text-link">View experience <Arrow /></button>
+            <button onClick={() => onNavigate('leadership')} className="text-link">Leadership & Community <Arrow /></button>
+            <button onClick={() => onNavigate('blog')} className="text-link">Blog <Arrow /></button>
             <button onClick={() => onNavigate('education')} className="text-link">View education <Arrow /></button>
           </div>
         </div>

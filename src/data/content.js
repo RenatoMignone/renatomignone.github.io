@@ -4,9 +4,9 @@ export const profile = {
     'Security Engineer | Security Research | Agentic AI Security | Privacy-Preserving Authorization',
   headlineItems: [
     {
-      label: 'Security Research Intern',
-      orgLabel: '@Huawei',
-      orgHref: 'https://www.huawei.com/',
+      label: 'Agentic Systems Lab',
+      orgLabel: '@ETH Zürich',
+      orgHref: 'https://www.agenticsystemslab.org/',
     },
     {
       label: 'MSc Cybersecurity Engineering',
@@ -25,9 +25,9 @@ export const profile = {
     },
   ],
   relocationNote: 'Always open to relocation for new experiences.',
-  status: 'Open to opportunities from Sept 2026',
+  status: 'Open to opportunities',
   currentRole:
-    'Security engineer with experience across systems security, AI-driven threat detection, and privacy-preserving authorization, now building toward secure agentic AI systems.',
+    'Security engineer focused on secure agentic AI systems, with experience across systems security, AI-driven threat detection, and privacy-preserving authorization.',
   avatarUrl: 'https://avatars.githubusercontent.com/u/126204555?v=4',
   avatarAlt: 'Renato Mignone profile photo',
   avatarWidth: 256,
@@ -50,18 +50,14 @@ export const profile = {
     },
   ],
   contactNote: "Let's keep in touch!",
-  footer: '@ Huawei Research, Data and Privacy Protection Lab',
+  footer: '@ ETH Agentic Systems Lab',
 };
 
-export const bio = `I am a **Security Engineer** with experience in **Security Research**, **Systems Security**, **AI for Cybersecurity**, and **Privacy-Preserving Authorization**. My current direction is **Agentic AI Security**: understanding agent architectures and studying how their tools, permissions, context, memory, execution, and human controls can be secured.
+export const bio = `I am a **Security Engineer** working across **Security Research**, **Systems Security**, **AI for Cybersecurity**, and **Agentic AI Security**. My current focus is understanding how agentic systems can be designed, evaluated, and secured across their tools, permissions, context, memory, execution, and human-control boundaries.
 
-At **Huawei Research, Data and Privacy Protection Lab**, I research privacy-enhancing technologies and privacy-preserving authorization. My thesis specifies, implements, and evaluates policy-based anonymous tokens with a post-quantum security target, aiming to verify scoped authorization facts while minimizing unnecessary identity disclosure and persistent tracking.
+I am currently working with the **ETH Agentic Systems Lab**, focusing on agentic AI systems and their security, safety, reliability, robustness, evaluation, and real-world deployment.
 
-I also research how this privacy-enhancing technology can support **Agentic AI authorization workflows**. The proposed architecture uses trusted host components to mediate model-proposed tool calls and select privacy-preserving, identity-bound, or step-up authorization for tools, APIs, and MCP servers. This architecture is analyzed rather than deployed or benchmarked end to end.
-
-Alongside this research, I build practical systems across **Agentic AI**, **AI Security**, and **Security Research**, including agent workflows with structured context, tool calling, context routing, and human-in-the-loop validation; Linux/eBPF vulnerability research; AI-driven threat detection; and MITRE ATT&CK analysis.
-
-My longer-term direction is to work across the broader **Agentic AI Systems** stack: agent architectures, context and memory, tool orchestration, multi-agent systems, evaluation, and real-world applications. Given my security background, I am especially interested in building agents for security workflows and in secure agent deployment.`;
+Previously, at **Huawei Research's Data and Privacy Protection Lab**, I worked on privacy-enhancing technologies and privacy-preserving authorization. My thesis specified, implemented, and evaluated policy-based anonymous tokens with a post-quantum security target, aiming to verify scoped authorization facts while minimizing unnecessary identity disclosure and persistent tracking.`;
 
 export const aboutOverview = {
   focusedOn: [
@@ -71,7 +67,7 @@ export const aboutOverview = {
   ],
   journey: [
     'Built a security foundation across software behavior analysis, Linux and systems security, AI-driven threat detection, privacy, and secure software engineering.',
-    'Now applying privacy-preserving authorization research to trusted mediation and least-privilege access for agent tools, APIs, and MCP servers.',
+    'Now researching how agentic systems can be designed, evaluated, and secured across their architectures, tools, context, execution, and human-control boundaries.',
   ],
   outsideWork: ['Basketball', 'Outdoors & hiking', 'New landscapes'],
 };
@@ -237,11 +233,43 @@ export const aboutMediaLinks = [
 
 const experienceEntries = [
   {
+    role: 'Agentic AI Systems Research',
+    org: 'ETH Agentic Systems Lab',
+    location: 'Zürich, Switzerland',
+    period: 'September 2026 to Present',
+    type: 'research',
+    typeLabel: 'Research',
+    logoFallback: 'ASL',
+    logo: {
+      src: getImage('Experience/AgenticSystemsLab/Agentic_Systems_Lab_Mark.webp'),
+      alt: 'Agentic Systems Lab aperture mark',
+      href: 'https://www.agenticsystemslab.org/',
+    },
+    mediaLinks: [
+      {
+        src: getImage('Experience/AgenticSystemsLab/Agentic_Systems_Lab_Logo.svg'),
+        alt: 'Official Agentic Systems Lab wordmark',
+        href: 'https://www.agenticsystemslab.org/',
+        fit: 'contain',
+      },
+      {
+        src: getImage('Experience/AgenticSystemsLab/ETH_Zurich_Campus.webp'),
+        alt: 'ETH Zürich main building and city campus',
+        href: 'https://www.agenticsystemslab.org/',
+      },
+    ],
+    bullets: [
+      '**Agentic AI systems:** Technical experimentation and research on agentic systems, their architectures, and evaluation in real-world environments.',
+      '**Security and trustworthiness:** Work across AI security, safety, reliability, and robustness, including the tools, permissions, context, memory, execution, and human-control boundaries of autonomous systems.',
+      '**Real-world deployment:** Study of how autonomous systems plan, use tools, execute multi-step workflows, and can be evaluated for trustworthy deployment beyond model-only behavior.',
+    ],
+  },
+  {
     role: 'Security Research Intern',
     org: 'Huawei Research, Data and Privacy Protection Lab',
     employmentType: 'Full-time',
     location: 'Düsseldorf, North Rhine-Westphalia, Germany · On-site',
-    period: 'February 2026 to Present',
+    period: 'February 2026 to August 2026',
     duration: '7 months',
     type: 'employment',
     typeLabel: 'Internship',
@@ -265,81 +293,12 @@ const experienceEntries = [
       },
     ],
     bullets: [
-      '**Privacy-enhancing technologies:** I research data minimization, anonymous authentication, secure credentials, and privacy-preserving, policy-scoped authorization at Huawei Research, Data and Privacy Protection Lab.',
+      '**Privacy-enhancing technologies:** I researched data minimization, anonymous authentication, secure credentials, and privacy-preserving, policy-scoped authorization at Huawei Research, Data and Privacy Protection Lab.',
       '**Policy-based anonymous tokens:** For my Master’s thesis, I specified, implemented, and evaluated a protocol under a post-quantum security target. The goal is least-disclosure authorization, unlinkability, and local derivation of policy tokens, rather than cryptography in isolation.',
       '**Application to Agentic AI workflows:** I designed an authorization architecture in which trusted host components mediate model-proposed tool calls and select among anonymous, identity-bound, and step-up authorization for tools, APIs, and MCP servers. The architecture is analyzed, not deployed or benchmarked end to end.',
       '**Measured trade-offs:** At the evaluated endpoint, the policy-bound construction added 16.8% client redemption time including local derivation, 22.4% proof size, and 16.4% verifier time. These are artifact-level results rather than an end-to-end deployment benchmark.',
       '**Operational cost model:** In an illustrative same-primitive comparison, one tag-independent master credential became cheaper than repeated ordinary-token issuance from two policy-token uses onward, at 1,040.052 ms versus 1,264.948 ms for two uses.',
       '**Research paper:** I co-authored *A Post-Quantum-Compatible Generic Construction of Policy-Based Anonymous Tokens*, submitted to PKC 2027, covering correctness, freshness, unforgeability, and unlinkability under the stated building-block assumptions.',
-    ],
-  },
-  {
-    role: 'Agentic AI Security Initiative Member',
-    org: 'OWASP GenAI Security Project',
-    location: 'Remote',
-    period: 'July 2026 to Present',
-    duration: '2 months',
-    type: 'community',
-    typeLabel: 'Initiative',
-    logoFallback: 'OWASP',
-    logo: {
-      src: getImage('Experience/OWASP/OWASP_GenAI_Logo.webp'),
-      alt: 'OWASP GenAI Security Project logo',
-      href: 'https://genai.owasp.org/',
-    },
-    mediaLinks: [
-      {
-        src: getImage('Experience/OWASP/Agentic_Architectures.webp'),
-        alt: 'OWASP GenAI Security Project Top 10 for Agentic Applications',
-        href: 'https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/',
-      },
-      {
-        src: getImage('Experience/OWASP/OWASP_GenAI_Brand.webp'),
-        alt: 'Official OWASP GenAI Security Project brand',
-        href: 'https://genai.owasp.org/branding/',
-        fit: 'contain',
-        surface: 'light',
-      },
-    ],
-    bullets: [
-      '**Initiative membership:** I participate in the OWASP GenAI Security Project with a focus on its Agentic AI Security Initiative.',
-      '**Initiative scope:** The community develops open guidance around risks and mitigations for LLM applications, autonomous agents, memory, tools, APIs, MCP integrations, multi-step workflows, governance, testing, and secure deployment.',
-      '**Professional direction:** I joined to follow current agentic-security risks, learn from practitioners, and participate in the community around open threat guidance for agentic systems.',
-    ],
-  },
-  {
-    role: 'Technical Operations & Partnerships',
-    org: 'Mu Nu Chapter of IEEE-Eta Kappa Nu',
-    location: 'Turin, Piedmont, Italy · On-site',
-    period: 'April 2025 to June 2026',
-    duration: '1 year 3 months',
-    type: 'operations',
-    logoFallback: 'Mu Nu',
-    logo: {
-      src: getImage('Experience/MuNu/MuNu_Logo.webp'),
-      alt: 'Mu Nu chapter logo',
-      href: 'https://hkn.ieee.org/chapters/list-of-chapters/',
-    },
-    mediaLinks: [
-      {
-        src: getImage('Experience/MuNu/Turin.webp'),
-        alt: 'Turin and Mu Nu chapter context',
-        href: 'https://www.dauin.polito.it/en/news/(idnews)/22552',
-      },
-      {
-        src: getImage('Experience/MuNu/MuNu_Img.webp'),
-        alt: 'Mu Nu chapter page',
-        href: 'https://hkn.ieee.org/hkn-chapters/all-chapters/mu-nu-chapter',
-      },
-    ],
-    bullets: [
-      'Contributing to the **Mu Nu Chapter of IEEE-Eta Kappa Nu** (IEEE-HKN), supporting technical operations, event organization, and collaboration with industry partners.',
-      'My work focuses on the technical and organizational side of the chapter’s activities, helping create events and initiatives that connect students with the engineering community.',
-      'Coordinated technical infrastructure, logistics, and on-site support for 5+ STEM events with 150 to 250 participants.',
-      'Supported university and industry events and initiatives involving companies including ARM, NXP, and STMicroelectronics.',
-      'Assisted with event infrastructure, technical setup, and real-time operational support.',
-      'In 2025, I represented Mu Nu at the **IEEE-HKN International Hackathon**, where our team won **1st place internationally** with **Budget HQ**.',
-      'Budget HQ is a full-stack financial management platform for IEEE-HKN chapters. I contributed to its development and secure design, including TOTP-based 2FA, JWT sessions with HTTP-only cookies, RBAC, parameterized PostgreSQL queries, and Dockerized deployment.',
     ],
   },
   {
@@ -380,6 +339,80 @@ const experienceEntries = [
 
 export const experience = withCardImageMeta(experienceEntries);
 
+const leadershipEntries = [
+  {
+    role: 'Agentic AI Security Initiative Member',
+    org: 'OWASP GenAI Security Project',
+    location: 'Remote',
+    period: 'July 2026 to Present',
+    duration: '2 months',
+    type: 'community',
+    typeLabel: 'Initiative',
+    logoFallback: 'OWASP',
+    logo: {
+      src: getImage('Leadership/OWASP/OWASP_GenAI_Logo.webp'),
+      alt: 'OWASP GenAI Security Project logo',
+      href: 'https://genai.owasp.org/',
+    },
+    mediaLinks: [
+      {
+        src: getImage('Leadership/OWASP/Agentic_Architectures.webp'),
+        alt: 'OWASP GenAI Security Project Top 10 for Agentic Applications',
+        href: 'https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/',
+      },
+      {
+        src: getImage('Leadership/OWASP/OWASP_GenAI_Brand.webp'),
+        alt: 'Official OWASP GenAI Security Project brand',
+        href: 'https://genai.owasp.org/branding/',
+        fit: 'contain',
+        surface: 'light',
+      },
+    ],
+    bullets: [
+      '**Initiative membership:** I participate in the OWASP GenAI Security Project with a focus on its Agentic AI Security Initiative.',
+      '**Initiative scope:** The community develops open guidance around risks and mitigations for LLM applications, autonomous agents, memory, tools, APIs, MCP integrations, multi-step workflows, governance, testing, and secure deployment.',
+      '**Professional direction:** I joined to follow current agentic-security risks, learn from practitioners, and participate in the community around open threat guidance for agentic systems.',
+    ],
+  },
+  {
+    role: 'Technical Operations & Partnerships',
+    org: 'Mu Nu Chapter of IEEE-Eta Kappa Nu',
+    location: 'Turin, Piedmont, Italy · On-site',
+    period: 'April 2025 to June 2026',
+    duration: '1 year 3 months',
+    type: 'operations',
+    logoFallback: 'Mu Nu',
+    logo: {
+      src: getImage('Leadership/MuNu/MuNu_Logo.webp'),
+      alt: 'Mu Nu chapter logo',
+      href: 'https://hkn.ieee.org/chapters/list-of-chapters/',
+    },
+    mediaLinks: [
+      {
+        src: getImage('Leadership/MuNu/Turin.webp'),
+        alt: 'Turin and Mu Nu chapter context',
+        href: 'https://www.dauin.polito.it/en/news/(idnews)/22552',
+      },
+      {
+        src: getImage('Leadership/MuNu/MuNu_Img.webp'),
+        alt: 'Mu Nu chapter page',
+        href: 'https://hkn.ieee.org/hkn-chapters/all-chapters/mu-nu-chapter',
+      },
+    ],
+    bullets: [
+      'Contributing to the **Mu Nu Chapter of IEEE-Eta Kappa Nu** (IEEE-HKN), supporting technical operations, event organization, and collaboration with industry partners.',
+      'My work focuses on the technical and organizational side of the chapter’s activities, helping create events and initiatives that connect students with the engineering community.',
+      'Coordinated technical infrastructure, logistics, and on-site support for 5+ STEM events with 150 to 250 participants.',
+      'Supported university and industry events and initiatives involving companies including ARM, NXP, and STMicroelectronics.',
+      'Assisted with event infrastructure, technical setup, and real-time operational support.',
+      'In 2025, I represented Mu Nu at the **IEEE-HKN International Hackathon**, where our team won **1st place internationally** with **Budget HQ**.',
+      'Budget HQ is a full-stack financial management platform for IEEE-HKN chapters. I contributed to its development and secure design, including TOTP-based 2FA, JWT sessions with HTTP-only cookies, RBAC, parameterized PostgreSQL queries, and Dockerized deployment.',
+    ],
+  },
+];
+
+export const leadership = withCardImageMeta(leadershipEntries);
+
 const educationEntries = [
   {
     degree: 'Master of Science, Cybersecurity Engineering',
@@ -407,7 +440,7 @@ const educationEntries = [
       '**Systems security research:** Triaged 60 eBPF vulnerability patches and analyzed five Linux 6.8 cases from source to runtime, confirming one verifier taint-tracking bypass and one bounded 54-byte intra-packet overflow without claiming kernel RCE or privilege escalation.',
       '**AI for cybersecurity:** Trained and evaluated neural, graph, sequence, anomaly-detection, and transformer pipelines. Selected results include 0.82 test macro F1 for the strongest malware models, 92% anomaly recall, and a shortcut-learning test in which Brute Force recall fell from 94% to 5% after one destination-port pattern changed.',
       '**Applied security engineering:** Built work across secure web authorization, VPN architectures, GNSS spoofing analysis, digital forensics, QEMU emulation, FreeRTOS, MPU concepts, and ARM Cortex-M systems.',
-      '**Master’s research at Huawei:** Researching policy-based anonymous tokens for privacy-preserving authorization at Huawei Research, Data and Privacy Protection Lab. The work covers scoped policy, quota, endpoint, and tool-call checks, and studies how the privacy-enhancing technology can be applied to authorization in Agentic AI workflows.',
+      '**Master’s research at Huawei:** Researched policy-based anonymous tokens for privacy-preserving authorization at Huawei Research, Data and Privacy Protection Lab. The work covered scoped policy, quota, endpoint, and tool-call checks, and studied how the privacy-enhancing technology could be applied to authorization in Agentic AI workflows.',
     ],
     courses: [
       { name: 'Information Systems Security', code: '02TYMUV', grade: '29/30' },
@@ -614,12 +647,3 @@ const achievementEntries = [
 ];
 
 export const achievements = withCardImageMeta(achievementEntries);
-
-export const extracurriculars = [
-  {
-    title: 'IEEE-HKN Honor Society, Mu Nu Chapter',
-    period: 'April 2025 - Present',
-    details:
-      'Member with organisational responsibilities focused on technical operations, partner coordination, logistics, fundraising, and infrastructure support for chapter events.',
-  },
-];

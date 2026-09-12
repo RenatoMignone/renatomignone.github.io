@@ -4,7 +4,9 @@ import Sidebar from './components/Sidebar';
 import Tabs from './components/Tabs';
 import About from './components/About';
 import Blog from './components/Blog';
+import BlogPost from './components/BlogPost';
 import Experience from './components/Experience';
+import LeadershipCommunity from './components/LeadershipCommunity';
 import ProjectList from './components/ProjectList';
 import Education from './components/Education';
 import Achievements from './components/Achievements';
@@ -16,10 +18,11 @@ import {
   aboutBanner,
   skillGroups,
   experience,
+  leadership,
   education,
   achievements,
-  extracurriculars,
 } from './data/content';
+import { blogPostBySlug, blogPosts } from './data/blog';
 import { projects } from './data/projects';
 
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
@@ -27,16 +30,19 @@ const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
 const tabs = [
   { key: 'about', label: 'Home', href: '/' },
   { key: 'experience', label: 'Experience', href: '/experience/' },
+  { key: 'leadership', label: 'Leadership & Community', href: '/leadership-community/' },
   { key: 'projects', label: 'Projects', href: '/projects/' },
   { key: 'education', label: 'Education', href: '/education/' },
   { key: 'achievements', label: 'Awards & Hackathons', href: '/achievements/' },
+  { key: 'blog', label: 'Blog', href: '/blog/' },
 ];
 
-const validTabKeys = new Set([...tabs.map((tab) => tab.key), 'blog']);
+const validTabKeys = new Set(tabs.map((tab) => tab.key));
 
 const tabPathByKey = {
   about: '/',
   experience: '/experience/',
+  leadership: '/leadership-community/',
   projects: '/projects/',
   education: '/education/',
   achievements: '/achievements/',
@@ -61,6 +67,10 @@ const projectKeyByPath = {
   '/projects/AgentKit_SEO/': 'VitaeContext',
 };
 
+const blogPostPathBySlug = Object.fromEntries(
+  blogPosts.map((post) => [post.slug, `/blog/${encodeURIComponent(post.slug)}/`])
+);
+
 const siteUrl = 'https://renatomignone.github.io';
 const defaultRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const defaultSocialImage = `${siteUrl}/og-preview.png?v=5`;
@@ -70,28 +80,41 @@ const headByTab = {
   about: {
     title: 'Renato Mignone | Security Engineer',
     description:
-      'Portfolio of Renato Mignone, a security engineer with experience in systems security, AI-driven threat detection, and privacy-preserving authorization, building toward secure agentic AI systems.',
+      'Portfolio of Renato Mignone, a security engineer focused on secure agentic AI systems and currently working with the ETH Agentic Systems Lab.',
     canonical: 'https://renatomignone.github.io/',
     ogTitle: 'Renato Mignone - Security Engineer',
     ogDescription:
-      'Security engineering experience across systems security, AI-driven threat detection, and privacy-preserving authorization, with a growing focus on agentic AI security.',
+      'Security research and engineering for secure agentic AI systems, with current work at the ETH Agentic Systems Lab and previous research at Huawei Research.',
     ogUrl: 'https://renatomignone.github.io/',
     twitterTitle: 'Renato Mignone - Security Engineer',
     twitterDescription:
-      'Security engineering experience across systems security, AI-driven threat detection, and privacy-preserving authorization, with a growing focus on agentic AI security.',
+      'Security research and engineering for secure agentic AI systems, with current work at the ETH Agentic Systems Lab and previous research at Huawei Research.',
   },
   experience: {
     title: 'Experience | Renato Mignone',
     description:
-      'Experience in privacy-preserving authorization at Huawei Research, OWASP Agentic AI Security Initiative membership, IEEE-HKN operations, and software-security research.',
+      'Current agentic AI systems research with the ETH Agentic Systems Lab, following privacy-preserving authorization research at Huawei and earlier software-security research.',
     canonical: 'https://renatomignone.github.io/experience/',
     ogTitle: 'Experience | Renato Mignone',
     ogDescription:
-      'Security engineering and research experience spanning privacy-preserving authorization, agentic AI security, technical operations, and software behavior analysis.',
+      'Research experience spanning agentic AI systems at ETH, privacy-preserving authorization at Huawei Research, and software behavior analysis.',
     ogUrl: 'https://renatomignone.github.io/experience/',
     twitterTitle: 'Experience | Renato Mignone',
     twitterDescription:
-      'Security engineering and research experience spanning privacy-preserving authorization, agentic AI security, technical operations, and software behavior analysis.',
+      'Research experience spanning agentic AI systems at ETH, privacy-preserving authorization at Huawei Research, and software behavior analysis.',
+  },
+  leadership: {
+    title: 'Leadership & Community | Renato Mignone',
+    description:
+      'Technical initiatives and community work with the OWASP GenAI Security Project and IEEE-Eta Kappa Nu.',
+    canonical: 'https://renatomignone.github.io/leadership-community/',
+    ogTitle: 'Leadership & Community | Renato Mignone',
+    ogDescription:
+      'Leadership, technical initiatives, and research-community involvement across agentic AI systems, AI security, and engineering communities.',
+    ogUrl: 'https://renatomignone.github.io/leadership-community/',
+    twitterTitle: 'Leadership & Community | Renato Mignone',
+    twitterDescription:
+      'Leadership, technical initiatives, and research-community involvement across agentic AI systems, AI security, and engineering communities.',
   },
   projects: {
     title: 'Projects | Renato Mignone',
@@ -135,16 +158,15 @@ const headByTab = {
   blog: {
     title: 'Blog | Renato Mignone',
     description:
-      'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
+      'Notes on agentic AI, AI security, safety, autonomous systems, cybersecurity research, and technical experiments.',
     canonical: 'https://renatomignone.github.io/blog/',
-    robots: 'noindex, follow, noarchive',
     ogTitle: 'Blog | Renato Mignone',
     ogDescription:
-      'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
+      'Notes on agentic AI, AI security, safety, autonomous systems, cybersecurity research, and technical experiments.',
     ogUrl: 'https://renatomignone.github.io/blog/',
     twitterTitle: 'Blog | Renato Mignone',
     twitterDescription:
-      'Technical writing on cybersecurity, applied cryptography, post-quantum protocols, AI security research, and systems engineering.',
+      'Notes on agentic AI, AI security, safety, autonomous systems, cybersecurity research, and technical experiments.',
   },
   notfound: {
     title: '404 | Page Not Found | Renato Mignone',
@@ -172,42 +194,68 @@ function getProjectKeyFromPath(pathname) {
   return projectKeyByPath[normalizedPath] || null;
 }
 
+function getBlogPostSlugFromPath(pathname) {
+  const normalizedPath = normalizePathname(pathname);
+  const match = normalizedPath.match(/^\/blog\/([^/]+)\/$/);
+
+  if (!match) {
+    return null;
+  }
+
+  const slug = decodeURIComponent(match[1]);
+  return blogPostBySlug[slug] ? slug : null;
+}
+
 function getNavigationStateFromLocation(pathname, search) {
   const normalizedPath = normalizePathname(pathname);
   const params = new URLSearchParams(search || '');
   const queryTab = params.get('tab');
 
   if (normalizedPath === '/' && queryTab && validTabKeys.has(queryTab)) {
-    return { activeTab: queryTab, projectKey: null };
+    return { activeTab: queryTab, projectKey: null, blogPostSlug: null };
   }
 
   const projectKey = getProjectKeyFromPath(normalizedPath);
+  const blogPostSlug = getBlogPostSlugFromPath(normalizedPath);
 
   if (projectKey) {
     return {
       activeTab: 'projects',
       projectKey,
+      blogPostSlug: null,
+    };
+  }
+
+  if (blogPostSlug) {
+    return {
+      activeTab: 'blog',
+      projectKey: null,
+      blogPostSlug,
     };
   }
 
   if (normalizedPath.startsWith('/projects/')) {
     if (normalizedPath === '/projects/') {
-      return { activeTab: 'projects', projectKey: null };
+      return { activeTab: 'projects', projectKey: null, blogPostSlug: null };
     }
-    return { activeTab: 'notfound', projectKey: null };
+    return { activeTab: 'notfound', projectKey: null, blogPostSlug: null };
+  }
+
+  if (normalizedPath.startsWith('/blog/') && normalizedPath !== '/blog/') {
+    return { activeTab: 'notfound', projectKey: null, blogPostSlug: null };
   }
 
   const pathTab = tabKeyByPath[normalizedPath];
 
   if (pathTab && validTabKeys.has(pathTab)) {
-    return { activeTab: pathTab, projectKey: null };
+    return { activeTab: pathTab, projectKey: null, blogPostSlug: null };
   }
 
   if (normalizedPath === '/') {
-    return { activeTab: 'about', projectKey: null };
+    return { activeTab: 'about', projectKey: null, blogPostSlug: null };
   }
 
-  return { activeTab: 'notfound', projectKey: null };
+  return { activeTab: 'notfound', projectKey: null, blogPostSlug: null };
 }
 
 function stripMarkdown(value) {
@@ -237,13 +285,35 @@ function getPersonSchema() {
     url: `${siteUrl}/`,
     image: profile.avatarUrl || `${siteUrl}/og-preview.png`,
     jobTitle: 'Security Engineer',
-    description:
-      'Security engineer with experience in systems security, AI-driven threat detection, and privacy-preserving authorization, building toward secure agentic AI systems.',
-    affiliation: {
+    description: profile.currentRole,
+    worksFor: {
       '@type': 'Organization',
-      name: 'Huawei',
-      url: 'https://www.huawei.com/',
+      '@id': 'https://www.agenticsystemslab.org/#organization',
+      name: 'ETH Agentic Systems Lab',
+      url: 'https://www.agenticsystemslab.org/',
     },
+    hasOccupation: [
+      {
+        '@type': 'Role',
+        startDate: '2026-09',
+        hasOccupation: {
+          '@type': 'Occupation',
+          name: 'Agentic AI systems research',
+          description: 'Research and technical experimentation with the ETH Agentic Systems Lab.',
+        },
+      },
+      {
+        '@type': 'Role',
+        startDate: '2026-02',
+        endDate: '2026-08',
+        hasOccupation: {
+          '@type': 'Occupation',
+          name: 'Security Research Intern',
+          description:
+            "Privacy-enhancing technologies and privacy-preserving authorization at Huawei Research's Data and Privacy Protection Lab.",
+        },
+      },
+    ],
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Politecnico di Torino',
@@ -281,8 +351,8 @@ function getBreadcrumbSchema(items) {
   };
 }
 
-function getPageSchemas(activeTab, selectedProject, pageHead, projectDetailDescription) {
-  if (activeTab === 'notfound' || activeTab === 'blog') {
+function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, projectDetailDescription) {
+  if (activeTab === 'notfound') {
     return [];
   }
 
@@ -332,8 +402,35 @@ function getPageSchemas(activeTab, selectedProject, pageHead, projectDetailDescr
     ];
   }
 
+  if (activeTab === 'blog' && selectedBlogPost) {
+    const postUrl = pageHead.canonical;
+    return [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${siteUrl}/` },
+        { name: 'Blog', url: `${siteUrl}/blog/` },
+        { name: selectedBlogPost.title, url: postUrl },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        '@id': `${postUrl}#blog-posting`,
+        headline: selectedBlogPost.title,
+        description: selectedBlogPost.description,
+        datePublished: selectedBlogPost.date,
+        url: postUrl,
+        keywords: selectedBlogPost.tags.join(', '),
+        author: {
+          '@id': `${siteUrl}/#renato-mignone`,
+        },
+        isPartOf: {
+          '@id': `${siteUrl}/#website`,
+        },
+      },
+    ];
+  }
+
   const sectionLabel = tabs.find((tab) => tab.key === activeTab)?.label || pageHead.title;
-  const pageType = activeTab === 'projects' ? 'CollectionPage' : 'WebPage';
+  const pageType = activeTab === 'projects' || activeTab === 'blog' ? 'CollectionPage' : 'WebPage';
 
   return [
     getBreadcrumbSchema([
@@ -377,6 +474,18 @@ export default function App() {
 
     return projectKey ? projectByKey[projectKey] || null : null;
   });
+  const [selectedBlogPost, setSelectedBlogPost] = useState(() => {
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+    const { blogPostSlug } = getNavigationStateFromLocation(
+      window.location.pathname,
+      window.location.search
+    );
+
+    return blogPostSlug ? blogPostBySlug[blogPostSlug] || null : null;
+  });
   const [isProjectDetailReady, setIsProjectDetailReady] = useState(() => {
     if (typeof window === 'undefined') {
       return true;
@@ -409,13 +518,14 @@ export default function App() {
 
   useEffect(() => {
     function handlePopState() {
-      const { activeTab: nextTab, projectKey } = getNavigationStateFromLocation(
+      const { activeTab: nextTab, projectKey, blogPostSlug } = getNavigationStateFromLocation(
         window.location.pathname,
         window.location.search
       );
 
       setActiveTab(nextTab);
       setSelectedProject(projectKey ? projectByKey[projectKey] || null : null);
+      setSelectedBlogPost(blogPostSlug ? blogPostBySlug[blogPostSlug] || null : null);
     }
 
     window.addEventListener('popstate', handlePopState);
@@ -455,13 +565,15 @@ export default function App() {
     const targetPath =
       activeTab === 'projects' && selectedProject
         ? projectPathByKey[selectedProject.key] || `/projects/${encodeURIComponent(selectedProject.key)}/`
-        : tabPathByKey[activeTab] || '/';
+        : activeTab === 'blog' && selectedBlogPost
+          ? blogPostPathBySlug[selectedBlogPost.slug] || `/blog/${encodeURIComponent(selectedBlogPost.slug)}/`
+          : tabPathByKey[activeTab] || '/';
     const normalizedPath = normalizePathname(window.location.pathname);
 
     if (normalizedPath !== targetPath || window.location.search) {
       window.history.replaceState({}, '', targetPath);
     }
-  }, [activeTab, selectedProject]);
+  }, [activeTab, selectedProject, selectedBlogPost]);
 
   function handleTabChange(nextTab) {
     if (!validTabKeys.has(nextTab)) {
@@ -470,15 +582,27 @@ export default function App() {
 
     setActiveTab(nextTab);
     setSelectedProject(null);
+    setSelectedBlogPost(null);
   }
 
   function handleProjectSelect(project) {
     setActiveTab('projects');
     setSelectedProject(project);
+    setSelectedBlogPost(null);
   }
 
   function handleProjectBack() {
     setSelectedProject(null);
+  }
+
+  function handleBlogPostSelect(post) {
+    setActiveTab('blog');
+    setSelectedProject(null);
+    setSelectedBlogPost(post);
+  }
+
+  function handleBlogPostBack() {
+    setSelectedBlogPost(null);
   }
 
   const handleProjectDetailReady = useCallback(() => {
@@ -492,6 +616,10 @@ export default function App() {
   const projectDetailDescription = stripMarkdown(
     selectedProject?.summary || selectedProject?.preview || headByTab.projects.description
   );
+
+  const blogPostCanonical = selectedBlogPost
+    ? `${siteUrl}${blogPostPathBySlug[selectedBlogPost.slug] || `/blog/${encodeURIComponent(selectedBlogPost.slug)}/`}`
+    : '';
 
   const pageHead =
     activeTab === 'projects' && selectedProject
@@ -512,8 +640,28 @@ export default function App() {
         twitterImage: selectedProject.previewImage || defaultSocialImage,
         twitterImageAlt: selectedProject.previewImageAlt || `${selectedProject.name} project preview`,
       }
-      : headByTab[activeTab] || headByTab.about;
-  const pageSchemas = getPageSchemas(activeTab, selectedProject, pageHead, projectDetailDescription);
+      : activeTab === 'blog' && selectedBlogPost
+        ? {
+          title: `${selectedBlogPost.title} | Renato Mignone`,
+          description: selectedBlogPost.description,
+          canonical: blogPostCanonical,
+          ogTitle: `${selectedBlogPost.title} | Renato Mignone`,
+          ogDescription: selectedBlogPost.description,
+          ogUrl: blogPostCanonical,
+          ogType: 'article',
+          twitterTitle: `${selectedBlogPost.title} | Renato Mignone`,
+          twitterDescription: selectedBlogPost.description,
+          publishedTime: selectedBlogPost.date,
+          keywords: selectedBlogPost.tags.join(', '),
+        }
+        : headByTab[activeTab] || headByTab.about;
+  const pageSchemas = getPageSchemas(
+    activeTab,
+    selectedProject,
+    selectedBlogPost,
+    pageHead,
+    projectDetailDescription
+  );
 
   return (
     <div className="relative min-h-screen bg-bgBase transition-colors duration-200">
@@ -529,6 +677,8 @@ export default function App() {
         {pageHead.ogTitle && <meta property="og:title" content={pageHead.ogTitle} />}
         {pageHead.ogDescription && <meta property="og:description" content={pageHead.ogDescription} />}
         {pageHead.ogUrl && <meta property="og:url" content={pageHead.ogUrl} />}
+        {pageHead.publishedTime && <meta property="article:published_time" content={pageHead.publishedTime} />}
+        {pageHead.keywords && <meta name="keywords" content={pageHead.keywords} />}
         <meta property="og:image" content={pageHead.ogImage || defaultSocialImage} />
         <meta property="og:image:width" content={String(pageHead.ogImageWidth || 1200)} />
         <meta property="og:image:height" content={String(pageHead.ogImageHeight || 630)} />
@@ -539,7 +689,7 @@ export default function App() {
         <meta name="twitter:image" content={pageHead.twitterImage || defaultSocialImage} />
         <meta name="twitter:image:alt" content={pageHead.twitterImageAlt || defaultSocialImageAlt} />
         {pageSchemas.map((schema, index) => (
-          <script key={`json-ld-${activeTab}-${selectedProject?.key || 'page'}-${index}`} type="application/ld+json">
+          <script key={`json-ld-${activeTab}-${selectedProject?.key || selectedBlogPost?.slug || 'page'}-${index}`} type="application/ld+json">
             {serializeJsonLd(schema)}
           </script>
         ))}
@@ -562,8 +712,14 @@ export default function App() {
                   onProjectSelect={handleProjectSelect}
                 />
               )}
-              {activeTab === 'blog' && <Blog />}
+              {activeTab === 'blog' && !selectedBlogPost && (
+                <Blog posts={blogPosts} onSelect={handleBlogPostSelect} />
+              )}
+              {activeTab === 'blog' && selectedBlogPost && (
+                <BlogPost post={selectedBlogPost} onBack={handleBlogPostBack} />
+              )}
               {activeTab === 'experience' && <Experience items={experience} />}
+              {activeTab === 'leadership' && <LeadershipCommunity items={leadership} />}
               {activeTab === 'projects' && !selectedProject && (
                 <ProjectList projects={projects} onSelect={handleProjectSelect} />
               )}
@@ -583,10 +739,7 @@ export default function App() {
               )}
               {activeTab === 'achievements' && (
                 <div className="section-space">
-                  <Achievements
-                    achievements={achievements}
-                    extracurriculars={extracurriculars}
-                  />
+                  <Achievements achievements={achievements} />
                 </div>
               )}
               {activeTab === 'notfound' && <NotFound />}

@@ -14,6 +14,18 @@ const projectRoutes = fs
   .map((entry) => `/projects/${entry.name}/`)
   .sort();
 
+const blogContentDir = path.join(process.cwd(), 'src/content/blog');
+const blogRoutes = fs
+  .readdirSync(blogContentDir, { withFileTypes: true })
+  .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+  .map((entry) => {
+    const source = fs.readFileSync(path.join(blogContentDir, entry.name), 'utf8');
+    const slug = source.match(/^slug:\s*["']?([^\s"']+)["']?\s*$/m)?.[1]
+      || entry.name.replace(/\.md$/i, '');
+    return `/blog/${encodeURIComponent(slug)}/`;
+  })
+  .sort();
+
 export default defineConfig({
   base: '/',
   build: {
@@ -37,10 +49,12 @@ export default defineConfig({
         '/',
         '/404/',
         '/experience/',
+        '/leadership-community/',
         '/projects/',
         '/education/',
         '/achievements/',
         '/blog/',
+        ...blogRoutes,
         ...projectRoutes,
       ],
       renderer: new Renderer({
