@@ -15,8 +15,10 @@ Current folders:
 - Education/PoliTo/
 - Education/Unisannio/
 - Experience/Huawei/
+- Experience/AgenticSystemsLab/
 - Experience/IEEE-HKN/
-- Experience/MuNu/
+- Leadership/OWASP/
+- Leadership/MuNu/
 
 Supported formats:
 

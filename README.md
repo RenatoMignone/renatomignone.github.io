@@ -11,9 +11,11 @@ The Projects section is markdown-driven: each project entry can load and render 
 - A responsive portfolio UI with tabbed sections:
 	- About
 	- Experience
+	- Leadership & Community
 	- Projects
 	- Education
 	- Achievements
+	- Blog
 - A sidebar profile area with social links and avatar support.
 - A project browser with category filters and project detail view.
 - Markdown rendering for project documentation (GitHub-flavored markdown).
@@ -35,7 +37,9 @@ The Projects section is markdown-driven: each project entry can load and render 
 |  |- components/            # UI sections and layout components
 |  |- data/
 |  |  |- content.js          # profile, experience, education, achievements
+|  |  |- blog.js             # markdown blog discovery + frontmatter parsing
 |  |  |- projects.js         # project metadata + markdown loader
+|  |- content/blog/          # blog posts as Markdown files
 |  |- resources/Projects/    # bundled project README files
 |  |- App.jsx
 |  |- main.jsx
@@ -92,7 +96,8 @@ This file contains:
 - About text and skills
 - Experience entries
 - Education entries
-- Achievements and extracurriculars
+- Achievements
+- Leadership and community entries
 
 ### Update project cards/list
 
@@ -115,6 +120,32 @@ Add or replace README files under:
 - `src/resources/Projects/<ProjectFolder>/README.md`
 
 Markdown is imported at build time using `import.meta.glob(..., { eager: true, query: '?raw' })`.
+
+### Add a blog post
+
+Create a Markdown file under:
+
+- `src/content/blog/<slug>.md`
+
+Use this frontmatter shape before the article body:
+
+```md
+---
+title: A precise article title
+date: 2026-09-12
+description: A concise excerpt used on the Blog index and in page metadata.
+slug: article-slug
+tags:
+  - Agentic AI
+  - AI Security
+---
+
+## First heading
+
+Article content goes here.
+```
+
+The filename and `slug` should use lowercase words separated by hyphens. The build automatically adds `/blog/<slug>/` to prerendered routes and the sitemap. Blog images can be stored under `public/blog/` and referenced with absolute paths such as `/blog/example-image.webp`.
 
 ## Avatar / Profile Photo
 

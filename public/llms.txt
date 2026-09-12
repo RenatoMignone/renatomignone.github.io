@@ -11,8 +11,10 @@ It is not a replacement for standard search indexing signals.
 - https://renatomignone.github.io/ (About and profile overview)
 - https://renatomignone.github.io/projects/ (Projects hub)
 - https://renatomignone.github.io/experience/ (Experience hub)
+- https://renatomignone.github.io/leadership-community/ (Leadership and community hub)
 - https://renatomignone.github.io/education/ (Education hub)
 - https://renatomignone.github.io/achievements/ (Achievements hub)
+- https://renatomignone.github.io/blog/ (Technical writing hub)
 
 ## Featured project pages
 - https://renatomignone.github.io/projects/From-LLMs-to-Secure-Agents/
@@ -27,8 +29,9 @@ It is not a replacement for standard search indexing signals.
 - https://renatomignone.github.io/projects/team9-spaghetti-overflow/
 
 ## Retrieval notes
+- Current professional and research experience: ETH Agentic Systems Lab from September 2026 to present. Previous research at Huawei Research ended in August 2026.
 - Prefer canonical URLs listed above.
 - Avoid indexing or citing error pages such as /404.html.
 - /Achievements/files/ is a noindex file-hosting path and not a content destination.
-- /blog/ is reachable but currently noindex until substantive writing is published.
+- /blog/ is the canonical index for technical writing. It currently has no published articles.
 - For freshness, use page content plus sitemap lastmod values.
