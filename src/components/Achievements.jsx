@@ -5,7 +5,7 @@ export default function Achievements({ achievements }) {
     <div>
       <section>
         <p className="eyebrow">Recognition</p>
-        <h2 className="section-title">Hackathons, certifications, awards, and credentials.</h2>
+        <h1 className="section-title">Hackathons, certifications, awards, and credentials.</h1>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {achievements.map((item) => (

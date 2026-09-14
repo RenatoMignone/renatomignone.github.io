@@ -4,7 +4,6 @@ import Sidebar from './components/Sidebar';
 import Tabs from './components/Tabs';
 import About from './components/About';
 import Blog from './components/Blog';
-import BlogPost from './components/BlogPost';
 import Experience from './components/Experience';
 import LeadershipCommunity from './components/LeadershipCommunity';
 import ProjectList from './components/ProjectList';
@@ -26,6 +25,7 @@ import { blogPostBySlug, blogPosts } from './data/blog';
 import { projects } from './data/projects';
 
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
+const BlogPost = lazy(() => import('./components/BlogPost'));
 
 const tabs = [
   { key: 'about', label: 'Home', href: '/' },
@@ -78,15 +78,15 @@ const defaultSocialImageAlt = 'Renato Mignone security engineering portfolio pre
 
 const headByTab = {
   about: {
-    title: 'Renato Mignone | Security Engineer',
+    title: 'Renato Mignone | Agentic AI Security',
     description:
       'Portfolio of Renato Mignone, a security engineer focused on secure agentic AI systems and currently working with the ETH Agentic Systems Lab.',
     canonical: 'https://renatomignone.github.io/',
-    ogTitle: 'Renato Mignone - Security Engineer',
+    ogTitle: 'Renato Mignone | Agentic AI Security',
     ogDescription:
       'Security research and engineering for secure agentic AI systems, with current work at the ETH Agentic Systems Lab and previous research at Huawei Research.',
     ogUrl: 'https://renatomignone.github.io/',
-    twitterTitle: 'Renato Mignone - Security Engineer',
+    twitterTitle: 'Renato Mignone | Agentic AI Security',
     twitterDescription:
       'Security research and engineering for secure agentic AI systems, with current work at the ETH Agentic Systems Lab and previous research at Huawei Research.',
   },
@@ -277,70 +277,69 @@ function getIdentityLinks() {
 }
 
 function getPersonSchema() {
+  const profileImageUrl = profile.avatarUrl?.startsWith('http')
+    ? profile.avatarUrl
+    : `${siteUrl}${profile.avatarUrl}`;
+
   return {
-    '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id': `${siteUrl}/#renato-mignone`,
+    '@id': `${siteUrl}/#person`,
     name: profile.name,
     url: `${siteUrl}/`,
-    image: profile.avatarUrl || `${siteUrl}/og-preview.png`,
+    image: profileImageUrl || `${siteUrl}/og-preview.png`,
     jobTitle: 'Security Engineer',
-    description: profile.currentRole,
-    worksFor: {
-      '@type': 'Organization',
-      '@id': 'https://www.agenticsystemslab.org/#organization',
-      name: 'ETH Agentic Systems Lab',
-      url: 'https://www.agenticsystemslab.org/',
+    description:
+      'Security engineer focused on Agentic AI Security and secure agentic systems, currently working with the ETH Agentic Systems Lab.',
+    affiliation: {
+      '@id': `${siteUrl}/#agentic-systems-lab`,
     },
-    hasOccupation: [
-      {
-        '@type': 'Role',
-        startDate: '2026-09',
-        hasOccupation: {
-          '@type': 'Occupation',
-          name: 'Agentic AI systems research',
-          description: 'Research and technical experimentation with the ETH Agentic Systems Lab.',
-        },
-      },
-      {
-        '@type': 'Role',
-        startDate: '2026-02',
-        endDate: '2026-08',
-        hasOccupation: {
-          '@type': 'Occupation',
-          name: 'Security Research Intern',
-          description:
-            "Privacy-enhancing technologies and privacy-preserving authorization at Huawei Research's Data and Privacy Protection Lab.",
-        },
-      },
-    ],
     alumniOf: {
       '@type': 'CollegeOrUniversity',
-      name: 'Politecnico di Torino',
-      url: 'https://www.polito.it/',
+      name: 'Università degli Studi del Sannio-Benevento',
+      url: 'https://www.unisannio.it/',
     },
-    knowsAbout: skillGroups.flatMap((group) => [group.title, ...group.items]),
+    knowsAbout: [
+      'Agentic AI Security',
+      'Agentic AI Systems',
+      'Systems Security',
+      'AI for Cybersecurity',
+      'Privacy-Preserving Authorization',
+      'Security Research',
+    ],
     sameAs: getIdentityLinks(),
+    mainEntityOfPage: {
+      '@id': `${siteUrl}/#profile-page`,
+    },
   };
 }
 
 function getWebsiteSchema() {
   return {
-    '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${siteUrl}/#website`,
-    name: 'Renato Mignone Portfolio',
+    name: 'Renato Mignone',
     url: `${siteUrl}/`,
     inLanguage: 'en',
     publisher: {
-      '@id': `${siteUrl}/#renato-mignone`,
+      '@id': `${siteUrl}/#person`,
     },
+    about: {
+      '@id': `${siteUrl}/#person`,
+    },
+  };
+}
+
+function getLabSchema() {
+  return {
+    '@type': 'Organization',
+    '@id': `${siteUrl}/#agentic-systems-lab`,
+    name: 'Agentic Systems Lab',
+    url: 'https://www.agenticsystemslab.org/',
   };
 }
 
 function getBreadcrumbSchema(items) {
   return {
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
@@ -353,65 +352,74 @@ function getBreadcrumbSchema(items) {
 
 function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, projectDetailDescription) {
   if (activeTab === 'notfound') {
-    return [];
+    return null;
   }
 
   if (activeTab === 'about') {
-    return [
-      getPersonSchema(),
-      getWebsiteSchema(),
-      {
-        '@context': 'https://schema.org',
-        '@type': 'ProfilePage',
-        '@id': `${siteUrl}/#profile-page`,
-        name: pageHead.title,
-        url: pageHead.canonical,
-        description: pageHead.description,
-        mainEntity: {
-          '@id': `${siteUrl}/#renato-mignone`,
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ProfilePage',
+          '@id': `${siteUrl}/#profile-page`,
+          name: pageHead.title,
+          url: pageHead.canonical,
+          description: pageHead.description,
+          isPartOf: {
+            '@id': `${siteUrl}/#website`,
+          },
+          mainEntity: {
+            '@id': `${siteUrl}/#person`,
+          },
         },
-      },
-    ];
+        getPersonSchema(),
+        getLabSchema(),
+        getWebsiteSchema(),
+      ],
+    };
   }
 
   if (activeTab === 'projects' && selectedProject) {
     const projectUrl = pageHead.canonical;
-    return [
-      getBreadcrumbSchema([
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        getBreadcrumbSchema([
         { name: 'About', url: `${siteUrl}/` },
         { name: 'Projects', url: `${siteUrl}/projects/` },
         { name: selectedProject.name, url: projectUrl },
       ]),
       {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareSourceCode',
-        '@id': `${projectUrl}#software-source-code`,
+        '@type': 'CreativeWork',
+        '@id': `${projectUrl}#creative-work`,
         name: selectedProject.name,
         url: projectUrl,
         description: projectDetailDescription,
-        codeRepository: selectedProject.github,
+        sameAs: selectedProject.github,
         image: selectedProject.previewImage || defaultSocialImage,
         keywords: selectedProject.tags.join(', '),
         author: {
-          '@id': `${siteUrl}/#renato-mignone`,
+          '@id': `${siteUrl}/#person`,
         },
         isPartOf: {
           '@id': `${siteUrl}/#website`,
         },
       },
-    ];
+      ],
+    };
   }
 
   if (activeTab === 'blog' && selectedBlogPost) {
     const postUrl = pageHead.canonical;
-    return [
-      getBreadcrumbSchema([
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        getBreadcrumbSchema([
         { name: 'Home', url: `${siteUrl}/` },
         { name: 'Blog', url: `${siteUrl}/blog/` },
         { name: selectedBlogPost.title, url: postUrl },
       ]),
       {
-        '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         '@id': `${postUrl}#blog-posting`,
         headline: selectedBlogPost.title,
@@ -420,25 +428,27 @@ function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, 
         url: postUrl,
         keywords: selectedBlogPost.tags.join(', '),
         author: {
-          '@id': `${siteUrl}/#renato-mignone`,
+          '@id': `${siteUrl}/#person`,
         },
         isPartOf: {
           '@id': `${siteUrl}/#website`,
         },
       },
-    ];
+      ],
+    };
   }
 
   const sectionLabel = tabs.find((tab) => tab.key === activeTab)?.label || pageHead.title;
   const pageType = activeTab === 'projects' || activeTab === 'blog' ? 'CollectionPage' : 'WebPage';
 
-  return [
-    getBreadcrumbSchema([
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      getBreadcrumbSchema([
       { name: 'About', url: `${siteUrl}/` },
       { name: sectionLabel, url: pageHead.canonical },
     ]),
     {
-      '@context': 'https://schema.org',
       '@type': pageType,
       '@id': `${pageHead.canonical}#webpage`,
       name: pageHead.title,
@@ -448,10 +458,11 @@ function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, 
         '@id': `${siteUrl}/#website`,
       },
       about: {
-        '@id': `${siteUrl}/#renato-mignone`,
+        '@id': `${siteUrl}/#person`,
       },
     },
-  ];
+    ],
+  };
 }
 
 export default function App() {
@@ -498,6 +509,18 @@ export default function App() {
 
     return !(initialTab === 'projects' && projectKey);
   });
+  const [isBlogPostReady, setIsBlogPostReady] = useState(() => {
+    if (typeof window === 'undefined') {
+      return true;
+    }
+
+    const { activeTab: initialTab, blogPostSlug } = getNavigationStateFromLocation(
+      window.location.pathname,
+      window.location.search
+    );
+
+    return !(initialTab === 'blog' && blogPostSlug);
+  });
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -542,12 +565,23 @@ export default function App() {
   }, [activeTab, selectedProject]);
 
   useEffect(() => {
+    if (activeTab === 'blog' && selectedBlogPost) {
+      setIsBlogPostReady(false);
+      return;
+    }
+
+    setIsBlogPostReady(true);
+  }, [activeTab, selectedBlogPost]);
+
+  useEffect(() => {
     const rootElement = document.getElementById('root');
     if (!rootElement) {
       return;
     }
 
-    const isReadyForPrerender = !(activeTab === 'projects' && selectedProject && !isProjectDetailReady);
+    const isReadyForPrerender =
+      !(activeTab === 'projects' && selectedProject && !isProjectDetailReady)
+      && !(activeTab === 'blog' && selectedBlogPost && !isBlogPostReady);
 
     if (isReadyForPrerender) {
       rootElement.setAttribute('data-prerender-ready', 'true');
@@ -555,7 +589,7 @@ export default function App() {
     }
 
     rootElement.removeAttribute('data-prerender-ready');
-  }, [activeTab, selectedProject, isProjectDetailReady]);
+  }, [activeTab, selectedProject, selectedBlogPost, isProjectDetailReady, isBlogPostReady]);
 
   useEffect(() => {
     if (activeTab === 'notfound') {
@@ -607,6 +641,10 @@ export default function App() {
 
   const handleProjectDetailReady = useCallback(() => {
     setIsProjectDetailReady(true);
+  }, []);
+
+  const handleBlogPostReady = useCallback(() => {
+    setIsBlogPostReady(true);
   }, []);
 
   const projectDetailCanonical = selectedProject
@@ -671,7 +709,7 @@ export default function App() {
         <meta name="robots" content={pageHead.robots || defaultRobots} />
         <meta name="googlebot" content={pageHead.robots || defaultRobots} />
         {pageHead.canonical && <link rel="canonical" href={pageHead.canonical} />}
-        <meta property="og:site_name" content="Renato Mignone Portfolio" />
+        <meta property="og:site_name" content="Renato Mignone" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:type" content={pageHead.ogType || 'website'} />
         {pageHead.ogTitle && <meta property="og:title" content={pageHead.ogTitle} />}
@@ -688,11 +726,11 @@ export default function App() {
         {pageHead.twitterDescription && <meta name="twitter:description" content={pageHead.twitterDescription} />}
         <meta name="twitter:image" content={pageHead.twitterImage || defaultSocialImage} />
         <meta name="twitter:image:alt" content={pageHead.twitterImageAlt || defaultSocialImageAlt} />
-        {pageSchemas.map((schema, index) => (
-          <script key={`json-ld-${activeTab}-${selectedProject?.key || selectedBlogPost?.slug || 'page'}-${index}`} type="application/ld+json">
-            {serializeJsonLd(schema)}
+        {pageSchemas && (
+          <script key={`json-ld-${activeTab}-${selectedProject?.key || selectedBlogPost?.slug || 'page'}`} type="application/ld+json">
+            {serializeJsonLd(pageSchemas)}
           </script>
-        ))}
+        )}
       </Helmet>
 
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
@@ -716,7 +754,9 @@ export default function App() {
                 <Blog posts={blogPosts} onSelect={handleBlogPostSelect} />
               )}
               {activeTab === 'blog' && selectedBlogPost && (
-                <BlogPost post={selectedBlogPost} onBack={handleBlogPostBack} />
+                <Suspense fallback={<p className="text-sm text-textSecondary">Loading article...</p>}>
+                  <BlogPost post={selectedBlogPost} onBack={handleBlogPostBack} onReady={handleBlogPostReady} />
+                </Suspense>
               )}
               {activeTab === 'experience' && <Experience items={experience} />}
               {activeTab === 'leadership' && <LeadershipCommunity items={leadership} />}

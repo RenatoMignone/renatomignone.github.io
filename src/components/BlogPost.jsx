@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -12,7 +13,11 @@ function formatDate(date) {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
-export default function BlogPost({ post, onBack }) {
+export default function BlogPost({ post, onBack, onReady }) {
+  useEffect(() => {
+    onReady?.();
+  }, [onReady, post.slug]);
+
   return (
     <article className="section-space">
       <a

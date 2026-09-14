@@ -65,12 +65,6 @@ function generateSitemap() {
       changefreq: 'weekly',
       sources: ['src/components/Blog.jsx', 'src/components/BlogPost.jsx', 'src/data/blog.js'],
     },
-    {
-      url: '/inside-deepseek-harness/',
-      priority: 0.7,
-      changefreq: 'monthly',
-      sources: [],
-    },
   ];
 
   const projectsDir = path.join(process.cwd(), 'src/resources/Projects');

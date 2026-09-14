@@ -36,7 +36,6 @@ export default defineConfig({
         manualChunks: {
           react: ['react', 'react-dom', 'react-helmet-async'],
           markdown: ['react-markdown', 'remark-gfm', 'rehype-raw'],
-          syntax: ['react-syntax-highlighter'],
         },
       },
     },

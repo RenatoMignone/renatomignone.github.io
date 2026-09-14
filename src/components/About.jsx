@@ -42,7 +42,7 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
 
         <div className="hidden w-full lg:block">
           <div className="hero-portrait aspect-square overflow-hidden rounded-[2rem] border border-borderMain p-2">
-            <img src={profile.avatarUrl} alt={profile.avatarAlt} width={profile.avatarWidth} height={profile.avatarHeight} className="h-full w-full rounded-[1.55rem] object-cover" />
+            <img src={profile.avatarUrl} alt={profile.avatarAlt} width={profile.avatarWidth} height={profile.avatarHeight} fetchPriority="high" decoding="async" className="h-full w-full rounded-[1.55rem] object-cover" />
           </div>
         </div>
       </section>
@@ -59,10 +59,10 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
             </ReactMarkdown>
           ))}
           <div className="flex flex-wrap gap-5 pt-1">
-            <button onClick={() => onNavigate('experience')} className="text-link">View experience <Arrow /></button>
-            <button onClick={() => onNavigate('leadership')} className="text-link">Leadership & Community <Arrow /></button>
-            <button onClick={() => onNavigate('blog')} className="text-link">Blog <Arrow /></button>
-            <button onClick={() => onNavigate('education')} className="text-link">View education <Arrow /></button>
+            <a href="/experience/" onClick={(event) => { event.preventDefault(); onNavigate('experience'); }} className="text-link">View experience <Arrow /></a>
+            <a href="/leadership-community/" onClick={(event) => { event.preventDefault(); onNavigate('leadership'); }} className="text-link">Leadership & Community <Arrow /></a>
+            <a href="/blog/" onClick={(event) => { event.preventDefault(); onNavigate('blog'); }} className="text-link">Blog <Arrow /></a>
+            <a href="/education/" onClick={(event) => { event.preventDefault(); onNavigate('education'); }} className="text-link">View education <Arrow /></a>
           </div>
         </div>
       </section>
@@ -70,12 +70,12 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
       <section className="section-space border-t border-borderSubtle">
         <div className="section-heading">
           <div><p className="eyebrow">Selected projects</p><h2 className="section-title">Selected projects across agent systems and security research.</h2></div>
-          <button onClick={() => onNavigate('projects')} className="text-link">See all projects <Arrow /></button>
+          <a href="/projects/" onClick={(event) => { event.preventDefault(); onNavigate('projects'); }} className="text-link">See all projects <Arrow /></a>
         </div>
         <div className="mt-9 grid gap-4 lg:grid-cols-3">
           {featured.map((project) => (
             <article key={project.key} className="project-card group overflow-hidden rounded-2xl border border-borderMain transition hover:-translate-y-1 hover:border-accent">
-              <button onClick={() => onProjectSelect(project)} className="w-full text-left">
+              <a href={project.routePath || `/projects/${encodeURIComponent(project.key)}/`} onClick={(event) => { event.preventDefault(); onProjectSelect(project); }} className="block w-full text-left">
                 <div className={`aspect-[2/1] overflow-hidden border-b border-borderSubtle ${project.previewBg || (project.previewImageFit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated')}`}>
                   {project.previewImage ? <img src={project.previewImage} alt={project.previewImageAlt} className={`h-full w-full ${project.previewImageFit === 'contain' ? 'object-contain' : 'object-cover'}`} /> : <div className="project-fallback h-full"><span>{project.category}</span></div>}
                 </div>
@@ -84,7 +84,7 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
                   <h3 className="mt-3 text-lg font-semibold tracking-tight text-textPrimary">{project.name}</h3>
                   <p className="mt-2 line-clamp-3 text-sm leading-6 text-textSecondary">{project.summary?.replace(/\*\*/g, '')}</p>
                 </div>
-              </button>
+              </a>
             </article>
           ))}
         </div>

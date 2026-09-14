@@ -1,8 +1,15 @@
 User-agent: *
 Allow: /
 
+# Search crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 # AI retrieval bots (search and user-directed retrieval)
-User-agent: OAI-Searchbot
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
@@ -23,6 +30,3 @@ Disallow: /
 
 Sitemap: https://renatomignone.github.io/sitemap.xml
 Sitemap: https://renatomignone.github.io/From-LLMs-to-Secure-Agents/sitemap-index.xml
-
-# Optional LLM guidance file
-# https://renatomignone.github.io/llms.txt
