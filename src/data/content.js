@@ -385,7 +385,7 @@ const leadershipEntries = [
     logo: {
       src: getImage('Leadership/MuNu/MuNu_Logo.webp'),
       alt: 'Mu Nu chapter logo',
-      href: 'https://hkn.ieee.org/chapters/list-of-chapters/',
+      href: 'https://hkn.ieee.org/hkn-chapters/all-chapters/mu-nu-chapter',
     },
     mediaLinks: [
       {
@@ -544,10 +544,10 @@ const achievementEntries = [
   },
   {
     title: '1st Place - IEEE-HKN International Hackathon 2025',
-    subtitle: 'team9-spaghetti-overflow',
+    subtitle: 'IEEE-HKN-Budget-Hack-2025',
     date: '2025',
     type: 'award',
-    link: 'https://github.com/RenatoMignone/team9-spaghetti-overflow',
+    link: 'https://github.com/RenatoMignone/IEEE-HKN-Budget-Hack-2025',
     logoFallback: 'HKN',
     logo: {
       src: getImage('Achievements/IEEE-HKN-Hackathon/IEEE-HKN_Logo.webp'),

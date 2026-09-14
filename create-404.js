@@ -12,3 +12,20 @@ if (!fs.existsSync(prerenderedNotFoundPath)) {
 
 fs.copyFileSync(prerenderedNotFoundPath, notFoundPath);
 console.log('Prerendered 404 page published at dist/404.html');
+
+const legacyProjectAliases = [
+  {
+    source: path.join(process.cwd(), 'dist', 'projects', 'VitaeContext', 'index.html'),
+    target: path.join(process.cwd(), 'dist', 'projects', 'AgentKit_SEO', 'index.html'),
+  },
+];
+
+for (const alias of legacyProjectAliases) {
+  if (!fs.existsSync(alias.source)) {
+    throw new Error(`Cannot publish legacy project alias because ${alias.source} does not exist.`);
+  }
+
+  fs.mkdirSync(path.dirname(alias.target), { recursive: true });
+  fs.copyFileSync(alias.source, alias.target);
+  console.log(`Legacy project alias published at ${alias.target}`);
+}

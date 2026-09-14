@@ -211,11 +211,10 @@ The laboratory includes comprehensive monitoring capabilities:
 
 ### Implementation Guides
 - [GNS3 Academy](https://gns3.com/academy) - Network simulation best practices
-- [Cisco IOS Security Configuration Guide](https://www.cisco.com/c/en/us/support/docs/security/index.html)
+- [Cisco Security Technical Documentation](https://www.cisco.com/c/en/us/docs/technical-documentation/security.html)
 - [Docker Networking Documentation](https://docs.docker.com/network/)
 
 ### Security Standards
 - **NIST SP 800-77**: Guide to IPsec VPNs
 - **NIST SP 800-52**: Guidelines for the Selection and Use of Transport Layer Security
 - **ISO/IEC 27001**: Information Security Management Systems
-

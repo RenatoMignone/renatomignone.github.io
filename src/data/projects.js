@@ -56,7 +56,7 @@ function normalizeProjectPath(pathname) {
   return normalized;
 }
 
-function toGitHubRawReference(reference, github) {
+function toGitHubRawReference(reference, github, githubBranch = 'main') {
   const { pathname, search, hash } = splitReference(reference);
   const normalizedPath = normalizeProjectPath(pathname);
 
@@ -73,10 +73,10 @@ function toGitHubRawReference(reference, github) {
   const repository = match[2].replace(/\.git$/i, '');
   const encodedPath = encodeURI(normalizedPath);
 
-  return `https://raw.githubusercontent.com/${owner}/${repository}/main/${encodedPath}${search}${hash}`;
+  return `https://raw.githubusercontent.com/${owner}/${repository}/${githubBranch}/${encodedPath}${search}${hash}`;
 }
 
-function resolveProjectImageReference(folderName, reference, github) {
+function resolveProjectImageReference(folderName, reference, github, githubBranch = 'main') {
   if (!isRelativeReference(reference)) {
     return reference;
   }
@@ -88,7 +88,7 @@ function resolveProjectImageReference(folderName, reference, github) {
 
   if (!resolved) {
     if (github) {
-      return toGitHubRawReference(reference, github);
+      return toGitHubRawReference(reference, github, githubBranch);
     }
     return null;
   }
@@ -96,7 +96,7 @@ function resolveProjectImageReference(folderName, reference, github) {
   return `${resolved}${search}${hash}`;
 }
 
-function toGitHubReference(reference, github) {
+function toGitHubReference(reference, github, githubBranch = 'main') {
   const { pathname, search, hash } = splitReference(reference);
   const normalizedPath = normalizeProjectPath(pathname);
 
@@ -110,31 +110,34 @@ function toGitHubReference(reference, github) {
   const encodedPath = encodeURI(cleanPath);
 
   if (!encodedPath) {
-    return `${github}/${route}/main${search}${hash}`;
+    return `${github}/${route}/${githubBranch}${search}${hash}`;
   }
 
-  return `${github}/${route}/main/${encodedPath}${search}${hash}`;
+  return `${github}/${route}/${githubBranch}/${encodedPath}${search}${hash}`;
 }
 
-function resolveLinkReference(folderName, reference, github) {
-  const projectImageReference = resolveProjectImageReference(folderName, reference, github);
-  if (projectImageReference && projectImageReference !== reference) {
-    return projectImageReference;
-  }
-
+function resolveLinkReference(folderName, reference, github, githubBranch = 'main') {
   if (!isRelativeReference(reference) || !github) {
     return reference;
   }
 
-  return toGitHubReference(reference, github);
+  const { pathname, search, hash } = splitReference(reference);
+  const normalizedPath = normalizeProjectPath(pathname);
+  const localImage = projectImageModules[`../resources/Projects/${folderName}/${normalizedPath}`];
+
+  if (localImage) {
+    return `${localImage}${search}${hash}`;
+  }
+
+  return toGitHubReference(reference, github, githubBranch);
 }
 
-function rewriteMarkdownReferences(folderName, markdown, github) {
+function rewriteMarkdownReferences(folderName, markdown, github, githubBranch = 'main') {
   let rewritten = markdown;
 
   // Markdown image syntax: ![alt](path)
   rewritten = rewritten.replace(/!\[([^\]]*)\]\(([^)\s]+)([^)]*)\)/g, (full, alt, src, trailing) => {
-    const resolved = resolveProjectImageReference(folderName, src, github);
+    const resolved = resolveProjectImageReference(folderName, src, github, githubBranch);
     if (!resolved || resolved === src) {
       return full;
     }
@@ -148,7 +151,7 @@ function rewriteMarkdownReferences(folderName, markdown, github) {
       return full;
     }
 
-    const resolved = resolveLinkReference(folderName, href, github);
+    const resolved = resolveLinkReference(folderName, href, github, githubBranch);
     if (!resolved || resolved === href) {
       return full;
     }
@@ -158,7 +161,7 @@ function rewriteMarkdownReferences(folderName, markdown, github) {
 
   // Inline HTML image tags: <img src="path" ...>
   rewritten = rewritten.replace(/<img([^>]*?)src=(['"])(.*?)\2([^>]*)>/gi, (full, before, quote, src, after) => {
-    const resolved = resolveProjectImageReference(folderName, src, github);
+    const resolved = resolveProjectImageReference(folderName, src, github, githubBranch);
     if (!resolved || resolved === src) {
       return full;
     }
@@ -166,10 +169,20 @@ function rewriteMarkdownReferences(folderName, markdown, github) {
     return `<img${before}src=${quote}${resolved}${quote}${after}>`;
   });
 
+  // Inline HTML anchor tags: <a href="path" ...>
+  rewritten = rewritten.replace(/<a([^>]*?)href=(['"])(.*?)\2([^>]*)>/gi, (full, before, quote, href, after) => {
+    const resolved = resolveLinkReference(folderName, href, github, githubBranch);
+    if (!resolved || resolved === href) {
+      return full;
+    }
+
+    return `<a${before}href=${quote}${resolved}${quote}${after}>`;
+  });
+
   return rewritten;
 }
 
-function getMarkdown(folderName, github) {
+function getMarkdown(folderName, github, githubBranch = 'main') {
   const key = `../resources/Projects/${folderName}/README.md`;
   const loadMarkdown = markdownModules[key];
 
@@ -177,11 +190,11 @@ function getMarkdown(folderName, github) {
     return '# Not found\nNo README available for this project.';
   }
 
-  return loadMarkdown().then((markdown) => rewriteMarkdownReferences(folderName, markdown, github));
+  return loadMarkdown().then((markdown) => rewriteMarkdownReferences(folderName, markdown, github, githubBranch));
 }
 
-export async function loadProjectMarkdown(projectKey, github) {
-  return getMarkdown(projectKey, github);
+export async function loadProjectMarkdown(projectKey, github, githubBranch) {
+  return getMarkdown(projectKey, github, githubBranch);
 }
 
 function getGitHubPreviewImage(github) {
@@ -270,6 +283,7 @@ export const projects = [
     preview:
       'I built evidence chains across source, bytecode, verifier logs, translated instructions, and runtime traces. The analysis confirmed one taint-tracking bypass and one bounded **54-byte intra-packet overflow**; neither established kernel RCE or privilege escalation.',
     github: 'https://github.com/RenatoMignone/Linux-eBPF-Verifier-Bypass-Research',
+    githubBranch: 'master',
   },
   {
     key: 'ARIA_Computer_Forensics_Game',
@@ -370,7 +384,7 @@ export const projects = [
       'I co-developed **Budget HQ**, the IEEE-HKN International Hackathon 2025 winning project, securing **1st place globally**.',
     preview:
       'I co-built **Budget HQ**, a fintech-focused web platform created during the IEEE-HKN Global Hackathon where we secured **1st place worldwide**. The delivery balanced rapid product iteration with secure full-stack engineering.',
-    github: 'https://github.com/RenatoMignone/team9-spaghetti-overflow',
+    github: 'https://github.com/RenatoMignone/IEEE-HKN-Budget-Hack-2025',
   },
 ].map((project) => ({
   ...project,

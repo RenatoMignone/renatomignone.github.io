@@ -39,7 +39,7 @@ export default function ProjectDetail({ project, onBack, onReady }) {
 
     setIsLoadingMarkdown(true);
 
-    loadProjectMarkdown(project.key, project.github)
+    loadProjectMarkdown(project.key, project.github, project.githubBranch)
       .then((resolvedMarkdown) => {
         if (!active) {
           return;
@@ -66,7 +66,7 @@ export default function ProjectDetail({ project, onBack, onReady }) {
     return () => {
       active = false;
     };
-  }, [project.key, project.github, onReady]);
+  }, [project.key, project.github, project.githubBranch, onReady]);
 
   return (
     <article className="space-y-5">

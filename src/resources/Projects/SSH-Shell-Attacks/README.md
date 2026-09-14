@@ -18,7 +18,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• [Notebooks Directory](notebooks/README.md) <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• [Results Directory](results/README.md) <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• [Scripts Directory](scripts/README.md) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• [Tests Directory](tests/README.md) <br>
 &nbsp;• [Authors](#authors) <br>
 &nbsp;• [License](#license) <br>
 &nbsp;• [Acknowledgments](#acknowledgments) <br>

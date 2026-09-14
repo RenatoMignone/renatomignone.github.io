@@ -10,10 +10,10 @@ The projects are organized sequentially to guide the learner from foundational n
 
 | Order | Laboratory | Topic | Methods | Repository Link |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | **[01_Network_Flow_Analysis](01_Network_Flow_Analysis/)** | **Network Flow Classification** | Feed-Forward Neural Networks (FFNNs), Weighted Loss, Feature Bias Analysis | [Link](https://github.com/RenatoMignone/network-flow-classification-dl) |
-| **2** | **[02_Malware_Analysis](02_Malware_Analysis/)** | **Malware Classification** | Dynamic API Analysis, RNNs (GRU/LSTM), Graph Neural Networks (GNNs) | [Link](https://github.com/RenatoMignone/malware-api-classification-dl) |
-| **3** | **[03_Network_Anomaly_Detection](03_Network_Anomaly_Detection/)** | **Anomaly Detection (NIDS)** | One-Class SVM, Autoencoders (Reconstruction Error), Unsupervised Clustering | [Link](https://github.com/RenatoMignone/unsupervised-network-intrusion-detection) |
-| **4** | **[04_NLP_for_Cybersecurity](04_NLP_for_Cybersecurity/)** | **NLP for Cybersecurity** | Bash Command Classification, TF-IDF, Word2Vec, LSTMs for Tactics detection | [Link](https://github.com/RenatoMignone/attack-tactic-recognition-nlp) |
+| **1** | **[01_Network_Flow_Analysis](https://github.com/RenatoMignone/network-flow-classification-dl)** | **Network Flow Classification** | Feed-Forward Neural Networks (FFNNs), Weighted Loss, Feature Bias Analysis | [Link](https://github.com/RenatoMignone/network-flow-classification-dl) |
+| **2** | **[02_Malware_Analysis](https://github.com/RenatoMignone/malware-api-classification-dl)** | **Malware Classification** | Dynamic API Analysis, RNNs (GRU/LSTM), Graph Neural Networks (GNNs) | [Link](https://github.com/RenatoMignone/malware-api-classification-dl) |
+| **3** | **[03_Network_Anomaly_Detection](https://github.com/RenatoMignone/unsupervised-network-intrusion-detection)** | **Anomaly Detection (NIDS)** | One-Class SVM, Autoencoders (Reconstruction Error), Unsupervised Clustering | [Link](https://github.com/RenatoMignone/unsupervised-network-intrusion-detection) |
+| **4** | **[04_NLP_for_Cybersecurity](https://github.com/RenatoMignone/attack-tactic-recognition-nlp)** | **NLP for Cybersecurity** | Bash Command Classification, TF-IDF, Word2Vec, LSTMs for Tactics detection | [Link](https://github.com/RenatoMignone/attack-tactic-recognition-nlp) |
 
 > **Note**: Each folder above is a submodule linked to its respective standalone repository. To clone them all, use `git clone --recursive`.
 
@@ -33,7 +33,7 @@ git submodule update --init --recursive
 
 ## Research Hub Overview
 
-### 1. [Network Flow Classification](01_Network_Flow_Analysis/)
+### 1. [Network Flow Classification](https://github.com/RenatoMignone/network-flow-classification-dl)
 **Goal**: Classify network flows (Benign vs Malicious) using Deep Learning on the CICIDS2017 dataset.
 
 This module focuses on the **full modelling pipeline** for tabular network data. It investigates how **Feed-Forward Neural Networks (FFNNs)** perform against baselines and explores critical real-world issues like **class imbalance** and **bias**.
@@ -43,7 +43,7 @@ This module focuses on the **full modelling pipeline** for tabular network data.
     - **Deep Learning**: Deeper FFNNs (3-6 layers) with hyperparameter tuning.
     - **Regularization**: Application of Dropout, Batch Normalization, and Weight Decay.
 
-### 2. [Malware Analysis](02_Malware_Analysis/)
+### 2. [Malware Analysis](https://github.com/RenatoMignone/malware-api-classification-dl)
 **Goal**: Classify malware families based on dynamic API-call traces.
 
 This project tackles the complexity of sequential data in malware analysis. By treating **API call traces** as sequences or graphs, we leverage advanced architectures to identify malicious behavior patterns.
@@ -52,7 +52,7 @@ This project tackles the complexity of sequential data in malware analysis. By t
     - **Sequence Modeling**: Using **LSTMs** and **GRUs** to capture temporal dependencies in execution traces.
     - **Graph Learning**: Representing traces as graphs and applying **GraphSAGE** and **GCNs** to learn structural features of malware execution.
 
-### 3. [Network Anomaly Detection](03_Network_Anomaly_Detection/)
+### 3. [Network Anomaly Detection](https://github.com/RenatoMignone/unsupervised-network-intrusion-detection)
 **Goal**: Detect zero-day attacks in network traffic using unsupervised approaches.
 
 Simulating a scenario where attack labels are unavailable, this lab applies **unsupervised** and **semi-supervised** learning to detect intrusions as anomalies.
@@ -62,7 +62,7 @@ Simulating a scenario where attack labels are unavailable, this lab applies **un
     - **Clustering**: using **DBSCAN** and **K-Means** to group similar traffic patterns and isolate attacks.
     - **Visualization**: Dimensionality reduction with **t-SNE** and **PCA**.
 
-### 4. [NLP for Attack Tactic Recognition](04_NLP_for_Cybersecurity/)
+### 4. [NLP for Attack Tactic Recognition](https://github.com/RenatoMignone/attack-tactic-recognition-nlp)
 **Goal**: Identify attacker intent (Tactics) from Bash command history.
 
 Bridging the gap between **Natural Language Processing (NLP)** and cybersecurity, this module classifies raw bash commands into **MITRE ATT&CK tactics** (e.g., *Discovery, Persistence, Execution*).
