@@ -28,10 +28,10 @@ export const profile = {
   status: 'Open to opportunities',
   currentRole:
     'Security engineer focused on secure agentic AI systems, with experience across systems security, AI-driven threat detection, and privacy-preserving authorization.',
-  avatarUrl: 'https://avatars.githubusercontent.com/u/126204555?v=4',
-  avatarAlt: 'Renato Mignone profile photo',
-  avatarWidth: 256,
-  avatarHeight: 256,
+  avatarUrl: '/renato-mignone-profile.webp',
+  avatarAlt: 'Portrait of Renato Mignone',
+  avatarWidth: 1000,
+  avatarHeight: 1000,
   links: [
     {
       label: 'GitHub',

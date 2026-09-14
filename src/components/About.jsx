@@ -21,7 +21,7 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
 
   return (
     <div>
-      <section className="grid items-center gap-10 border-b border-borderSubtle py-12 md:py-20 lg:grid-cols-[1fr_280px] lg:gap-20">
+      <section className="grid items-center gap-10 border-b border-borderSubtle py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_232px] lg:gap-16">
         <div>
           <p className="eyebrow">Hello, I&apos;m Renato</p>
           <h1 className="hero-title mt-4 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-[-0.045em] md:text-6xl md:leading-[1.12]">
