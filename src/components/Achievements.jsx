@@ -1,3 +1,5 @@
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { LinkedMediaStrip, LogoBadge } from './LinkedMedia';
 
 export default function Achievements({ achievements }) {
@@ -23,7 +25,19 @@ export default function Achievements({ achievements }) {
                     <p className="text-sm font-medium text-textPrimary">{item.title}</p>
                     <p className="mt-1 text-sm text-textSecondary">{item.subtitle}</p>
                     {item.description && (
-                      <p className="mt-2 text-sm leading-relaxed text-textSecondary">{item.description}</p>
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{
+                          p: ({ children }) => (
+                            <p className="mt-2 text-sm leading-relaxed text-textSecondary">{children}</p>
+                          ),
+                          strong: ({ children }) => (
+                            <strong className="font-semibold text-textPrimary">{children}</strong>
+                          ),
+                        }}
+                      >
+                        {item.description}
+                      </ReactMarkdown>
                     )}
                   </div>
                 </div>
