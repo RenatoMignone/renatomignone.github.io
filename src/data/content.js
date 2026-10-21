@@ -508,6 +508,11 @@ const achievementEntries = [
     link: 'https://github.com/Spaghetti-Overflow/hack-apertus-stregoni',
     linkLabel: 'View B2Bern project',
     logoFallback: 'HA',
+    logo: {
+      src: getImage('Achievements/Hack-Apertus/Hack_Apertus_Mark.svg'),
+      alt: 'Hack Apertus event logo',
+      href: 'https://hackapertus.ch/',
+    },
     mediaLinks: [
       {
         src: b2BernAwardImage,
