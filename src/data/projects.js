@@ -215,8 +215,25 @@ function getGitHubPreviewImage(github) {
 
 import vitaeContextPreview from '../resources/images/Achievements/vitaecontext/preview.png';
 import secureAgentsPreview from '../resources/images/Achievements/from-llms-to-secure-agents/preview.png';
+import b2BernAwardPreview from '../resources/Projects/B-to-Bern/assets/stregoni-second-place.webp';
 
 export const projects = [
+  {
+    key: 'B-to-Bern',
+    routePath: '/projects/B-to-Bern/',
+    name: 'B to Bern (B2Bern)',
+    category: 'open-source',
+    tags: ['agentic AI', 'Apertus v1.5 70B', 'LangGraph', 'LangChain', 'tool calling', 'hybrid RAG', 'EmbeddingGemma 2', 'pgvector', 'evidence grounding'],
+    summary:
+      'I co-built **B to Bern (B2Bern)**, an **award-winning agentic AI research navigator** connecting companies with source-backed expertise across Bern\'s research ecosystem.',
+    preview:
+      'At **Hack Apertus 2026**, our team took **2nd place overall** and won the Bern Economic Development Agency challenge track. We engineered an **Apertus v1.5 70B / LangGraph** pipeline that interprets company needs, coordinates web research and hybrid RAG over public institutional sources, assesses evidence for company fit, and produces a cited, human-reviewed **Why Bern?** report.',
+    github: 'https://github.com/Spaghetti-Overflow/hack-apertus-stregoni',
+    previewImage: b2BernAwardPreview,
+    previewImageAlt: 'Hack Apertus Liebefeld 2026: 2nd place overall, Team Stregoni',
+    previewImageFit: 'contain',
+    previewBg: 'bg-[#101b33]',
+  },
   {
     key: 'From-LLMs-to-Secure-Agents',
     routePath: '/projects/From-LLMs-to-Secure-Agents/',
