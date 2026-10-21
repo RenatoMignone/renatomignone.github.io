@@ -1,5 +1,7 @@
 # B to Bern (B2Bern)
 
+![Hack Apertus Liebefeld 2026: Stregoni, second place overall](assets/stregoni-second-place.webp)
+
 **An agentic AI research navigator that connects a company's technical needs with evidence-backed research capabilities in Bern, Switzerland.**
 
 **Hack Apertus 2026:** 2nd place overall and winner of the Bern Economic Development Agency challenge track. Built by **Team Stregoni** in approximately 24 hours. The award included **CHF 2,500**, additional prizes, and an invitation to showcase the project at **DINAconCH**.
@@ -48,6 +50,16 @@ The workflow has explicit boundaries between source discovery, evidence validati
 - Published the [code, architecture, verification notes, and limitations](https://github.com/Spaghetti-Overflow/hack-apertus-stregoni).
 
 **Engineering status:** This is a hackathon prototype, not a production-certified research directory. The repository documents automated component checks, isolated real-Apertus workflow cases, and an initial live-corpus partial report. Comprehensive expert-rated retrieval quality, complete institutional coverage, and a fully independent air-gapped deployment have **not** been demonstrated. Citations support inspection; they do not establish that a researcher is currently available for collaboration.
+
+## Hackathon photos
+
+![Team Stregoni presenting the B2Bern prototype during Hack Apertus](assets/presentation.webp)
+
+*Presenting the prototype during the final hackathon session.*
+
+![Team Stregoni working together at Hack Apertus Liebefeld](assets/team-work.webp)
+
+*Building and testing B2Bern with the team.*
 
 ## Team
 
