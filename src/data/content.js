@@ -1,3 +1,7 @@
+import b2BernAwardImage from '../resources/Projects/B-to-Bern/assets/stregoni-second-place.webp';
+import b2BernPresentationImage from '../resources/Projects/B-to-Bern/assets/presentation.webp';
+import b2BernTeamWorkImage from '../resources/Projects/B-to-Bern/assets/team-work.webp';
+
 export const profile = {
   name: 'Renato Mignone',
   headline:
@@ -504,6 +508,24 @@ const achievementEntries = [
     link: 'https://github.com/Spaghetti-Overflow/hack-apertus-stregoni',
     linkLabel: 'View B2Bern project',
     logoFallback: 'HA',
+    mediaLinks: [
+      {
+        src: b2BernAwardImage,
+        alt: 'Official Hack Apertus announcement: Stregoni, 2nd place overall',
+        href: b2BernAwardImage,
+        fit: 'contain',
+      },
+      {
+        src: b2BernPresentationImage,
+        alt: 'Team Stregoni presenting B2Bern at Hack Apertus in Liebefeld',
+        href: b2BernPresentationImage,
+      },
+      {
+        src: b2BernTeamWorkImage,
+        alt: 'Team Stregoni working together during the hackathon',
+        href: b2BernTeamWorkImage,
+      },
+    ],
     description:
       'Won the Bern Economic Development Agency challenge track and placed **2nd overall** at Hack Apertus in Liebefeld, Bern. Our four-person team built **B to Bern**, an Apertus-powered research navigator with hybrid retrieval, evidence assessment, and source-backed reporting in approximately 24 hours. Awarded **CHF 2,500** plus additional prizes, including an invitation to showcase the project at **DINAconCH**.',
   },
