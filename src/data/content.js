@@ -497,6 +497,17 @@ export const education = withCardImageMeta(educationEntries);
 
 const achievementEntries = [
   {
+    title: '2nd Place Overall - Hack Apertus 2026',
+    subtitle: 'Team Stregoni - Bern Economic Development Agency challenge winner',
+    date: 'October 2026',
+    type: 'award',
+    link: 'https://github.com/Spaghetti-Overflow/hack-apertus-stregoni',
+    linkLabel: 'View B2Bern project',
+    logoFallback: 'HA',
+    description:
+      'Won the Bern Economic Development Agency challenge track and placed **2nd overall** at Hack Apertus in Liebefeld, Bern. Our four-person team built **B to Bern**, an Apertus-powered research navigator with hybrid retrieval, evidence assessment, and source-backed reporting in approximately 24 hours. Awarded **CHF 2,500** plus additional prizes, including an invitation to showcase the project at **DINAconCH**.',
+  },
+  {
     title: 'VitaeContext Open-Source Release',
     subtitle: '8 skills, 11 agent environments, and a stateless MCP server',
     date: 'April 2026',
