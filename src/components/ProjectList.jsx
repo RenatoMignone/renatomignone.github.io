@@ -64,7 +64,7 @@ function ProjectPreviewImage({ project }) {
         rel="noopener noreferrer"
         aria-label={`Open ${project.name} preview link`}
         onClick={(event) => event.stopPropagation()}
-        className="inline-block transition hover:opacity-90"
+        className="relative z-10 inline-block transition hover:opacity-90"
       >
         {previewBox}
       </a>
@@ -123,7 +123,7 @@ export default function ProjectList({ projects, onSelect }) {
         {visibleProjects.map((project) => (
           <article
             key={project.key}
-            className="group flex flex-col rounded-2xl border border-borderMain bg-bgSurface p-5 transition duration-200 hover:-translate-y-1 hover:border-accent md:min-h-[420px] md:p-7"
+            className="project-archive-card relative isolate group flex flex-col rounded-2xl border border-borderMain bg-bgSurface p-5 transition duration-200 hover:-translate-y-1 hover:border-accent md:min-h-[420px] md:p-7"
           >
             <div className="flex items-center justify-between gap-3">
               <span
@@ -141,7 +141,7 @@ export default function ProjectList({ projects, onSelect }) {
                   rel="noopener noreferrer"
                   aria-label={`Open ${project.name} on GitHub`}
                   onClick={(event) => event.stopPropagation()}
-                  className="inline-flex items-center gap-1.5 rounded border border-borderMain px-2 py-1 text-xs text-textSecondary transition hover:border-accent hover:text-textPrimary"
+                  className="relative z-10 inline-flex items-center gap-1.5 rounded border border-borderMain px-2 py-1 text-xs text-textSecondary transition hover:border-accent hover:text-textPrimary"
                 >
                   <GitHubIcon />
                   Repository
@@ -157,7 +157,7 @@ export default function ProjectList({ projects, onSelect }) {
                   event.stopPropagation();
                   onSelect(project);
                 }}
-                className="transition hover:text-accent"
+                className="project-card-link transition hover:text-accent"
               >
                 {project.name}
               </a>
@@ -179,17 +179,7 @@ export default function ProjectList({ projects, onSelect }) {
             </div>
 
             <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.15em] text-textTertiary">
-              <a
-                href={getProjectHref(project)}
-                onClick={(event) => {
-                  if (isModifiedClick(event)) return; event.preventDefault();
-                  event.stopPropagation();
-                  onSelect(project);
-                }}
-                className="transition hover:text-textSecondary"
-              >
-                Open to view full write-up and README details
-              </a>
+              Open to view full write-up and README details
             </p>
 
             <div className="mt-3 flex flex-wrap gap-1.5">

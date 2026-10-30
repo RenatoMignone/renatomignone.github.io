@@ -136,3 +136,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 .project-documentation { overflow-wrap: anywhere; }
 .project-documentation pre { max-width: 100%; overflow-x: auto; }
+
+/* The title link covers the card; independent links stay above it. */
+.project-card-link::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; border-radius: 1rem; }
+.project-card-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
+.project-archive-card a:not(.project-card-link) { position: relative; z-index: 10; }
