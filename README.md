@@ -44,7 +44,7 @@ The Projects section is markdown-driven: each project entry can load and render 
 |  |- App.jsx
 |  |- main.jsx
 |  |- index.css
-|- public/                   # static assets (currently empty)
+|- public/                   # static assets and crawler policy
 |- index.html
 |- tailwind.config.js
 |- postcss.config.js
@@ -119,7 +119,7 @@ Add or replace README files under:
 
 - `src/resources/Projects/<ProjectFolder>/README.md`
 
-Markdown is imported at build time using `import.meta.glob(..., { eager: true, query: '?raw' })`.
+Project README modules are loaded lazily and included in the prerendered production pages.
 
 ### Add a blog post
 
@@ -172,3 +172,16 @@ Renato Mignone
 
 - GitHub: https://github.com/RenatoMignone
 - LinkedIn: https://www.linkedin.com/in/renato-mignone/
+
+
+## Public content and agent resources
+
+`src/data/public-content.js` owns public profile facts, the homepage biography and timeline entries. `content.js` resolves their image references for the UI. Project metadata lives in `project-catalog.js`; `project-briefs.js` owns the problem, contribution, result, limitations and the independent homepage selection. `profile-story.js` owns the extended public narrative and explicit editorial review date. Review these together when changing a professional fact. Do not update the review date just because a build ran.
+
+The `/profile/` page and `/profile.md` share the same narrative. The production build generates `/llms.txt`, `/llms-full.txt`, `/index.md`, section Markdown and each project's `/index.md` from these public sources. The full context file includes concise project summaries; individual project Markdown includes the complete bundled README. Relative README references resolve to the configured repository and branch.
+
+Every content page exposes a `describedby` link to `/llms.txt`, an `alternate` Markdown link and a discreet visible discovery link. These links assist discovery; agent tools may discard metadata or choose not to follow links. Private context is reviewed editorially and is never fetched by CI or copied wholesale into the site.
+
+Generated resources and the sitemap live only in `dist/`. Use `npm run build && npm run verify`, then `npm run preview` to inspect them. The sitemap uses Git history for modification dates; CI checks out full history. Empty blog navigation is hidden automatically; its direct URL remains available with `noindex` until posts exist. Existing project URLs and the AgentKit SEO alias remain supported.
+
+Before publishing, inspect the HTML without JavaScript, check mobile and keyboard navigation, and confirm that new public text contains only shareable evidence. A push to `main` deploys automatically; local changes do not publish the site.

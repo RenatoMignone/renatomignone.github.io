@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -23,12 +25,5 @@ jobs:
         run: npm ci
       - name: Production build and prerender
         run: npm run build
-      - name: Verify B2Bern routes and assets
-        run: |
-          test -f dist/index.html
-          test -f dist/projects/index.html
-          test -f dist/projects/B-to-Bern/index.html
-          test -f dist/achievements/index.html
-          test -f dist/sitemap.xml
-          grep -q '/projects/B-to-Bern/' dist/sitemap.xml
-          ls dist/assets/*.webp >/dev/null
+      - name: Verify public content and discovery
+        run: npm run verify
