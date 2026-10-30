@@ -1,3 +1,5 @@
+import { isModifiedClick } from '../navigation.js';
+import { featuredProjectKeys } from '../data/project-briefs.js';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -15,9 +17,9 @@ function LinkIcon({ kind }) {
   return <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 7.5 12 13l9-5.5" /><path d="M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9A1.5 1.5 0 0 1 19.5 18h-15A1.5 1.5 0 0 1 3 16.5v-9Z" /></svg>;
 }
 
-export default function About({ bio, aboutOverview, profile, projects, onNavigate, onProjectSelect }) {
+export default function About({ bio, profile, projects, onNavigate, onProjectSelect }) {
   const paragraphs = bio.split(/\n{2,}/);
-  const featured = projects.slice(0, 3);
+  const featured = featuredProjectKeys.map(key => projects.find(project => project.key === key)).filter(Boolean);
 
   return (
     <div>
@@ -50,7 +52,7 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
       <section className="section-space grid gap-10 lg:grid-cols-[0.55fr_1.45fr]">
         <div>
           <p className="eyebrow">Overview</p>
-          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">Security research and engineering for agentic AI systems.</h2>
+          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">Software, systems, and the path into security.</h2>
         </div>
         <div className="prose-intro">
           {paragraphs.map((paragraph) => (
@@ -58,11 +60,17 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
               {paragraph}
             </ReactMarkdown>
           ))}
+          <div className="flex flex-wrap gap-3 pb-5 text-sm">
+            <a className="text-link" href="/projects/Linux-eBPF-Verifier-Bypass-Research/">Systems security</a>
+            <a className="text-link" href="/projects/AI-Driven-Threat-Detection-Research/">Threat detection</a>
+            <a className="text-link" href="/projects/WebApp_Project/">Application security</a>
+            <a className="text-link" href="/projects/VitaeContext/">Agent tooling</a>
+          </div>
           <div className="flex flex-wrap gap-5 pt-1">
-            <a href="/experience/" onClick={(event) => { event.preventDefault(); onNavigate('experience'); }} className="text-link">View experience <Arrow /></a>
-            <a href="/leadership-community/" onClick={(event) => { event.preventDefault(); onNavigate('leadership'); }} className="text-link">Leadership & Community <Arrow /></a>
-            <a href="/blog/" onClick={(event) => { event.preventDefault(); onNavigate('blog'); }} className="text-link">Blog <Arrow /></a>
-            <a href="/education/" onClick={(event) => { event.preventDefault(); onNavigate('education'); }} className="text-link">View education <Arrow /></a>
+            <a href="/experience/" onClick={(event) => { if (isModifiedClick(event)) return; event.preventDefault(); onNavigate('experience'); }} className="text-link">View experience <Arrow /></a>
+            <a href="/leadership-community/" onClick={(event) => { if (isModifiedClick(event)) return; event.preventDefault(); onNavigate('leadership'); }} className="text-link">Leadership & Community <Arrow /></a>
+            <a href="/profile/" className="text-link">Read my full background <Arrow /></a>
+            <a href="/education/" onClick={(event) => { if (isModifiedClick(event)) return; event.preventDefault(); onNavigate('education'); }} className="text-link">View education <Arrow /></a>
           </div>
         </div>
       </section>
@@ -70,12 +78,12 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
       <section className="section-space border-t border-borderSubtle">
         <div className="section-heading">
           <div><p className="eyebrow">Selected projects</p><h2 className="section-title">Selected projects across agent systems and security research.</h2></div>
-          <a href="/projects/" onClick={(event) => { event.preventDefault(); onNavigate('projects'); }} className="text-link">See all projects <Arrow /></a>
+          <a href="/projects/" onClick={(event) => { if (isModifiedClick(event)) return; event.preventDefault(); onNavigate('projects'); }} className="text-link">See all projects <Arrow /></a>
         </div>
-        <div className="mt-9 grid gap-4 lg:grid-cols-3">
+        <div className="mt-9 grid gap-4 md:grid-cols-2">
           {featured.map((project) => (
             <article key={project.key} className="project-card group overflow-hidden rounded-2xl border border-borderMain transition hover:-translate-y-1 hover:border-accent">
-              <a href={project.routePath || `/projects/${encodeURIComponent(project.key)}/`} onClick={(event) => { event.preventDefault(); onProjectSelect(project); }} className="block w-full text-left">
+              <a href={project.routePath || `/projects/${encodeURIComponent(project.key)}/`} onClick={(event) => { if (isModifiedClick(event)) return; event.preventDefault(); onProjectSelect(project); }} className="block w-full text-left">
                 <div className={`aspect-[2/1] overflow-hidden border-b border-borderSubtle ${project.previewBg || (project.previewImageFit === 'contain' ? 'bg-[#00152b]' : 'bg-bgElevated')}`}>
                   {project.previewImage ? <img src={project.previewImage} alt={project.previewImageAlt} className={`h-full w-full ${project.previewImageFit === 'contain' ? 'object-contain' : 'object-cover'}`} /> : <div className="project-fallback h-full"><span>{project.category}</span></div>}
                 </div>
@@ -90,10 +98,15 @@ export default function About({ bio, aboutOverview, profile, projects, onNavigat
         </div>
       </section>
 
+      <aside className="mb-12 rounded-2xl border border-borderMain p-6">
+        <p className="eyebrow">Technical writing · In development</p>
+        <h2 className="mt-3 text-xl font-semibold"><a className="text-link" href="/projects/From-LLMs-to-Secure-Agents/">From LLMs to Secure Agents <Arrow /></a></h2>
+        <p className="mt-3 text-textSecondary">A source-grounded guide to understanding agent systems, then examining their threats, controls and evaluation.</p>
+      </aside>
       <section className="contact-panel mb-16 grid gap-8 rounded-3xl px-6 py-10 text-white shadow-lg md:px-10 md:py-12 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-60">Get in touch</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Want to discuss agentic AI systems, security research, or an opportunity?</h2>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Let’s discuss security engineering, research, or an opportunity.</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 opacity-75">{profile.relocationNote}</p>
         </div>
         <a href="mailto:renato.mignone@gmail.com" className="inline-flex w-fit items-center gap-2 rounded-full bg-bgBase px-5 py-3 text-sm font-medium text-textPrimary transition hover:bg-accent hover:text-white">

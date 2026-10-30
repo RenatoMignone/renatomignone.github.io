@@ -1,3 +1,4 @@
+import { isModifiedClick } from '../navigation.js';
 function formatDate(date) {
   return new Intl.DateTimeFormat('en', {
     day: 'numeric',
@@ -28,7 +29,7 @@ export default function Blog({ posts, onSelect }) {
                   <a
                     href={`/blog/${post.slug}/`}
                     onClick={(event) => {
-                      event.preventDefault();
+                      if (isModifiedClick(event)) return; event.preventDefault();
                       onSelect(post);
                     }}
                     className="block"

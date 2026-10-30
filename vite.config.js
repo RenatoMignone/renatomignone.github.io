@@ -47,6 +47,7 @@ export default defineConfig({
       routes: [
         '/',
         '/404/',
+        '/profile/',
         '/experience/',
         '/leadership-community/',
         '/projects/',

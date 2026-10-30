@@ -1,3 +1,4 @@
+import { isModifiedClick } from '../navigation.js';
 import { useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -23,7 +24,7 @@ export default function BlogPost({ post, onBack, onReady }) {
       <a
         href="/blog/"
         onClick={(event) => {
-          event.preventDefault();
+          if (isModifiedClick(event)) return; event.preventDefault();
           onBack();
         }}
         className="inline-flex items-center gap-1 text-xs text-textSecondary transition hover:text-textPrimary"

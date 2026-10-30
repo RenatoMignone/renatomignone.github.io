@@ -19,7 +19,7 @@ for the Reply Code Challenge 2026 - AI Agents track.
 
 ## What this repository is for
 
-This repository contains a **competition-winning implementation** for the Reply Code Challenge 2026 - AI Agents track, completing the challenge with a **global ranking of 57 out of 2000 teams**.
+This repository contains a **competition implementation** for the Reply Code Challenge 2026 - AI Agents track, completing the challenge with a **global ranking of 57 out of 2000 teams**.
 
 **Challenge Details:**
 - **Date:** April 16th, 2026 (6-hour timed event)

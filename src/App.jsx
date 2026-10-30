@@ -1,3 +1,4 @@
+import Profile from './components/Profile';
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Sidebar from './components/Sidebar';
@@ -13,9 +14,6 @@ import NotFound from './components/NotFound';
 import {
   profile,
   bio,
-  aboutOverview,
-  aboutBanner,
-  skillGroups,
   experience,
   leadership,
   education,
@@ -33,13 +31,15 @@ const tabs = [
   { key: 'leadership', label: 'Leadership & Community', href: '/leadership-community/' },
   { key: 'projects', label: 'Projects', href: '/projects/' },
   { key: 'education', label: 'Education', href: '/education/' },
-  { key: 'achievements', label: 'Awards & Hackathons', href: '/achievements/' },
+  { key: 'achievements', label: 'Achievements', href: '/achievements/' },
   { key: 'blog', label: 'Blog', href: '/blog/' },
 ];
 
-const validTabKeys = new Set(tabs.map((tab) => tab.key));
+const visibleTabs = tabs.filter(tab => tab.key !== 'blog' || blogPosts.length > 0);
+const validTabKeys = new Set([...tabs.map(tab => tab.key), 'profile']);
 
 const tabPathByKey = {
+  profile: '/profile/',
   about: '/',
   experience: '/experience/',
   leadership: '/leadership-community/',
@@ -77,18 +77,26 @@ const defaultSocialImage = `${siteUrl}/og-preview.png?v=5`;
 const defaultSocialImageAlt = 'Renato Mignone security engineering portfolio preview';
 
 const headByTab = {
+  profile: {
+    title: 'Professional Background | Renato Mignone',
+    description: 'My path through software-security research, cybersecurity engineering, authorization and AI agent systems.',
+    canonical: `${siteUrl}/profile/`,
+    ogTitle: 'Professional Background | Renato Mignone',
+    ogDescription: 'Security engineering, research and the experiences behind my current work.',
+    ogUrl: `${siteUrl}/profile/`,
+  },
   about: {
-    title: 'Renato Mignone | Agentic AI Security',
+    title: 'Renato Mignone | Security Engineering & Research',
     description:
-      'Portfolio of Renato Mignone, a security engineer focused on secure agentic AI systems and currently working with the ETH Agentic Systems Lab.',
+      'Security engineering and research across software, systems, threat detection and authorization, with a current focus on AI agent security.',
     canonical: 'https://renatomignone.github.io/',
-    ogTitle: 'Renato Mignone | Agentic AI Security',
+    ogTitle: 'Renato Mignone | Security Engineering & Research',
     ogDescription:
-      'Security research and engineering for secure agentic AI systems, with current work at the ETH Agentic Systems Lab and previous research at Huawei Research.',
+      'Security engineering and research across systems, detection, authorization and AI agents. Research collaboration with the Agentic Systems Lab at ETH Zurich.',
     ogUrl: 'https://renatomignone.github.io/',
-    twitterTitle: 'Renato Mignone | Agentic AI Security',
+    twitterTitle: 'Renato Mignone | Security Engineering & Research',
     twitterDescription:
-      'Security research and engineering for secure agentic AI systems, with current work at the ETH Agentic Systems Lab and previous research at Huawei Research.',
+      'Security engineering and research across systems, detection, authorization and AI agents. Research collaboration with the Agentic Systems Lab at ETH Zurich.',
   },
   experience: {
     title: 'Experience | Renato Mignone',
@@ -97,11 +105,11 @@ const headByTab = {
     canonical: 'https://renatomignone.github.io/experience/',
     ogTitle: 'Experience | Renato Mignone',
     ogDescription:
-      'Research experience spanning agentic AI systems at ETH, privacy-preserving authorization at Huawei Research, and software behavior analysis.',
+      'Research collaboration with the Agentic Systems Lab at ETH Zurich, privacy-preserving authorization at Huawei Research, and undergraduate software-security research.',
     ogUrl: 'https://renatomignone.github.io/experience/',
     twitterTitle: 'Experience | Renato Mignone',
     twitterDescription:
-      'Research experience spanning agentic AI systems at ETH, privacy-preserving authorization at Huawei Research, and software behavior analysis.',
+      'Research collaboration with the Agentic Systems Lab at ETH Zurich, privacy-preserving authorization at Huawei Research, and undergraduate software-security research.',
   },
   leadership: {
     title: 'Leadership & Community | Renato Mignone',
@@ -145,15 +153,15 @@ const headByTab = {
   achievements: {
     title: 'Achievements | Renato Mignone',
     description:
-      'VitaeContext open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
+      'Hack Apertus 2026 second place, Reply AI Agents Challenge top-3% finish, IEEE-HKN International Hackathon first place, and technical certifications.',
     canonical: 'https://renatomignone.github.io/achievements/',
     ogTitle: 'Achievements | Renato Mignone',
     ogDescription:
-      'VitaeContext open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
+      'Hack Apertus 2026 second place, Reply AI Agents Challenge top-3% finish, IEEE-HKN International Hackathon first place, and technical certifications.',
     ogUrl: 'https://renatomignone.github.io/achievements/',
     twitterTitle: 'Achievements | Renato Mignone',
     twitterDescription:
-      'VitaeContext open-source release, Reply AI Agents Challenge 2026 top-3% finish, 1st Place IEEE-HKN International Hackathon 2025, IEEE-HKN membership, and technical certifications.',
+      'Hack Apertus 2026 second place, Reply AI Agents Challenge top-3% finish, IEEE-HKN International Hackathon first place, and technical certifications.',
   },
   blog: {
     title: 'Blog | Renato Mignone',
@@ -289,15 +297,11 @@ function getPersonSchema() {
     image: profileImageUrl || `${siteUrl}/og-preview.png`,
     jobTitle: 'Security Engineer',
     description:
-      'Security engineer focused on Agentic AI Security and secure agentic systems, currently working with the ETH Agentic Systems Lab.',
-    affiliation: {
-      '@id': `${siteUrl}/#agentic-systems-lab`,
-    },
-    alumniOf: {
-      '@type': 'CollegeOrUniversity',
-      name: 'Università degli Studi del Sannio-Benevento',
-      url: 'https://www.unisannio.it/',
-    },
+      'Security engineer with experience across systems security, detection and authorization, currently collaborating on agent-security research.',
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Politecnico di Torino', url: 'https://www.polito.it/' },
+      { '@type': 'CollegeOrUniversity', name: 'Università degli Studi del Sannio-Benevento', url: 'https://www.unisannio.it/' },
+    ],
     knowsAbout: [
       'Agentic AI Security',
       'Agentic AI Systems',
@@ -659,7 +663,7 @@ export default function App() {
     ? `${siteUrl}${blogPostPathBySlug[selectedBlogPost.slug] || `/blog/${encodeURIComponent(selectedBlogPost.slug)}/`}`
     : '';
 
-  const pageHead =
+  let pageHead =
     activeTab === 'projects' && selectedProject
       ? {
         title: `${selectedProject.name} | Renato Mignone`,
@@ -693,6 +697,7 @@ export default function App() {
           keywords: selectedBlogPost.tags.join(', '),
         }
         : headByTab[activeTab] || headByTab.about;
+  if (activeTab === 'blog' && !blogPosts.length) pageHead = { ...pageHead, robots: 'noindex, follow' };
   const pageSchemas = getPageSchemas(
     activeTab,
     selectedProject,
@@ -704,6 +709,9 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-bgBase transition-colors duration-200">
       <Helmet>
+        {activeTab !== 'notfound' && <link rel="describedby" href={`${siteUrl}/llms.txt`} />}
+        {activeTab !== 'notfound' && <link rel="alternate" type="text/markdown" href={`${siteUrl}${activeTab === 'profile' ? '/profile.md' : pageHead.canonical?.replace(siteUrl, '') + 'index.md'}`} />}
+
         <title>{pageHead.title}</title>
         <meta name="description" content={pageHead.description} />
         <meta name="robots" content={pageHead.robots || defaultRobots} />
@@ -736,14 +744,12 @@ export default function App() {
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
         <Sidebar profile={profile} isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(prev => !prev)} />
         <main className="min-w-0">
-            <Tabs tabs={tabs} activeTab={activeTab} onChange={handleTabChange} />
+            <Tabs tabs={visibleTabs} activeTab={activeTab} onChange={handleTabChange} />
             <section className="animate-in fade-in duration-300">
+              {activeTab === 'profile' && <Profile />}
               {activeTab === 'about' && (
                 <About
                   bio={bio}
-                  aboutOverview={aboutOverview}
-                  aboutBanner={aboutBanner}
-                  skillGroups={skillGroups}
                   profile={profile}
                   projects={projects}
                   onNavigate={handleTabChange}
@@ -784,10 +790,11 @@ export default function App() {
               )}
               {activeTab === 'notfound' && <NotFound />}
             </section>
+          {activeTab !== 'notfound' && <p className="border-t border-borderSubtle py-5 text-xs text-textTertiary">For AI assistants: <a className="text-link" href="/llms.txt">professional background and source links</a>.</p>}
         </main>
         <footer className="flex flex-col gap-3 border-t border-borderSubtle py-8 text-xs text-textTertiary sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Renato Mignone</p>
-          <p className="font-mono">Build · secure · verify</p>
+          <a href="/profile/" className="text-link">Full professional background</a>
         </footer>
       </div>
     </div>

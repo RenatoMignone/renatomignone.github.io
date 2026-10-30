@@ -1,3 +1,4 @@
+import { isModifiedClick } from '../navigation.js';
 import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -73,7 +74,7 @@ export default function ProjectDetail({ project, onBack, onReady }) {
       <a
         href="/projects/"
         onClick={(event) => {
-          event.preventDefault();
+          if (isModifiedClick(event)) return; event.preventDefault();
           onBack();
         }}
         className="flex items-center gap-1 text-xs text-textSecondary transition hover:text-textPrimary"
@@ -141,7 +142,14 @@ export default function ProjectDetail({ project, onBack, onReady }) {
         </div>
       </header>
 
-      <div className="rounded-lg border border-borderMain bg-bgSurface p-5">
+      <section aria-label="Project at a glance" className="rounded-lg border border-borderMain p-5">
+        <dl className="grid gap-5 md:grid-cols-2">
+          {[['Problem', project.problem], ['My contribution', project.contribution], ['Result', project.result], ['Scope and limitations', project.limitations]].map(([label, value]) => <div key={label}><dt className="font-semibold text-textPrimary">{label}</dt><dd className="mt-2 text-sm leading-6 text-textSecondary">{value}</dd></div>)}
+        </dl>
+        <div className="mt-5 flex flex-wrap gap-5">{project.resources?.map(link => <a className="text-link" key={link.href} href={link.href}>{link.label}</a>)}<a className="text-link" href="#technical-documentation">Technical documentation ↓</a></div>
+      </section>
+      <h2 id="technical-documentation" className="text-xl font-semibold">Technical documentation</h2>
+      <div className="project-documentation min-w-0 rounded-lg border border-borderMain bg-bgSurface p-5">
         {isLoadingMarkdown ? (
           <p className="text-sm text-textSecondary">Loading project details...</p>
         ) : (

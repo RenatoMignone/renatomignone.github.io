@@ -9,8 +9,8 @@ export default function Achievements({ achievements }) {
         <p className="eyebrow">Recognition</p>
         <h1 className="section-title">Hackathons, certifications, awards, and credentials.</h1>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {achievements.map((item) => (
+        {['Awards & competitions', 'Certifications'].map(group => <section key={group} className="mt-12"><h2 className="text-xl font-semibold">{group}</h2><div className="mt-5 grid gap-4 md:grid-cols-2">
+          {achievements.filter(item => group === 'Certifications' ? item.type === 'cert' : item.type !== 'cert').map((item) => (
             <article
               key={`${item.title}-${item.date}`}
               className="rounded-2xl border border-borderMain bg-bgSurface p-5 md:p-6"
@@ -64,7 +64,7 @@ export default function Achievements({ achievements }) {
               <LinkedMediaStrip items={item.mediaLinks} />
             </article>
           ))}
-        </div>
+        </div></section>)}
       </section>
 
     </div>

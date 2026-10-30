@@ -1,3 +1,4 @@
+import { isModifiedClick } from '../navigation.js';
 import { useEffect, useRef } from 'react';
 
 export default function Tabs({ tabs, activeTab, onChange }) {
@@ -17,7 +18,7 @@ export default function Tabs({ tabs, activeTab, onChange }) {
               key={tab.key}
               ref={active ? activeLinkRef : undefined}
               href={tab.href}
-              onClick={(event) => { event.preventDefault(); onChange(tab.key); }}
+              onClick={(event) => { if (isModifiedClick(event)) return; event.preventDefault(); onChange(tab.key); }}
               aria-current={active ? 'page' : undefined}
               className={`relative shrink-0 py-4 text-sm transition ${
                 active ? 'text-textPrimary' : 'text-textTertiary hover:text-textPrimary'

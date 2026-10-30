@@ -1,3 +1,4 @@
+import { isModifiedClick } from '../navigation.js';
 import { useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -7,14 +8,14 @@ const filters = [
   { key: 'open-source', label: 'Open Source' },
   { key: 'research', label: 'Research' },
   { key: 'coursework', label: 'Coursework' },
-  { key: 'ctf', label: 'CTF' },
+  { key: 'competition', label: 'Competitions' },
 ];
 
 const categoryStyles = {
   'open-source': 'border-[#c9c3ff] bg-[#f0edff] text-[#5542a8] dark:border-[#7467d6] dark:bg-[#1d183c] dark:text-[#d7d2ff]',
   research: 'border-[#b9dcff] bg-[#eaf4ff] text-[#1f5ea8] dark:border-[#1f5ea8] dark:bg-[#0c2445] dark:text-[#b9dcff]',
   coursework: 'border-[#b8ead7] bg-[#e7f8f1] text-[#1f7a55] dark:border-[#1f7a55] dark:bg-[#082a1d] dark:text-[#b8ead7]',
-  ctf: 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00] dark:border-[#9f5c00] dark:bg-[#3d2100] dark:text-[#ffd8ae]',
+  competition: 'border-[#ffd8ae] bg-[#fff2e3] text-[#9f5c00] dark:border-[#9f5c00] dark:bg-[#3d2100] dark:text-[#ffd8ae]',
 };
 
 function GitHubIcon() {
@@ -95,7 +96,7 @@ export default function ProjectList({ projects, onSelect }) {
         <h1 className="section-title">Open Source, projects, and experiments.</h1>
 
         <div className="mt-10 border-b border-borderSubtle">
-          <div className="flex min-w-max gap-6 overflow-x-auto">
+          <div className="flex gap-6 overflow-x-auto">
             {filters.map((filter) => {
               const selected = filter.key === activeFilter;
 
@@ -122,16 +123,7 @@ export default function ProjectList({ projects, onSelect }) {
         {visibleProjects.map((project) => (
           <article
             key={project.key}
-            role="button"
-            tabIndex={0}
-            onClick={() => onSelect(project)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                onSelect(project);
-              }
-            }}
-            className="group flex cursor-pointer flex-col rounded-2xl border border-borderMain bg-bgSurface p-5 transition duration-200 hover:-translate-y-1 hover:border-accent md:min-h-[420px] md:p-7"
+            className="group flex flex-col rounded-2xl border border-borderMain bg-bgSurface p-5 transition duration-200 hover:-translate-y-1 hover:border-accent md:min-h-[420px] md:p-7"
           >
             <div className="flex items-center justify-between gap-3">
               <span
@@ -161,11 +153,11 @@ export default function ProjectList({ projects, onSelect }) {
               <a
                 href={getProjectHref(project)}
                 onClick={(event) => {
-                  event.preventDefault();
+                  if (isModifiedClick(event)) return; event.preventDefault();
                   event.stopPropagation();
                   onSelect(project);
                 }}
-                className="transition hover:text-accent focus:outline-none"
+                className="transition hover:text-accent"
               >
                 {project.name}
               </a>
@@ -190,7 +182,7 @@ export default function ProjectList({ projects, onSelect }) {
               <a
                 href={getProjectHref(project)}
                 onClick={(event) => {
-                  event.preventDefault();
+                  if (isModifiedClick(event)) return; event.preventDefault();
                   event.stopPropagation();
                   onSelect(project);
                 }}
