@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node generate-sitemap.js",
-    "build": "vite build && node create-404.js",
-    "preview": "vite preview"
+    "build": "vite build && node create-404.js && node generate-sitemap.js && node scripts/generate-agent-content.js",
+    "preview": "vite preview",
+    "verify": "node scripts/verify-output.js"
   },
   "dependencies": {
     "react": "^18.3.1",

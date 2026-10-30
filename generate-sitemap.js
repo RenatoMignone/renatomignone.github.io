@@ -1,28 +1,19 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'fs';
 import path from 'path';
 
-function toIsoDate(timestampMs) {
-  return new Date(timestampMs).toISOString().split('T')[0];
-}
-
 function resolveLastModFromSources(sources = []) {
-  const modificationTimes = sources
-    .map((relativePath) => path.join(process.cwd(), relativePath))
-    .filter((absolutePath) => fs.existsSync(absolutePath))
-    .map((absolutePath) => fs.statSync(absolutePath).mtimeMs)
-    .filter((mtimeMs) => Number.isFinite(mtimeMs));
-
-  if (!modificationTimes.length) {
-    return null;
-  }
-
-  return toIsoDate(Math.max(...modificationTimes));
+  try {
+    const result = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...sources], { encoding: 'utf8' }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(result) ? result : null;
+  } catch { return null; }
 }
 
 function generateSitemap() {
   const baseUrl = 'https://renatomignone.github.io';
 
   const staticRoutes = [
+    { url: '/profile/', priority: 0.9, changefreq: 'monthly', sources: ['src/data/profile-story.js', 'src/data/public-content.js'] },
     {
       url: '/',
       priority: 1.0,
@@ -110,9 +101,9 @@ function generateSitemap() {
     console.error('Error reading blog directory:', error);
   }
 
-  const allRoutes = [...staticRoutes, ...projectRoutes, ...blogRoutes].map((route) => ({
+  const allRoutes = [...staticRoutes.filter(route => route.url !== '/blog/' || blogRoutes.length > 0), ...projectRoutes, ...blogRoutes].map((route) => ({
     ...route,
-    lastmod: resolveLastModFromSources(route.sources),
+    lastmod: resolveLastModFromSources([...route.sources, 'src/data/public-content.js', 'src/data/project-catalog.js', 'src/data/project-briefs.js']),
   }));
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -125,7 +116,7 @@ ${route.lastmod ? `    <lastmod>${route.lastmod}</lastmod>` : ''}
   </url>`).join('\n')}
 </urlset>`;
 
-  const publicDir = path.join(process.cwd(), 'public');
+  const publicDir = path.join(process.cwd(), 'dist');
   if (!fs.existsSync(publicDir)) {
     fs.mkdirSync(publicDir);
   }
