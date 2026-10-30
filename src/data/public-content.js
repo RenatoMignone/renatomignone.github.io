@@ -35,7 +35,7 @@ export const bio = `My interest in security began during my Computer Engineering
 
 The degree gave me practical experience across systems security, secure web applications, networks, and machine learning for cybersecurity. The AI and Cybersecurity course helped shape my interest in how AI can support security analysis and how AI systems themselves can fail.
 
-At **Huawei Research**, I worked on privacy-preserving authorization for my master’s thesis. Alongside that research, I built open-source tools for AI agents, including **VitaeContext**. I now collaborate on an early-stage research project with the **Agentic Systems Lab at ETH Zurich**, studying how manipulated observations can affect adaptive agents’ later decisions and evidence acquisition. I want to keep developing these interests through security engineering and research.`;
+At **Huawei Research**, I worked on privacy-preserving authorization for my master’s thesis. Alongside that research, I built open-source tools for AI agents, including **VitaeContext**. I now conduct security research with the **Agentic Systems Lab at ETH Zurich**, studying how manipulated observations can affect adaptive agents’ later decisions and evidence acquisition. I want to keep developing these interests through security engineering and research.`;
 
 function getImage(relativePath) { return relativePath; }
 
@@ -73,7 +73,7 @@ function withCardImageMeta(items) {
 
 const experienceEntries = [
   {
-    role: 'Research Collaboration - Adaptive Agent Security',
+    role: 'Security Researcher - Adaptive Agents',
     org: 'ETH Agentic Systems Lab',
     location: 'Zürich, Switzerland',
     period: 'September 2026 to Present',
@@ -99,9 +99,9 @@ const experienceEntries = [
       },
     ],
     bullets: [
-      'Working on a research project with the **Agentic Systems Lab at ETH Zurich**, investigating failure propagation in adaptive agents.',
+      'Conducting security research with the **Agentic Systems Lab at ETH Zurich**, investigating failure propagation and robustness in adaptive agents.',
       '**Research question:** How can a manipulated observation affect an agent’s later decisions and the evidence it chooses to acquire?',
-      '**Current stage:** Threat modeling and preparation of initial experiments on observation-driven failure propagation and recovery. This is an early-stage research collaboration; experimental findings are not yet available.',
+      '**Research approach:** Developing threat models and experimental methodology to study how observation manipulation influences agent decisions, evidence acquisition, and recovery.',
     ],
   },
   {
