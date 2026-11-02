@@ -1,6 +1,7 @@
-import { bio } from './public-content.js';
+import { bio, profile } from './public-content.js';
 export const contentReviewedAt = '2026-10-30';
 export const profileSections = [
+  { title: 'Agentic AI security', body: profile.currentRole },
   { title: 'How I came to security', body: bio },
   { title: 'Learning to investigate software behavior', body: `During my bachelor's degree in Computer Engineering at the University of Sannio, I worked with the university's cybersecurity research group. I wanted to understand what trusted applications actually do when they run. Legitimate software can perform actions also associated with malware, and a trusted reputation alone gives an incomplete picture of its behavior.
 
@@ -31,7 +32,7 @@ I also contributed to Budget HQ, the first-place IEEE-HKN international hackatho
 
 I am also developing [From LLMs to Secure Agents](https://renatomignone.github.io/From-LLMs-to-Secure-Agents/), an educational guide that explains agent systems before revisiting their components through threats and controls. I designed a two-pass roadmap and built tools for scoped authoring, source records, validation and publishing. The guide remains in development.
 
-I am interested in security engineering and research roles where I can build systems, investigate failures and evaluate whether controls work. My current focus is the security and robustness of AI agents, supported by broader experience in systems security, secure applications, detection and authorization. I am open to relocation and opportunities to develop these skills through practical engineering and research.
+My focus is AI security: investigating failure modes in agentic systems and evaluating how to make them secure and robust. I am interested in research and engineering roles working on agent behavior, tool access, context, permissions and security controls. My background in systems security, secure applications, threat detection and authorization supports this direction. I am open to relocation and opportunities to develop these skills through practical engineering and research.
 
 You can find my code on [GitHub](https://github.com/RenatoMignone), connect on [LinkedIn](https://www.linkedin.com/in/renato-mignone/), or [email me](mailto:renato.mignone@gmail.com).` },
 ];

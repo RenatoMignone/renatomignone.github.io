@@ -4,10 +4,13 @@ const b2BernTeamWorkImage = 'project:B-to-Bern/assets/team-work.webp';
 
 export const profile = {
   name: 'Renato Mignone',
+  focusTitle: 'Agentic AI Security.',
+  roleTitle: 'AI Security Researcher',
+  siteTitle: 'Renato Mignone | Agentic AI Security',
   relocationNote: 'Always open to relocation for new experiences.',
   status: 'Open to opportunities',
   currentRole:
-    'I build and investigate software systems, with experience in systems security, threat detection, and privacy-preserving authorization. My current work focuses on the security and robustness of AI agents.',
+    'I research how AI agents fail and how to make them secure and robust. My work draws on systems security, threat detection, and privacy-preserving authorization.',
   avatarUrl: '/renato-mignone-profile.webp',
   avatarAlt: 'Portrait of Renato Mignone',
   avatarWidth: 1000,

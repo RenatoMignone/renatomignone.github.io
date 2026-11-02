@@ -79,24 +79,24 @@ const defaultSocialImageAlt = 'Renato Mignone security engineering portfolio pre
 const headByTab = {
   profile: {
     title: 'Professional Background | Renato Mignone',
-    description: 'My path through software-security research, cybersecurity engineering, authorization and AI agent systems.',
+    description: 'My path into AI security, from software-security research and privacy-preserving authorization to the security of agentic systems.',
     canonical: `${siteUrl}/profile/`,
     ogTitle: 'Professional Background | Renato Mignone',
-    ogDescription: 'Security engineering, research and the experiences behind my current work.',
+    ogDescription: 'AI security research and the experiences behind my work on agentic systems.',
     ogUrl: `${siteUrl}/profile/`,
   },
   about: {
-    title: 'Renato Mignone | Security Engineering & Research',
+    title: profile.siteTitle,
     description:
-      'Security engineering and research across software, systems, threat detection and authorization, with a current focus on AI agent security.',
+      profile.currentRole,
     canonical: 'https://renatomignone.github.io/',
-    ogTitle: 'Renato Mignone | Security Engineering & Research',
+    ogTitle: profile.siteTitle,
     ogDescription:
-      'Security engineering and research across systems, detection, authorization and AI agents. Research collaboration with the Agentic Systems Lab at ETH Zurich.',
+      'Agentic AI security research with the Agentic Systems Lab at ETH Zurich, supported by experience in systems security, threat detection and privacy-preserving authorization.',
     ogUrl: 'https://renatomignone.github.io/',
-    twitterTitle: 'Renato Mignone | Security Engineering & Research',
+    twitterTitle: profile.siteTitle,
     twitterDescription:
-      'Security engineering and research across systems, detection, authorization and AI agents. Research collaboration with the Agentic Systems Lab at ETH Zurich.',
+      'Agentic AI security research with the Agentic Systems Lab at ETH Zurich, supported by experience in systems security, threat detection and privacy-preserving authorization.',
   },
   experience: {
     title: 'Experience | Renato Mignone',
@@ -295,9 +295,9 @@ function getPersonSchema() {
     name: profile.name,
     url: `${siteUrl}/`,
     image: profileImageUrl || `${siteUrl}/og-preview.png`,
-    jobTitle: 'Security Engineer',
+    jobTitle: profile.roleTitle,
     description:
-      'Security engineer with experience across systems security, detection and authorization, currently collaborating on agent-security research.',
+      profile.currentRole,
     alumniOf: [
       { '@type': 'CollegeOrUniversity', name: 'Politecnico di Torino', url: 'https://www.polito.it/' },
       { '@type': 'CollegeOrUniversity', name: 'Università degli Studi del Sannio-Benevento', url: 'https://www.unisannio.it/' },
@@ -708,7 +708,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-bgBase transition-colors duration-200">
-      <Helmet>
+      <Helmet defer={false}>
         {activeTab !== 'notfound' && <link rel="describedby" href={`${siteUrl}/llms.txt`} />}
         {activeTab !== 'notfound' && <link rel="alternate" type="text/markdown" href={`${siteUrl}${activeTab === 'profile' ? '/profile.md' : pageHead.canonical?.replace(siteUrl, '') + 'index.md'}`} />}
 

@@ -25,7 +25,7 @@ export default function Sidebar({ profile, isDarkMode, onToggleDarkMode }) {
         </span>
         <span>
           <span className="block text-sm font-semibold tracking-tight text-textPrimary">{profile.name}</span>
-          <span className="sidebar-role block font-mono text-[10px] uppercase tracking-[0.14em]">Security Engineer</span>
+          <span className="sidebar-role block font-mono text-[10px] uppercase tracking-[0.14em]">{profile.roleTitle}</span>
         </span>
       </a>
 

@@ -27,7 +27,7 @@ export default function About({ bio, profile, projects, onNavigate, onProjectSel
         <div>
           <p className="eyebrow">Hello, I&apos;m Renato</p>
           <h1 className="hero-title mt-4 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-[-0.045em] md:text-6xl md:leading-[1.12]">
-            Security Engineer.
+            {profile.focusTitle}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-textSecondary">
             {profile.currentRole}
@@ -52,7 +52,7 @@ export default function About({ bio, profile, projects, onNavigate, onProjectSel
       <section className="section-space grid gap-10 lg:grid-cols-[0.55fr_1.45fr]">
         <div>
           <p className="eyebrow">Overview</p>
-          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">Software, systems, and the path into security.</h2>
+          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">My path into AI security.</h2>
         </div>
         <div className="prose-intro">
           {paragraphs.map((paragraph) => (

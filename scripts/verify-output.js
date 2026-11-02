@@ -19,7 +19,7 @@ for (const file of files) {
   checked++;
 }
 const home = read('index.html');
-assert.match(home, /Security Engineering &amp; Research/);
+assert.match(home, /Agentic AI Security/);
 if (!fs.readdirSync('src/content/blog').some(file => file.endsWith('.md'))) assert.doesNotMatch(home.match(/<nav[\s\S]*?<\/nav>/)?.[0] || '', /href="\/blog\/"/);
 assert.equal(featuredProjectKeys.length, 4);
 let previous = -1;
