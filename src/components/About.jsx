@@ -35,7 +35,7 @@ export default function About({ bio, profile, projects, onNavigate, onProjectSel
           <div className="mt-7 flex flex-wrap gap-2">
             {profile.links.map((link) => (
               <a key={link.label} href={link.href} target={link.icon === 'email' ? undefined : '_blank'} rel={link.icon === 'email' ? undefined : 'me noopener noreferrer'} className={link.icon === 'email' ? 'primary-button' : 'social-button'}>
-                <LinkIcon kind={link.icon} /> {link.icon === 'email' ? 'Email me' : link.label}
+                <LinkIcon kind={link.icon} />{` ${link.icon === 'email' ? 'Email me' : link.label}`}
               </a>
             ))}
           </div>
@@ -52,7 +52,7 @@ export default function About({ bio, profile, projects, onNavigate, onProjectSel
       <section className="section-space grid gap-10 lg:grid-cols-[0.55fr_1.45fr]">
         <div>
           <p className="eyebrow">Overview</p>
-          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">My path into AI security.</h2>
+          <h2 className="gradient-heading mt-4 text-2xl font-semibold tracking-tight">My path into AI safety and security.</h2>
         </div>
         <div className="prose-intro">
           {paragraphs.map((paragraph) => (
@@ -106,8 +106,8 @@ export default function About({ bio, profile, projects, onNavigate, onProjectSel
       <section className="contact-panel mb-16 grid gap-8 rounded-3xl px-6 py-10 text-white shadow-lg md:px-10 md:py-12 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-60">Get in touch</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Let’s discuss security engineering, research, or an opportunity.</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 opacity-75">{profile.relocationNote}</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Let’s talk about AI safety and security.</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 opacity-75">I’m happy to exchange ideas about agent behavior, tool access and evaluation.</p>
         </div>
         <a href="mailto:renato.mignone@gmail.com" className="inline-flex w-fit items-center gap-2 rounded-full bg-bgBase px-5 py-3 text-sm font-medium text-textPrimary transition hover:bg-accent hover:text-white">
           Send me an email <Arrow />

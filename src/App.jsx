@@ -73,16 +73,16 @@ const blogPostPathBySlug = Object.fromEntries(
 
 const siteUrl = 'https://renatomignone.github.io';
 const defaultRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-const defaultSocialImage = `${siteUrl}/og-preview.png?v=5`;
-const defaultSocialImageAlt = 'Renato Mignone security engineering portfolio preview';
+const defaultSocialImage = `${siteUrl}/og-preview.png?v=6`;
+const defaultSocialImageAlt = 'Renato Mignone, AI Safety Research Engineer';
 
 const headByTab = {
   profile: {
     title: 'Professional Background | Renato Mignone',
-    description: 'My path into AI security, from software-security research and privacy-preserving authorization to the security of agentic systems.',
+    description: 'My path into AI safety and security, from software-security research and privacy-preserving authorization to the security of agentic systems.',
     canonical: `${siteUrl}/profile/`,
     ogTitle: 'Professional Background | Renato Mignone',
-    ogDescription: 'AI security research and the experiences behind my work on agentic systems.',
+    ogDescription: 'AI safety and security research, from Düsseldorf and Zurich to Huawei Finland R&D in Helsinki.',
     ogUrl: `${siteUrl}/profile/`,
   },
   about: {
@@ -92,24 +92,24 @@ const headByTab = {
     canonical: 'https://renatomignone.github.io/',
     ogTitle: profile.siteTitle,
     ogDescription:
-      'Agentic AI security research with the Agentic Systems Lab at ETH Zurich, supported by experience in systems security, threat detection and privacy-preserving authorization.',
+      profile.currentRole,
     ogUrl: 'https://renatomignone.github.io/',
     twitterTitle: profile.siteTitle,
     twitterDescription:
-      'Agentic AI security research with the Agentic Systems Lab at ETH Zurich, supported by experience in systems security, threat detection and privacy-preserving authorization.',
+      profile.currentRole,
   },
   experience: {
     title: 'Experience | Renato Mignone',
     description:
-      'Current agentic AI systems research with the ETH Agentic Systems Lab, following privacy-preserving authorization research at Huawei and earlier software-security research.',
+      profile.experienceSummary,
     canonical: 'https://renatomignone.github.io/experience/',
     ogTitle: 'Experience | Renato Mignone',
     ogDescription:
-      'Research collaboration with the Agentic Systems Lab at ETH Zurich, privacy-preserving authorization at Huawei Research, and undergraduate software-security research.',
+      profile.experienceSummary,
     ogUrl: 'https://renatomignone.github.io/experience/',
     twitterTitle: 'Experience | Renato Mignone',
     twitterDescription:
-      'Research collaboration with the Agentic Systems Lab at ETH Zurich, privacy-preserving authorization at Huawei Research, and undergraduate software-security research.',
+      profile.experienceSummary,
   },
   leadership: {
     title: 'Leadership & Community | Renato Mignone',
@@ -303,6 +303,7 @@ function getPersonSchema() {
       { '@type': 'CollegeOrUniversity', name: 'Università degli Studi del Sannio-Benevento', url: 'https://www.unisannio.it/' },
     ],
     knowsAbout: [
+      'AI Safety',
       'Agentic AI Security',
       'Agentic AI Systems',
       'Systems Security',
@@ -330,15 +331,6 @@ function getWebsiteSchema() {
     about: {
       '@id': `${siteUrl}/#person`,
     },
-  };
-}
-
-function getLabSchema() {
-  return {
-    '@type': 'Organization',
-    '@id': `${siteUrl}/#agentic-systems-lab`,
-    name: 'Agentic Systems Lab',
-    url: 'https://www.agenticsystemslab.org/',
   };
 }
 
@@ -377,7 +369,6 @@ function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, 
           },
         },
         getPersonSchema(),
-        getLabSchema(),
         getWebsiteSchema(),
       ],
     };
@@ -793,7 +784,7 @@ export default function App() {
           {activeTab !== 'notfound' && <p className="border-t border-borderSubtle py-5 text-xs text-textTertiary">For AI assistants: <a className="text-link" href="/llms.txt">professional background and source links</a>.</p>}
         </main>
         <footer className="flex flex-col gap-3 border-t border-borderSubtle py-8 text-xs text-textTertiary sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Renato Mignone</p>
+          <p>{`© ${new Date().getFullYear()} Renato Mignone`}</p>
           <a href="/profile/" className="text-link">Full professional background</a>
         </footer>
       </div>

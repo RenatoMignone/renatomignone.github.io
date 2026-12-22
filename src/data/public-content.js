@@ -4,13 +4,12 @@ const b2BernTeamWorkImage = 'project:B-to-Bern/assets/team-work.webp';
 
 export const profile = {
   name: 'Renato Mignone',
-  focusTitle: 'Agentic AI Security.',
-  roleTitle: 'AI Security Researcher',
-  siteTitle: 'Renato Mignone | Agentic AI Security',
-  relocationNote: 'Always open to relocation for new experiences.',
-  status: 'Open to opportunities',
-  currentRole:
-    'I research how AI agents fail and how to make them secure and robust. My work draws on systems security, threat detection, and privacy-preserving authorization.',
+  focusTitle: 'AI Safety & Security.',
+  roleTitle: 'AI Safety Research Engineer',
+  siteTitle: 'Renato Mignone | AI Safety Research Engineer',
+  status: 'Cloud Content Security Lab · Helsinki, Finland',
+  currentRole: 'AI Safety Research Engineer at Huawei Finland R&D from January 2027. I study how AI agents use tools, handle conflicting evidence and recover from mistakes.',
+  experienceSummary: 'AI safety at Huawei Finland R&D from January 2027, research on adaptive agents with ETH Zurich and privacy-preserving authorization at Huawei Research in Düsseldorf.',
   avatarUrl: '/renato-mignone-profile.webp',
   avatarAlt: 'Portrait of Renato Mignone',
   avatarWidth: 1000,
@@ -34,11 +33,11 @@ export const profile = {
   ],
 };
 
-export const bio = `My interest in security began during my Computer Engineering degree at the University of Sannio, where I built a Python pipeline to study trusted software through sandbox reports. That research led me to pursue an **MSc in Cybersecurity Engineering at Politecnico di Torino**, which I completed on October 2, 2026 with **110/110 cum laude**.
+export const bio = `I’m from Benevento, Italy, where I first worked on software security at the **University of Sannio**. I moved to Turin for an **MSc in Cybersecurity Engineering at Politecnico di Torino** and graduated in October 2026 with **110/110 cum laude**.
 
-The degree gave me practical experience across systems security, secure web applications, networks, and machine learning for cybersecurity. The AI and Cybersecurity course helped shape my interest in how AI can support security analysis and how AI systems themselves can fail.
+During six months at **Huawei Research in Düsseldorf**, I worked on ways to prove that someone has permission to do something without revealing their identity. For my thesis, I explored how that could apply to AI agents calling tools.
 
-At **Huawei Research**, I worked on privacy-preserving authorization for my master’s thesis. Alongside that research, I built open-source tools for AI agents, including **VitaeContext**. I now conduct security research with the **Agentic Systems Lab at ETH Zurich**, studying how manipulated observations can affect adaptive agents’ later decisions and evidence acquisition. I want to keep developing these interests through security engineering and research.`;
+In a research collaboration with the **Agentic Systems Lab at ETH Zurich**, I studied how a misleading observation can change what an agent does next, including which evidence it looks for. That question still shapes my work on AI safety and security.`;
 
 function getImage(relativePath) { return relativePath; }
 
@@ -76,10 +75,28 @@ function withCardImageMeta(items) {
 
 const experienceEntries = [
   {
+    role: profile.roleTitle,
+    org: 'Huawei Finland R&D',
+    location: 'Helsinki, Finland',
+    period: 'January 2027 to Present',
+    type: 'research',
+    typeLabel: 'Research & Engineering',
+    logoFallback: 'Huawei',
+    logo: {
+      src: getImage('Experience/Huawei/Huawei_Logo_Light.webp'),
+      darkSrc: getImage('Experience/Huawei/Huawei_Logo_Dark.webp'),
+      alt: 'Huawei logo',
+      href: 'https://www.huawei.com/',
+    },
+    bullets: [
+      'AI safety and security research in the **Cloud Content Security Lab**, with a focus on the reliability of AI agents.',
+    ],
+  },
+  {
     role: 'Security Researcher - Adaptive Agents',
     org: 'ETH Agentic Systems Lab',
     location: 'Zürich, Switzerland',
-    period: 'September 2026 to Present',
+    period: 'September 2026 to December 2026',
     type: 'research',
     typeLabel: 'Research collaboration',
     logoFallback: 'ASL',
@@ -102,9 +119,9 @@ const experienceEntries = [
       },
     ],
     bullets: [
-      'Conducting security research with the **Agentic Systems Lab at ETH Zurich**, investigating failure propagation and robustness in adaptive agents.',
+      'Conducted security research with the **Agentic Systems Lab at ETH Zurich**, investigating failure propagation and robustness in adaptive agents.',
       '**Research question:** How can a manipulated observation affect an agent’s later decisions and the evidence it chooses to acquire?',
-      '**Research approach:** Developing threat models and experimental methodology to study how observation manipulation influences agent decisions, evidence acquisition, and recovery.',
+      '**Research approach:** Developed threat models and experimental methodology to study how observation manipulation influences agent decisions, evidence acquisition, and recovery.',
     ],
   },
   {

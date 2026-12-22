@@ -1,8 +1,8 @@
 import { bio, profile } from './public-content.js';
-export const contentReviewedAt = '2026-10-30';
+export const contentReviewedAt = '2026-12-22';
 export const profileSections = [
-  { title: 'Agentic AI security', body: profile.currentRole },
-  { title: 'How I came to security', body: bio },
+  { title: 'AI safety and security', body: profile.currentRole },
+  { title: 'From Benevento to Zurich', body: bio },
   { title: 'Learning to investigate software behavior', body: `During my bachelor's degree in Computer Engineering at the University of Sannio, I worked with the university's cybersecurity research group. I wanted to understand what trusted applications actually do when they run. Legitimate software can perform actions also associated with malware, and a trusted reputation alone gives an incomplete picture of its behavior.
 
 For my thesis, I built a Python pipeline to collect and normalize sandbox reports from Hybrid Analysis, VirusTotal and ANY.RUN. The work combined asynchronous execution, multithreading, structured data and behavioral analysis. I reviewed 60 MITRE ATT&CK techniques, organized observations into 12 categories, and studied 36 binaries across ten software categories. The conclusions are bounded by that sample and the sandbox environments. The [thesis and dataset](https://doi.org/10.5281/zenodo.19262869) are public.
@@ -28,11 +28,12 @@ I also designed and analyzed a proposed authorization architecture for agentic w
 At Hack Apertus 2026, our four-person team built [B2Bern](/projects/B-to-Bern/), a research navigator connecting company needs to public expertise in Bern. We combined an Apertus-based agent workflow, hybrid retrieval, evidence assessment and cited reporting. The team won the Bern Economic Development Agency challenge and placed second overall. It was a hackathon prototype, with shared team ownership.
 
 I also contributed to Budget HQ, the first-place IEEE-HKN international hackathon project, and supported technical operations and partnerships for the Mu Nu chapter from April 2025 to June 2026. I became a lifetime IEEE-HKN member in December 2025. I am a community member of OWASP's GenAI Security Project, following its agentic-security work.` },
-  { title: 'Current research and next steps', body: `Since September 2026, I have been conducting security research with the Agentic Systems Lab at ETH Zurich. My work investigates how manipulated observations can influence an adaptive agent's later decisions and the evidence it chooses to acquire. I develop threat models and experimental methodology for studying failure propagation and recovery, connecting individual observations to the behavior of the wider agent system.
+  { title: 'Adaptive agents and AI security', body: `From September to December 2026, I collaborated with the Agentic Systems Lab at ETH Zurich. I investigated how manipulated observations can influence an adaptive agent's later decisions and the evidence it chooses to acquire. I developed threat models and experimental methodology for studying failure propagation and recovery, connecting individual observations to the behavior of the wider agent system.
 
-I am also developing [From LLMs to Secure Agents](https://renatomignone.github.io/From-LLMs-to-Secure-Agents/), an educational guide that explains agent systems before revisiting their components through threats and controls. I designed a two-pass roadmap and built tools for scoped authoring, source records, validation and publishing. The guide remains in development.
+I am also developing [From LLMs to Secure Agents](https://renatomignone.github.io/From-LLMs-to-Secure-Agents/), an educational guide that explains agent systems before revisiting their components through threats and controls. I designed a two-pass roadmap and built tools for scoped authoring, source records, validation and publishing. The guide remains in development.` },
+  { title: 'AI safety at Huawei Finland R&D', body: `From January 2027, my role is AI Safety Research Engineer in the Cloud Content Security Lab at Huawei Finland R&D in Helsinki, Finland.
 
-My focus is AI security: investigating failure modes in agentic systems and evaluating how to make them secure and robust. I am interested in research and engineering roles working on agent behavior, tool access, context, permissions and security controls. My background in systems security, secure applications, threat detection and authorization supports this direction. I am open to relocation and opportunities to develop these skills through practical engineering and research.
+My earlier work on authorization and adaptive agents left me interested in how a system decides when an agent can act. An agent may have permission to use a tool and still act on unreliable information. I’m particularly interested in how to test for that gap and when to ask a person to intervene.
 
 You can find my code on [GitHub](https://github.com/RenatoMignone), connect on [LinkedIn](https://www.linkedin.com/in/renato-mignone/), or [email me](mailto:renato.mignone@gmail.com).` },
 ];

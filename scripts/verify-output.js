@@ -19,7 +19,19 @@ for (const file of files) {
   checked++;
 }
 const home = read('index.html');
-assert.match(home, /Agentic AI Security/);
+for (const file of ['index.html', 'index.md', 'profile/index.html', 'profile.md', 'llms.txt', 'llms-full.txt']) {
+  const page = read(file);
+  assert.match(page, /AI Safety Research Engineer/);
+  assert.match(page, /January 2027/);
+  assert.doesNotMatch(page, /Open to opportunities|I now conduct security research|Since September 2026/);
+}
+for (const file of ['experience/index.html', 'experience/index.md', 'llms-full.txt']) {
+  const page = read(file);
+  assert.match(page, /January 2027 to Present/);
+  assert.match(page, /Cloud Content Security Lab/);
+  assert.match(page, /September 2026 to December 2026/);
+  assert.doesNotMatch(page, /September 2026 to Present/);
+}
 if (!fs.readdirSync('src/content/blog').some(file => file.endsWith('.md'))) assert.doesNotMatch(home.match(/<nav[\s\S]*?<\/nav>/)?.[0] || '', /href="\/blog\/"/);
 assert.equal(featuredProjectKeys.length, 4);
 let previous = -1;
