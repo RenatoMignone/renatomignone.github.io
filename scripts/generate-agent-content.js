@@ -16,9 +16,15 @@ function write(file, body) {
 function document(title, canonical, body) {
   return `# ${title}\n\nCanonical: ${url(canonical)}\nEditorial review: ${contentReviewedAt}\n\n${body}`;
 }
+function mediaUrl(href) {
+  if (href.startsWith('project:')) {
+    return `https://github.com/RenatoMignone/renatomignone.github.io/blob/main/src/resources/Projects/${href.slice(8)}`;
+  }
+  return href.startsWith('/') ? url(href) : href;
+}
 function entry(item) {
   const heading = item.role || item.degree || item.title;
-  const links = [item.logo, ...(item.mediaLinks || [])].filter(l => l?.href).map(l => `[${l.alt || 'Source'}](${l.href.startsWith('/') ? url(l.href) : l.href})`);
+  const links = [item.logo, ...(item.mediaLinks || [])].filter(l => l?.href).map(l => `[${l.alt || 'Source'}](${mediaUrl(l.href)})`);
   if (item.link) links.unshift(`[${item.linkLabel || 'Source'}](${item.link})`);
   return `## ${heading}\n\n${[item.org || item.institution, item.period || item.date, item.location, item.grade, item.subtitle].filter(Boolean).join(' · ')}\n\n${item.description || ''}\n\n${[...(item.bullets || []), ...(item.highlights || [])].map(b => '- ' + b).join('\n')}\n\n${item.courses?.map(c => `- ${c.name}: ${c.grade}`).join('\n') || ''}\n\n${links.join(' · ')}`;
 }
@@ -64,6 +70,6 @@ const coreLinks = [
   ...sections.map(([slug, title]) => [title, `/${slug}/index.md`, `Public ${title.toLowerCase()} records.`]),
   ['Projects', '/projects/index.md', 'Problem, contribution, results, scope and source links for every project.'],
 ];
-write('llms.txt', `# Renato Mignone\n\n> ${profile.currentRole}\n\nEnglish-language public professional context. Editorial review: ${contentReviewedAt}. Earlier work includes a September to December 2026 research collaboration with the Agentic Systems Lab at ETH Zurich and privacy-preserving authorization at Huawei Research in Düsseldorf. Project summaries distinguish academic work, prototypes and demonstrated results.\n\n## Professional context\n\n${coreLinks.map(([name, href, note]) => `- [${name}](${url(href)}): ${note}`).join('\n')}\n\n## Selected project documentation\n\n${featuredProjectKeys.map(key => projects.find(p => p.key === key)).map(p => `- [${p.name}](${url(route(p) + 'index.md')}): ${p.problem}`).join('\n')}\n\n## Optional\n\n- [From LLMs to Secure Agents](${url('/projects/From-LLMs-to-Secure-Agents/index.md')}): Educational guide in development.\n- [Sitemap](${url('/sitemap.xml')}): Canonical HTML pages.\n`);
+write('llms.txt', `# Renato Mignone\n\n> ${profile.currentRole}\n\nEnglish-language public professional context. Editorial review: ${contentReviewedAt}.\n\n${profile.journey}\n\n${profile.labHistory} Before that, I worked on privacy-preserving authorization at Huawei Research in Düsseldorf. Project summaries distinguish academic work, prototypes and demonstrated results.\n\n## Professional context\n\n${coreLinks.map(([name, href, note]) => `- [${name}](${url(href)}): ${note}`).join('\n')}\n\n## Selected project documentation\n\n${featuredProjectKeys.map(key => projects.find(p => p.key === key)).map(p => `- [${p.name}](${url(route(p) + 'index.md')}): ${p.problem}`).join('\n')}\n\n## Optional\n\n- [From LLMs to Secure Agents](${url('/projects/From-LLMs-to-Secure-Agents/index.md')}): Educational guide in development.\n- [Sitemap](${url('/sitemap.xml')}): Canonical HTML pages.\n`);
 write('llms-full.txt', document('Renato Mignone: complete professional context', '/profile/', `${profileMarkdown}\n\n${sections.map(([, title, items]) => `# ${title}\n\n${items.map(entry).join('\n\n')}`).join('\n\n')}\n\n# Project summaries\n\n${projects.map(brief).join('\n\n')}`));
 console.log(`Generated agent context and Markdown for ${projects.length} projects.`);

@@ -5,7 +5,7 @@ function resolve(value) {
   if (Array.isArray(value)) return value.map(resolve);
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.entries(value).map(([key, item]) => [key,
-    (key === 'src' || key === 'darkSrc') && typeof item === 'string'
+    typeof item === 'string' && (key === 'src' || key === 'darkSrc' || (key === 'href' && item.startsWith('project:')))
       ? item.startsWith('project:') ? projectImages[`../resources/Projects/${item.slice(8)}`] : images[`../resources/images/${item}`] || item
       : resolve(item)]));
 }

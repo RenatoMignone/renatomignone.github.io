@@ -39,7 +39,7 @@ export default function About({ bio, profile, projects, onNavigate, onProjectSel
               </a>
             ))}
           </div>
-          <p className="mt-5 font-mono text-[11px] text-textTertiary">{profile.status}</p>
+          <p className="mt-5 font-mono text-[11px] text-textTertiary">{profile.journey}</p>
         </div>
 
         <div className="hidden w-full lg:block">
@@ -56,7 +56,7 @@ export default function About({ bio, profile, projects, onNavigate, onProjectSel
         </div>
         <div className="prose-intro">
           {paragraphs.map((paragraph) => (
-            <ReactMarkdown key={paragraph} remarkPlugins={[remarkGfm]} components={{ p: ({ children }) => <p>{children}</p>, strong: ({ children }) => <strong>{children}</strong> }}>
+            <ReactMarkdown key={paragraph} remarkPlugins={[remarkGfm]} components={{ a: ({ href, children }) => <a className="text-link" href={href}>{children}</a>, p: ({ children }) => <p>{children}</p>, strong: ({ children }) => <strong>{children}</strong> }}>
               {paragraph}
             </ReactMarkdown>
           ))}

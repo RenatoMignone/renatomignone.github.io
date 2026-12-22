@@ -7,9 +7,11 @@ export const profile = {
   focusTitle: 'AI Safety & Security.',
   roleTitle: 'AI Safety Research Engineer',
   siteTitle: 'Renato Mignone | AI Safety Research Engineer',
-  status: 'Cloud Content Security Lab · Helsinki, Finland',
-  currentRole: 'AI Safety Research Engineer at Huawei Finland R&D from January 2027. I study how AI agents use tools, handle conflicting evidence and recover from mistakes.',
-  experienceSummary: 'AI safety at Huawei Finland R&D from January 2027, research on adaptive agents with ETH Zurich and privacy-preserving authorization at Huawei Research in Düsseldorf.',
+  currentRole: 'AI Safety Research Engineer at Huawei Finland R&D in Helsinki, Finland, starting in January 2027. I focus on the safety and security of AI agents.',
+  journey: 'Benevento → Turin → Düsseldorf → Zurich → Helsinki',
+  backgroundSummary: 'Renato Mignone’s path from Benevento and Turin in Italy to Düsseldorf in Germany, Zurich in Switzerland and Huawei Finland R&D in Helsinki, Finland.',
+  labHistory: 'From September to December 2026, I worked with the Agentic Systems Lab at ETH Zurich on the security of adaptive AI agents.',
+  experienceSummary: 'AI safety at Huawei Finland R&D in Helsinki from January 2027, adaptive agents with the Agentic Systems Lab at ETH Zurich and privacy research in Düsseldorf.',
   avatarUrl: '/renato-mignone-profile.webp',
   avatarAlt: 'Portrait of Renato Mignone',
   avatarWidth: 1000,
@@ -33,11 +35,13 @@ export const profile = {
   ],
 };
 
-export const bio = `I’m from Benevento, Italy, where I first worked on software security at the **University of Sannio**. I moved to Turin for an **MSc in Cybersecurity Engineering at Politecnico di Torino** and graduated in October 2026 with **110/110 cum laude**.
+export const bio = `I’m from **Benevento, Italy**, where I studied Computer Engineering at the University of Sannio. I moved to **Turin** for my MSc in Cybersecurity Engineering at Politecnico di Torino and graduated in October 2026 with **110/110 cum laude**.
 
-During six months at **Huawei Research in Düsseldorf**, I worked on ways to prove that someone has permission to do something without revealing their identity. For my thesis, I explored how that could apply to AI agents calling tools.
+I spent six months at **Huawei Research in Düsseldorf, Germany**, working on privacy-preserving authorization for [my master’s thesis](https://webthesis.biblio.polito.it/42426/?template=default). I explored how AI agents could prove they have permission to use a tool while revealing as little personal information as possible.
 
-In a research collaboration with the **Agentic Systems Lab at ETH Zurich**, I studied how a misleading observation can change what an agent does next, including which evidence it looks for. That question still shapes my work on AI safety and security.`;
+I then worked with the **Agentic Systems Lab at ETH Zurich** in Switzerland. I studied how a misleading observation can affect an agent’s next decision and even which evidence it looks for.
+
+In January 2027, I start my role as an **AI Safety Research Engineer** with the **Cloud Content Security Lab** at **Huawei Finland R&D** in **Helsinki, Finland**.`;
 
 function getImage(relativePath) { return relativePath; }
 
@@ -94,11 +98,11 @@ const experienceEntries = [
   },
   {
     role: 'Security Researcher - Adaptive Agents',
-    org: 'ETH Agentic Systems Lab',
+    org: 'Agentic Systems Lab at ETH Zurich',
     location: 'Zürich, Switzerland',
     period: 'September 2026 to December 2026',
     type: 'research',
-    typeLabel: 'Research collaboration',
+    typeLabel: 'Research',
     logoFallback: 'ASL',
     logo: {
       src: getImage('Experience/AgenticSystemsLab/Agentic_Systems_Lab_Mark.webp'),
@@ -119,7 +123,7 @@ const experienceEntries = [
       },
     ],
     bullets: [
-      'Conducted security research with the **Agentic Systems Lab at ETH Zurich**, investigating failure propagation and robustness in adaptive agents.',
+      'Worked with the **Agentic Systems Lab at ETH Zurich** on how errors propagate in adaptive AI agents.',
       '**Research question:** How can a manipulated observation affect an agent’s later decisions and the evidence it chooses to acquire?',
       '**Research approach:** Developed threat models and experimental methodology to study how observation manipulation influences agent decisions, evidence acquisition, and recovery.',
     ],
@@ -295,7 +299,7 @@ const educationEntries = [
       '**Systems security research:** Triaged 60 eBPF vulnerability patches and analyzed five Linux 6.8 cases from source to runtime, confirming one verifier taint-tracking bypass and one bounded 54-byte intra-packet overflow without claiming kernel RCE or privilege escalation.',
       '**AI for cybersecurity:** Trained and evaluated neural, graph, sequence, anomaly-detection, and transformer pipelines. Selected results include 0.82 test macro F1 for the strongest malware models, 92% anomaly recall, and a shortcut-learning test in which Brute Force recall fell from 94% to 5% after one destination-port pattern changed.',
       '**Applied security engineering:** Built work across secure web authorization, VPN architectures, GNSS spoofing analysis, digital forensics, QEMU emulation, FreeRTOS, MPU concepts, and ARM Cortex-M systems.',
-      '**Master’s research at Huawei:** Researched policy-based anonymous tokens for privacy-preserving authorization at Huawei Research, Data and Privacy Protection Lab. The work covered scoped policy, quota, endpoint, and tool-call checks, and studied how the privacy-enhancing technology could be applied to authorization in Agentic AI workflows.',
+      '**[Master’s research at Huawei](https://webthesis.biblio.polito.it/42426/?template=default):** Researched policy-based anonymous tokens for privacy-preserving authorization at Huawei Research, Data and Privacy Protection Lab. The work covered scoped policy, quota, endpoint, and tool-call checks, and studied how the privacy-enhancing technology could be applied to authorization in Agentic AI workflows.',
     ],
     courses: [
       { name: 'Information Systems Security', code: '02TYMUV', grade: '29/30' },

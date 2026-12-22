@@ -66,4 +66,27 @@ for (const file of ['profile.md', 'llms-full.txt', 'llms.txt']) {
   assert.doesNotMatch(read(file), /career-os|weak reject|application history|task-workspace|PKC 2027|1,264\.948/);
 }
 assert.ok(fs.existsSync('dist/projects/AgentKit_SEO/index.html'));
+
+for (const file of ['index.html', 'profile/index.html', 'experience/index.html', 'index.md', 'profile.md', 'experience/index.md', 'llms.txt', 'llms-full.txt']) {
+  const page = read(file);
+  assert.match(page.replace(/<[^>]*>|\*\*/g, ''), /worked with the Agentic Systems Lab at ETH Zurich/i, file);
+  assert.doesNotMatch(page, /research collaboration|collaborated with the Agentic Systems Lab/i, file);
+  if (!file.startsWith('experience')) for (const city of ['Benevento', 'Turin', 'Düsseldorf', 'Helsinki']) assert.ok(page.includes(city), file + ': ' + city);
+}
+for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
+  const html = read(new URL(url).pathname.slice(1) + 'index.html');
+  assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
+  assert.match(html, /name="twitter:title" content="[^"]+"/, url);
+  assert.match(html, /property="og:image" content="https:\/\//, url);
+  const graph = JSON.parse(html.match(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1])['@graph'];
+  const person = graph.find(item => item['@id'] === origin + '/#person');
+  assert.equal(person?.name, 'Renato Mignone', url);
+  assert.equal(person.workLocation.address.addressLocality, 'Helsinki');
+  if (url === origin + '/' || url === origin + '/profile/') {
+    assert.ok(graph.some(item => item['@type'] === 'ProfilePage' && item.mainEntity['@id'] === person['@id']));
+  }
+}
+
+assert.doesNotMatch(read('achievements/index.html'), /href="project:/);
+assert.doesNotMatch(read('llms-full.txt'), /\]\(project:/);
 console.log(`Verified ${checked} prerendered pages, ${projectCatalog.length} project summaries, discovery links, factual corrections and privacy boundaries.`);

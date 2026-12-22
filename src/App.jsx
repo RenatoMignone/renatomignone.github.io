@@ -78,11 +78,11 @@ const defaultSocialImageAlt = 'Renato Mignone, AI Safety Research Engineer';
 
 const headByTab = {
   profile: {
-    title: 'Professional Background | Renato Mignone',
-    description: 'My path into AI safety and security, from software-security research and privacy-preserving authorization to the security of agentic systems.',
+    title: 'Renato Mignone | AI Safety and Security, from Benevento to Helsinki',
+    description: profile.backgroundSummary,
     canonical: `${siteUrl}/profile/`,
-    ogTitle: 'Professional Background | Renato Mignone',
-    ogDescription: 'AI safety and security research, from Düsseldorf and Zurich to Huawei Finland R&D in Helsinki.',
+    ogTitle: 'Renato Mignone | AI Safety and Security, from Benevento to Helsinki',
+    ogDescription: profile.backgroundSummary,
     ogUrl: `${siteUrl}/profile/`,
   },
   about: {
@@ -284,6 +284,10 @@ function getIdentityLinks() {
     .map((link) => link.href);
 }
 
+function projectImageUrl(project) {
+  return project.previewImage ? new URL(project.previewImage, siteUrl).href : defaultSocialImage;
+}
+
 function getPersonSchema() {
   const profileImageUrl = profile.avatarUrl?.startsWith('http')
     ? profile.avatarUrl
@@ -295,7 +299,14 @@ function getPersonSchema() {
     name: profile.name,
     url: `${siteUrl}/`,
     image: profileImageUrl || `${siteUrl}/og-preview.png`,
+    givenName: 'Renato',
+    familyName: 'Mignone',
     jobTitle: profile.roleTitle,
+    workLocation: {
+      '@type': 'Place',
+      name: 'Huawei Finland R&D',
+      address: { '@type': 'PostalAddress', addressLocality: 'Helsinki', addressCountry: 'FI' },
+    },
     description:
       profile.currentRole,
     alumniOf: [
@@ -351,13 +362,13 @@ function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, 
     return null;
   }
 
-  if (activeTab === 'about') {
+  if (activeTab === 'about' || activeTab === 'profile') {
     return {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'ProfilePage',
-          '@id': `${siteUrl}/#profile-page`,
+          '@id': `${pageHead.canonical}#profile-page`,
           name: pageHead.title,
           url: pageHead.canonical,
           description: pageHead.description,
@@ -379,6 +390,8 @@ function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, 
     return {
       '@context': 'https://schema.org',
       '@graph': [
+        getPersonSchema(),
+        getWebsiteSchema(),
         getBreadcrumbSchema([
         { name: 'About', url: `${siteUrl}/` },
         { name: 'Projects', url: `${siteUrl}/projects/` },
@@ -391,7 +404,7 @@ function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, 
         url: projectUrl,
         description: projectDetailDescription,
         sameAs: selectedProject.github,
-        image: selectedProject.previewImage || defaultSocialImage,
+        image: projectImageUrl(selectedProject),
         keywords: selectedProject.tags.join(', '),
         author: {
           '@id': `${siteUrl}/#person`,
@@ -409,6 +422,8 @@ function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, 
     return {
       '@context': 'https://schema.org',
       '@graph': [
+        getPersonSchema(),
+        getWebsiteSchema(),
         getBreadcrumbSchema([
         { name: 'Home', url: `${siteUrl}/` },
         { name: 'Blog', url: `${siteUrl}/blog/` },
@@ -439,6 +454,8 @@ function getPageSchemas(activeTab, selectedProject, selectedBlogPost, pageHead, 
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      getPersonSchema(),
+      getWebsiteSchema(),
       getBreadcrumbSchema([
       { name: 'About', url: `${siteUrl}/` },
       { name: sectionLabel, url: pageHead.canonical },
@@ -664,13 +681,13 @@ export default function App() {
         ogDescription: projectDetailDescription,
         ogUrl: projectDetailCanonical,
         ogType: 'article',
-        ogImage: selectedProject.previewImage || defaultSocialImage,
+        ogImage: projectImageUrl(selectedProject),
         ogImageAlt: selectedProject.previewImageAlt || `${selectedProject.name} project preview`,
         ogImageWidth: selectedProject.previewImageWidth || 1200,
         ogImageHeight: selectedProject.previewImageHeight || 630,
         twitterTitle: `${selectedProject.name} | Renato Mignone`,
         twitterDescription: projectDetailDescription,
-        twitterImage: selectedProject.previewImage || defaultSocialImage,
+        twitterImage: projectImageUrl(selectedProject),
         twitterImageAlt: selectedProject.previewImageAlt || `${selectedProject.name} project preview`,
       }
       : activeTab === 'blog' && selectedBlogPost
@@ -721,8 +738,8 @@ export default function App() {
         <meta property="og:image:height" content={String(pageHead.ogImageHeight || 630)} />
         <meta property="og:image:alt" content={pageHead.ogImageAlt || defaultSocialImageAlt} />
         <meta name="twitter:card" content={pageHead.twitterCard || 'summary_large_image'} />
-        {pageHead.twitterTitle && <meta name="twitter:title" content={pageHead.twitterTitle} />}
-        {pageHead.twitterDescription && <meta name="twitter:description" content={pageHead.twitterDescription} />}
+        <meta name="twitter:title" content={pageHead.twitterTitle || pageHead.title} />
+        <meta name="twitter:description" content={pageHead.twitterDescription || pageHead.description} />
         <meta name="twitter:image" content={pageHead.twitterImage || defaultSocialImage} />
         <meta name="twitter:image:alt" content={pageHead.twitterImageAlt || defaultSocialImageAlt} />
         {pageSchemas && (
