@@ -92,6 +92,18 @@ const experienceEntries = [
       alt: 'Huawei logo',
       href: 'https://www.huawei.com/',
     },
+    mediaLinks: [
+      {
+        src: getImage('Experience/Huawei/Helsinki.webp'),
+        alt: 'Helsinki, Finland',
+        href: 'https://www.hel.fi/en',
+      },
+      {
+        src: getImage('Experience/Huawei/Huawei_Finland_img.webp'),
+        alt: 'Huawei office interior',
+        href: 'https://www.huawei.com/en/corporate-information/research-development',
+      },
+    ],
     bullets: [
       'AI safety and security research in the **Cloud Content Security Lab**, with a focus on the reliability of AI agents.',
     ],
@@ -111,15 +123,15 @@ const experienceEntries = [
     },
     mediaLinks: [
       {
+        src: getImage('Experience/AgenticSystemsLab/ETH_Zurich_Campus.webp'),
+        alt: 'ETH Zürich main building and city campus',
+        href: 'https://www.agenticsystemslab.org/',
+      },
+      {
         src: getImage('Experience/AgenticSystemsLab/Agentic_Systems_Lab_Logo.svg'),
         alt: 'Official Agentic Systems Lab wordmark',
         href: 'https://www.agenticsystemslab.org/',
         fit: 'contain',
-      },
-      {
-        src: getImage('Experience/AgenticSystemsLab/ETH_Zurich_Campus.webp'),
-        alt: 'ETH Zürich main building and city campus',
-        href: 'https://www.agenticsystemslab.org/',
       },
     ],
     bullets: [
